@@ -1,0 +1,126 @@
+{
+ "comments": "Search results come 20 to a page. Pass ?page=2, ?page=3 and so on for more; there is no cursor on search. Cursor pagination (nextCursor) is only on /jobs/api, the browse feed. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+ "updatedAt": 1797551267,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 5000,
+ "jobs": [
+  {
+   "title": "Remote Data Engineer Lead - AI, Automation & Data Engineering (Mexico city, MEX,",
+   "excerpt": "Req ID:397986 NTT DATA strives to hire exceptional, innovative and passionate individuals who want to grow with us.",
+   "companyName": "NTT DATA",
+   "companySlug": "nttdata",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Mexico"
+   ],
+   "timezoneRestrictions": [
+    -8,
+    -7,
+    -6,
+    -5
+   ],
+   "categories": [
+    "Data-Engineer",
+    "Data-Engineering-Lead",
+    "Automation-Engineer",
+    "Data-Integration-Engineer"
+   ],
+   "parentCategories": [
+    "Data Science",
+    "Developer"
+   ],
+   "description": "<p><strong>Req ID:</strong>397986</p><p><a href=\"https://himalayas.app/companies/nttdata\">NTT DATA</a> strives to hire exceptional, innovative and passionate individuals who want to grow with us. If you want to be part of an inclusive, adaptable, and forward-thinking organization, apply now.</p><p>W",
+   "pubDate": 1795970383,
+   "expiryDate": 1800496210,
+   "applicationLink": "https://himalayas.app/companies/nttdata/jobs/remote-data-engineer-lead-ai-automation-data-engineering-mexico-city-mex?utm_source=api",
+   "guid": "https://himalayas.app/companies/nttdata/jobs/remote-data-engineer-lead-ai-automation-data-engineering-mexico-city-mex"
+  },
+  {
+   "title": "Senior Data Engineer",
+   "excerpt": "We engage the most inspired minds to do their best work wherever they work best—powering the freedom to create worldwide.",
+   "companyName": "WP Engine",
+   "companySlug": "wp-engine",
+   "employmentType": "Full Time",
+   "minSalary": 224000,
+   "maxSalary": 308000,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": "PLN",
+   "locationRestrictions": [
+    "Poland"
+   ],
+   "timezoneRestrictions": [
+    1
+   ],
+   "categories": [
+    "Data-Engineer",
+    "Analytics-Engineer",
+    "Data-Warehouse-Engineer",
+    "Finance-Data-Engineer",
+    "Data-Engineering"
+   ],
+   "parentCategories": [
+    "Data Science"
+   ],
+   "description": "<p>We engage the most inspired minds to do their best work wherever they work best—powering the freedom to create worldwide.</p><p><i><a href=\"https://himalayas.app/companies/wp-engine\">WP Engine</a> empowers companies and agencies of all sizes to build, power, manage, and optimize their WordPress w",
+   "pubDate": 1797353223,
+   "expiryDate": 1802537223,
+   "applicationLink": "https://himalayas.app/companies/wp-engine/jobs/senior-data-engineer?utm_source=api",
+   "guid": "https://himalayas.app/companies/wp-engine/jobs/senior-data-engineer"
+  },
+  {
+   "title": "Mechanical Data Engineer (Mechanical + Data Engineering Required) 3 Month Contra",
+   "excerpt": "We are an MIT-born, venture-backed Silicon Valley startup building Engineering General Intelligence (EGI)—an AI Copilot for design and manufacturing.",
+   "companyName": "Foundation EGI",
+   "companySlug": "foundation-egi",
+   "employmentType": "Contractor",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "United States"
+   ],
+   "timezoneRestrictions": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    14
+   ],
+   "categories": [
+    "Mechanical-Data-Engineer",
+    "Data-Engineer",
+    "Mechanical-Engineer",
+    "Cad-Engineer",
+    "Manufacturing-Data-Engineer",
+    "Contract-Data-Engineer",
+    "Data-Engineering-(Contract)"
+   ],
+   "parentCategories": [
+    "Data Science",
+    "Hardware Engineer"
+   ],
+   "description": "<div>We are an MIT-born, venture-backed Silicon Valley startup building Engineering General Intelligence (EGI)—an AI Copilot for design and manufacturing. Our mission is to fundamentally reinvent how physical products are designed and built, dramatically accelerating the pace of product development.",
+   "pubDate": 1795108298,
+   "expiryDate": 1797802692,
+   "applicationLink": "https://himalayas.app/companies/foundation-egi/jobs/mechanical-data-engineer-mechanical-data-engineering-required-3-month-contra?utm_source=api",
+   "guid": "https://himalayas.app/companies/foundation-egi/jobs/mechanical-data-engineer-mechanical-data-engineering-required-3-month-contra"
+  }
+ ]
+}

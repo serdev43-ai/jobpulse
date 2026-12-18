@@ -9,6 +9,8 @@ authors = [
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "dlt[postgres]>=1.33.0",
+    "feedparser>=6.0.14",
     "httpx>=0.29.0",
     "psycopg[binary,pool]>=3.3.10",
     "pydantic>=2.14.4",
@@ -38,7 +40,8 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "C4", "RUF", "PT", "N"]
-ignore = ["E501"]
+# RUF001-003: we deliberately handle Cyrillic text and typographic dashes.
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S608"]
@@ -50,6 +53,10 @@ strict = true
 files = ["src"]
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["feedparser.*", "feedparser"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

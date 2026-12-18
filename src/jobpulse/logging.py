@@ -45,11 +45,15 @@ def configure_logging(level: str = "INFO", *, json: bool = True) -> None:
 
 
 def get_logger(name: str | None = None, **initial: Any) -> structlog.stdlib.BoundLogger:
-    """Return a bound logger; `name` becomes the `logger` field."""
-    logger: structlog.stdlib.BoundLogger = structlog.get_logger(name)
+    """Return a lazy logger; `name` becomes the `module` field.
+
+    Initial values are passed to `structlog.get_logger` (not `.bind()`), so module-level loggers
+    stay lazy proxies and pick up the configuration done later in `configure_logging`.
+    """
     if name:
-        logger = logger.bind(logger=name)
-    return logger.bind(**initial) if initial else logger
+        initial = {"module": name, **initial}
+    logger: structlog.stdlib.BoundLogger = structlog.get_logger(**initial)
+    return logger
 
 
 def bind_context(**values: Any) -> None:

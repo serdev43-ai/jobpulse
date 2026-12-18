@@ -53,7 +53,11 @@ class Settings(BaseSettings):
     http_cache_dir: str | None = Field(
         default=None, description="If set, raw HTTP responses are cached on disk (dev only)."
     )
+    http_cache_ttl_s: int = Field(default=6 * 3600, ge=0)
     ingest_lookback_days: int = Field(default=30, ge=1)
+    dlt_pipelines_dir: str = Field(
+        default="data/dlt", description="Local dlt working dir; state itself lives in Postgres."
+    )
 
     # --- logging -----------------------------------------------------------------------
     log_level: str = "INFO"

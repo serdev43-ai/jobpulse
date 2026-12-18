@@ -7,7 +7,7 @@ Stdlib `html.parser` is enough for feed HTML and avoids a heavy dependency.
 Language detection is a transparent heuristic, not a model: we only need uk / ru / en / de
 (sources are Ukrainian boards and EU APIs). Ukrainian and Russian share Cyrillic but each has
 letters the other lacks (і ї є ґ vs ы э ъ ё); English vs German is decided by umlauts/ß and
-stop words. See ADR 0004 for why not lingua / fastText.
+stop words. See ADR 0003 for why not lingua / fastText.
 """
 
 from __future__ import annotations

@@ -21,8 +21,9 @@ setup: ## Install Python deps (uv) and pre-commit hooks
 	$(UV) run pre-commit install
 	@test -f .env || (cp .env.example .env && echo "created .env from .env.example")
 
-up: ## Start the local stack and wait until Postgres is healthy
+up: ## Start the local stack, wait until healthy, apply migrations
 	$(COMPOSE) up -d --wait
+	$(UV) run python -m jobpulse.migrate
 
 down: ## Stop the stack (data volume is kept)
 	$(COMPOSE) down
@@ -33,6 +34,21 @@ nuke: ## Stop the stack AND delete all local data (asks first)
 
 psql: ## Open psql inside the Postgres container
 	$(COMPOSE) exec postgres psql -U $(PG_USER) -d $(PG_DB)
+
+##@ Pipeline
+.PHONY: migrate ingest build-core retention
+migrate: ## Apply SQL migrations to core
+	$(UV) run python -m jobpulse.migrate
+
+ingest: ## Ingest all sources (real network, rate-limited), then rebuild core.vacancies
+	$(UV) run python -m jobpulse.ingestion.pipeline --source $(or $(SOURCE),all) $(if $(SINCE),--since $(SINCE))
+	$(UV) run python -m jobpulse.clean.build_core
+
+build-core: ## Rebuild core.vacancies from raw tables
+	$(UV) run python -m jobpulse.clean.build_core
+
+retention: ## Apply the retention policy (DRY=1 for a dry run)
+	$(UV) run python -m jobpulse.clean.retention $(if $(DRY),--dry-run)
 
 ##@ Quality
 .PHONY: lint fmt typecheck test test-unit test-int ci

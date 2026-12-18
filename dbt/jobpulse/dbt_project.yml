@@ -1,0 +1,50 @@
+name: jobpulse
+version: "1.0.0"
+config-version: 2
+profile: jobpulse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+vars:
+  # Which extraction rows are "current" for marts. Switching these and rebuilding marts is how a
+  # new prompt/model goes live (old rows stay in core.extractions for comparison/rollback).
+  current_prompt_version: "{{ env_var('DBT_CURRENT_PROMPT_VERSION', 'rules_v1') }}"
+  current_model_id: "{{ env_var('DBT_CURRENT_MODEL_ID', 'rules-baseline') }}"
+  # Cells with fewer vacancies are hidden in salary bands (privacy + statistical honesty).
+  salary_min_n: 5
+  cooccurrence_min_pairs: 3
+  # Weekly-trend changes need this many vacancies in both 4-week windows.
+  trend_min_total: 20
+
+models:
+  jobpulse:
+    +schema: analytics
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  jobpulse:
+    +schema: analytics
+    skill_taxonomy:
+      +column_types:
+        skill_id: text
+        canonical_name: text
+        category: text
+        is_ai_skill: boolean
+        aliases: text
+    fx_rates_monthly:
+      +column_types:
+        month: date
+        currency: text
+        uah_per_unit: numeric
+        source: text

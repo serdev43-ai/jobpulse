@@ -12,3 +12,9 @@ Checked 2026-12-18. User-Agent: `jobpulse-portfolio/0.1 (+repo URL)`, 1 request 
 | Remotive | `remotive.com/api/remote-jobs` | none | **`/api/*` disallowed** | Docs invite use (≤ 4/day, attribution, no resubmission). | **Dropped**: robots.txt disallows the API path. |
 
 Redistribution: public artifacts (repo, demo) contain titles, companies, links, dates, snippets ≤ 300 chars and our own aggregates. Full descriptions stay in the local database only. Committed fixtures are truncated to 300 chars and PII-redacted.
+
+## Reference data: NBU exchange rates
+- **What:** official UAH exchange rates (USD, EUR, GBP, PLN, SEK, CHF, CZK, DKK, NOK, CAD) on the first day of each month → `dbt/jobpulse/seeds/fx_rates_monthly.csv`.
+- **Endpoint:** `https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&date=YYYYMMDD&json` — documented open-data API of the National Bank of Ukraine, no key.
+- **robots.txt (checked 2026-12-18):** `User-agent: *` / `Disallow:` (nothing disallowed).
+- **Use:** ~10 requests per month via `scripts/fetch_nbu_fx.py` (shared polite client, rate-limited). Rates are public official data; the seed stores rate + date + source.

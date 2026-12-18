@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: core
+    schema: core
+    description: Cleaned, PII-redacted and versioned data written by the Python pipeline.
+    tables:
+      - name: vacancies
+        description: One row per vacancy per source (see docs/data_contracts.md).
+        config:
+          loaded_at_field: last_seen_at
+          freshness:
+            warn_after: {count: 36, period: hour}
+            error_after: {count: 72, period: hour}
+      - name: extractions
+        description: Append-only LLM / rules extractions, one per (vacancy, text, prompt, model).
+      - name: extraction_skills
+        description: Taxonomy-normalised skills of each extraction.
+      - name: llm_calls
+        description: One row per provider call or cache hit.
+      - name: skill_unmapped
+        description: Raw skills not found in the taxonomy (for review).

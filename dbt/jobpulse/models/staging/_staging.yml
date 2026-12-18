@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_vacancies
+    description: One row per vacancy per source, with iso_week / published_month keys.
+    columns:
+      - name: vacancy_id
+        description: sha256(source:source_item_id).
+        data_tests: [unique, not_null]
+      - name: region
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [UA, EU_REMOTE, OTHER]
+      - name: lang
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [uk, ru, en, de, other]
+      - name: description_clean
+        description: PII-redacted plain text.
+        data_tests: [not_null, no_pii_in_text]
+      - name: title
+        data_tests: [not_null, no_pii_in_text]
+
+  - name: stg_extractions
+    description: Successful extractions, payload parsed. Grain = extraction key.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [vacancy_id, content_hash, prompt_version, model_id]
+      - salary_min_lte_max:
+          arguments:
+            min_column: salary_min
+            max_column: salary_max
+    columns:
+      - name: seniority
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [intern, junior, middle, senior, lead, unknown]
+      - name: english_level
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [none, basic, intermediate, upper_intermediate, advanced, fluent, unknown]
+      - name: remote_policy
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [remote, hybrid, onsite, unknown]
+      - name: salary_currency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [USD, EUR, UAH, GBP, PLN]
+      - name: vacancy_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_vacancies')
+                field: vacancy_id
+
+  - name: stg_extraction_attempts
+    description: Every extraction row including invalid and failed ones.
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [ok, invalid, failed]
+
+  - name: stg_extraction_skills
+    description: Raw skill → taxonomy skill_id per extraction.
+    columns:
+      - name: match_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [exact, fuzzy, unmapped]
+      - name: skill_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('skill_taxonomy')
+                field: skill_id
+
+  - name: stg_llm_calls
+    description: One row per provider call or cache hit.
+    columns:
+      - name: call_id
+        data_tests: [unique, not_null]

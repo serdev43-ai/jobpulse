@@ -1,0 +1,13 @@
+# No secrets here: everything comes from env vars (defaults match docker-compose.yml).
+jobpulse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | as_number }}"
+      user: "{{ env_var('POSTGRES_USER', 'jobpulse') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'jobpulse') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'jobpulse') }}"
+      schema: analytics
+      threads: 4

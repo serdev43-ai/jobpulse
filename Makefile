@@ -73,6 +73,24 @@ eval-extraction: ## Extraction accuracy vs hand labels → docs/evaluation.md
 bakeoff: ## Compare local models on 10 vacancies (needs Ollama)
 	$(UV) run python scripts/bakeoff_extraction.py --n $(or $(N),10)
 
+##@ dbt
+DBT := cd dbt/jobpulse && DBT_PROFILES_DIR=. $(UV) run --project ../.. dbt
+.PHONY: dbt-seed dbt-build dbt-test dbt-docs dbt-freshness
+dbt-seed: ## Load seeds (taxonomy, FX)
+	$(DBT) seed
+
+dbt-build: ## Seeds + models + tests
+	$(DBT) build
+
+dbt-test: ## dbt tests only
+	$(DBT) test
+
+dbt-freshness: ## Source freshness check
+	$(DBT) source freshness
+
+dbt-docs: ## Generate dbt docs (open target/index.html or `dbt docs serve`)
+	$(DBT) docs generate
+
 ##@ Quality
 .PHONY: lint fmt typecheck test test-unit test-int ci
 lint: ## Ruff lint + format check

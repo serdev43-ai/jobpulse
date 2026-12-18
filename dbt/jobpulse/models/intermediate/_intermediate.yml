@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_extraction_current
+    description: >
+      Current extraction per vacancy (prompt_version and model_id from dbt vars
+      current_prompt_version / current_model_id) for the vacancy's current content_hash.
+    columns:
+      - name: vacancy_id
+        data_tests: [unique, not_null]
+
+  - name: int_vacancy_skills
+    description: Bridge table, grain vacancy x skill (taxonomy-mapped skills of the current extraction).
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [vacancy_id, skill_id]
+    columns:
+      - name: skill_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_skill')
+                field: skill_id
+      - name: vacancy_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_vacancies')
+                field: vacancy_id

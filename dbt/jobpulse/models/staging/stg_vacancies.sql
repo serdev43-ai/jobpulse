@@ -1,0 +1,27 @@
+-- 1:1 with core.vacancies; adds calendar keys used by every weekly mart.
+select
+    vacancy_id,
+    source,
+    source_url,
+    title,
+    company,
+    location_raw,
+    region,
+    is_remote,
+    source_salary_min,
+    source_salary_max,
+    source_salary_currency,
+    source_salary_period,
+    published_at,
+    (date_trunc('week', published_at at time zone 'UTC'))::date as iso_week,
+    (date_trunc('month', published_at at time zone 'UTC'))::date as published_month,
+    first_seen_at,
+    last_seen_at,
+    description_clean,
+    lang,
+    content_hash,
+    dup_group_id,
+    is_canonical,
+    archived_at,
+    archived_at is not null as is_archived
+from {{ source('core', 'vacancies') }}

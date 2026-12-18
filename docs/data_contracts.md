@@ -34,4 +34,20 @@ Owner of every table: the jobpulse pipeline (repo owner). Breaking change = remo
 - **Grain:** one provider call (or cache hit). **PK:** `call_id` (uuid).
 - `purpose` ∈ {extract, answer, judge, embed}; `status` ∈ {ok, invalid, error, cache_hit}; tokens/latency are 0 for cache hits; `est_cost_usd` = 0 for local models, list-price estimate for API providers when prices are configured, NULL when unknown. `trace_id` links to Langfuse (Phase 7).
 
-Downstream tables (`core.chunks`, dbt marts) are added to this document as their phases land.
+## analytics.* (dbt marts)
+Contracts are enforced by dbt (`contract: enforced`) and declared in `dbt/jobpulse/models/marts/_marts.yml`, which is the source of truth for columns and types. Grains:
+
+| model | grain | key tests |
+|---|---|---|
+| `dim_skill` | skill | unique skill_id, accepted categories |
+| `fct_vacancy` | canonical non-archived vacancy | unique vacancy_id, salary min ≤ max, accepted values |
+| `mart_skill_demand_weekly` | iso_week × region (UA, EU_REMOTE, ALL) × skill | grain, shares in [0,1], skill → dim_skill |
+| `mart_skill_cooccurrence` | period × skill pair (a < b) | grain, a < b, support/confidence in [0,1] |
+| `mart_salary_bands` | seniority × skill (USD/month) | grain, p25 ≤ median ≤ p75, n ≥ 5 |
+| `mart_junior_share_weekly` | iso_week × region | grain, share in [0,1] |
+| `mart_ai_skill_trend` | iso_week × region | grain, share in [0,1] |
+| `mart_extraction_quality` | prompt_version × model_id | grain, rates in [0,1] |
+
+Cross-cutting tests: `no_pii_in_text` on staged title/description, relationships vacancy → core, recent-weeks coverage (warn), source freshness (`make dbt-freshness`, warn 36 h / error 72 h).
+
+Downstream tables (`core.chunks`) are added to this document as their phases land.

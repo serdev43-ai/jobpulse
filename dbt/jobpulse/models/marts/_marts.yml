@@ -1,0 +1,229 @@
+version: 2
+
+x-contract: &contract
+  contract:
+    enforced: true
+
+models:
+  - name: dim_skill
+    description: Canonical skills from the taxonomy seed (seeds/skill_taxonomy.csv).
+    config: *contract
+    columns:
+      - {name: skill_id, data_type: text, description: Stable slug., data_tests: [unique, not_null]}
+      - {name: canonical_name, data_type: text, data_tests: [not_null]}
+      - name: category
+        data_type: text
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [language, orchestration, warehouse, lakehouse, streaming, cloud, transformation, bi, devops, ml_ai, database, other]
+      - {name: is_ai_skill, data_type: boolean, description: GenAI-era skill (LLM, RAG, vector DB, MCP...)., data_tests: [not_null]}
+
+  - name: fct_vacancy
+    description: >
+      One canonical, non-archived vacancy with its current extraction (dbt vars
+      current_prompt_version / current_model_id). Salary precedence: structured listing fields,
+      then extraction; normalised to USD/month with NBU rates for the posting month.
+    config: *contract
+    data_tests:
+      - salary_min_lte_max:
+          arguments: {min_column: salary_min_usd_month, max_column: salary_max_usd_month}
+    columns:
+      - name: vacancy_id
+        data_type: text
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_vacancies'), field: vacancy_id}
+      - {name: source, data_type: text, data_tests: [not_null]}
+      - {name: source_url, data_type: text, description: Link back to the original posting (attribution)., data_tests: [not_null]}
+      - {name: title, data_type: text, data_tests: [not_null]}
+      - {name: company, data_type: text}
+      - name: region
+        data_type: text
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [UA, EU_REMOTE, OTHER]}
+      - {name: lang, data_type: text}
+      - {name: published_at, data_type: timestamptz, data_tests: [not_null]}
+      - {name: iso_week, data_type: date, description: Monday of the ISO week (UTC)., data_tests: [not_null]}
+      - {name: published_month, data_type: date}
+      - {name: has_extraction, data_type: boolean, description: False if no current-version extraction exists yet.}
+      - name: seniority
+        data_type: text
+        data_tests:
+          - accepted_values:
+              arguments: {values: [intern, junior, middle, senior, lead, unknown]}
+      - {name: english_level, data_type: text}
+      - {name: remote_policy, data_type: text}
+      - {name: domain, data_type: text}
+      - {name: years_experience_min, data_type: integer}
+      - name: salary_source
+        data_type: text
+        data_tests:
+          - accepted_values:
+              arguments: {values: [listing, extraction]}
+      - {name: salary_min_orig, data_type: numeric}
+      - {name: salary_max_orig, data_type: numeric}
+      - {name: salary_currency_orig, data_type: text}
+      - {name: salary_period_orig, data_type: text}
+      - {name: salary_min_usd_month, data_type: numeric}
+      - {name: salary_max_usd_month, data_type: numeric}
+      - {name: n_skills, data_type: integer}
+      - {name: has_ai_skill, data_type: boolean}
+      - {name: is_junior_friendly, data_type: boolean, description: "seniority intern/junior, or unknown seniority with <= 1 year required."}
+      - {name: prompt_version, data_type: text}
+      - {name: model_id, data_type: text}
+
+  - name: mart_skill_demand_weekly
+    description: "Q1. Grain: iso_week x region (UA, EU_REMOTE, ALL) x skill. Shares and 4-week vs prior-4-week change."
+    config: *contract
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [iso_week, region, skill_id]}
+    columns:
+      - {name: iso_week, data_type: date, data_tests: [not_null]}
+      - {name: region, data_type: text, data_tests: [not_null]}
+      - name: skill_id
+        data_type: text
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_skill'), field: skill_id}
+      - {name: n_vacancies, data_type: integer}
+      - {name: total_vacancies, data_type: integer}
+      - {name: share, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: n_last_4w, data_type: integer}
+      - {name: n_prior_4w, data_type: integer}
+      - {name: total_last_4w, data_type: integer}
+      - {name: total_prior_4w, data_type: integer, description: "0/NULL when the history is shorter than 4 weeks."}
+      - {name: share_last_4w, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: share_prior_4w, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: share_change_pp, data_type: numeric, description: "Percentage-point change of share_last_4w vs share_prior_4w; NULL unless both windows have >= var('trend_min_total') vacancies."}
+
+  - name: mart_skill_cooccurrence
+    description: "Q2. Grain: period (all_time, last_28d) x skill pair (a < b). support, confidence, lift."
+    config: *contract
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [period, skill_a_id, skill_b_id]}
+      - expression_is_true:
+          arguments: {expression: "skill_a_id < skill_b_id"}
+    columns:
+      - {name: period, data_type: text}
+      - {name: skill_a_id, data_type: text}
+      - {name: skill_b_id, data_type: text}
+      - {name: n_both, data_type: integer}
+      - {name: n_a, data_type: integer}
+      - {name: n_b, data_type: integer}
+      - {name: n_total, data_type: integer}
+      - {name: support, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: confidence_a_to_b, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: confidence_b_to_a, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: lift, data_type: numeric}
+
+  - name: mart_salary_bands
+    description: "Q3. Grain: seniority (incl. all) x skill_id (incl. __all__). USD/month percentiles of the salary midpoint; cells with n < 5 suppressed."
+    config: *contract
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [seniority, skill_id, currency_normalized]}
+      - expression_is_true:
+          arguments: {expression: "p25 <= median and median <= p75 and n >= 5"}
+    columns:
+      - {name: seniority, data_type: text}
+      - {name: skill_id, data_type: text}
+      - {name: currency_normalized, data_type: text}
+      - {name: n, data_type: integer}
+      - {name: p25, data_type: numeric}
+      - {name: median, data_type: numeric}
+      - {name: p75, data_type: numeric}
+
+  - name: mart_junior_share_weekly
+    description: "Q4. Grain: iso_week x region (UA, EU_REMOTE, ALL)."
+    config: *contract
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [iso_week, region]}
+    columns:
+      - {name: iso_week, data_type: date}
+      - {name: region, data_type: text}
+      - {name: total_vacancies, data_type: integer}
+      - {name: junior_friendly_vacancies, data_type: integer}
+      - {name: seniority_known_vacancies, data_type: integer}
+      - {name: junior_share, data_type: numeric, data_tests: [share_between_0_and_1]}
+
+  - name: mart_ai_skill_trend
+    description: "Q5. Grain: iso_week x region (UA, EU_REMOTE, ALL). Share of vacancies asking for at least one AI skill."
+    config: *contract
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [iso_week, region]}
+    columns:
+      - {name: iso_week, data_type: date}
+      - {name: region, data_type: text}
+      - {name: total_vacancies, data_type: integer}
+      - {name: ai_vacancies, data_type: integer}
+      - {name: ai_share, data_type: numeric, data_tests: [share_between_0_and_1]}
+
+  - name: mart_extraction_quality
+    description: "Grain: prompt_version x model_id. Validation failures, unmapped skills, tokens, latency, cache hits, cost estimate."
+    config: *contract
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [prompt_version, model_id]}
+    columns:
+      - {name: prompt_version, data_type: text}
+      - {name: model_id, data_type: text}
+      - {name: n_extractions, data_type: integer}
+      - {name: n_ok, data_type: integer}
+      - {name: n_invalid, data_type: integer}
+      - {name: n_failed, data_type: integer}
+      - {name: validation_failure_rate, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: unmapped_skill_rate, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: n_provider_calls, data_type: integer}
+      - {name: n_cache_hits, data_type: integer}
+      - {name: cache_hit_rate, data_type: numeric, data_tests: [share_between_0_and_1]}
+      - {name: avg_input_tokens, data_type: numeric}
+      - {name: avg_output_tokens, data_type: numeric}
+      - {name: avg_latency_ms, data_type: numeric}
+      - {name: est_cost_usd, data_type: numeric, description: 0 for local models; estimate at list price for API providers.}
+
+seeds:
+  - name: skill_taxonomy
+    description: ~150 Data/AI skills with pipe-separated aliases; shared with the Python normaliser.
+    columns:
+      - {name: skill_id, data_tests: [unique, not_null]}
+  - name: fx_rates_monthly
+    description: NBU official UAH rates on the first day of each month (scripts/fetch_nbu_fx.py).
+    data_tests:
+      - unique_combination_of_columns:
+          arguments: {combination_of_columns: [month, currency]}
+
+exposures:
+  - name: jobpulse_api
+    type: application
+    maturity: medium
+    url: http://localhost:8000/docs
+    description: FastAPI trends / salaries / search / ask endpoints and the MCP server.
+    depends_on:
+      - ref('mart_skill_demand_weekly')
+      - ref('mart_skill_cooccurrence')
+      - ref('mart_salary_bands')
+      - ref('mart_junior_share_weekly')
+      - ref('mart_ai_skill_trend')
+      - ref('fct_vacancy')
+    owner: {name: jobpulse maintainer}
+  - name: jobpulse_ui
+    type: dashboard
+    maturity: medium
+    url: http://localhost:5173
+    description: React dashboard (Trends, Salaries, Search, Ask).
+    depends_on:
+      - ref('mart_skill_demand_weekly')
+      - ref('mart_salary_bands')
+      - ref('mart_junior_share_weekly')
+      - ref('mart_ai_skill_trend')
+    owner: {name: jobpulse maintainer}

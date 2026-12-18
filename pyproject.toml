@@ -1,0 +1,66 @@
+[project]
+name = "jobpulse"
+version = "0.1.0"
+description = "Job-market intelligence for Data/AI engineers: dlt ingestion, LLM extraction, dbt marts, hybrid search and RAG."
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Serhij Antonyuk", email = "serdev43@gmail.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx>=0.29.0",
+    "psycopg[binary,pool]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "structlog>=26.1.0",
+    "tenacity>=9.2.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "C4", "RUF", "PT", "N"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S608"]
+"scripts/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: fast tests of pure logic, no IO",
+    "integration: needs a running Postgres (DATABASE_URL)",
+    "slow: long-running tests",
+    "needs_ollama: needs a running Ollama server",
+]
+
+[tool.coverage.run]
+source = ["src/jobpulse"]
+branch = true

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+data/
+*.parquet
+!evaluation/fixtures/**/*.parquet
+.dlt/secrets.toml
+*.tfstate
+*.tfstate.*
+.terraform/
+infra/terraform/*.tfvars
+
+# dbt
+dbt/jobpulse/target/
+dbt/jobpulse/dbt_packages/
+dbt/jobpulse/logs/
+dbt/jobpulse/.user.yml
+
+# Dagster
+.dagster_home/
+tmp*/
+
+# Node
+node_modules/
+frontend/dist/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

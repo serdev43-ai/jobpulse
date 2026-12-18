@@ -1,0 +1,152 @@
+skill_id,canonical_name,category,is_ai_skill,aliases
+python,Python,language,false,python3|py
+sql,SQL,language,false,ansi sql|sql queries|t-sql|tsql|pl/sql|plsql
+scala,Scala,language,false,
+java,Java,language,false,
+kotlin,Kotlin,language,false,
+go,Go,language,false,golang
+rust,Rust,language,false,
+r,R,language,false,r language|rstudio
+bash,Bash,language,false,shell|shell scripting|bash scripting
+typescript,TypeScript,language,false,ts
+javascript,JavaScript,language,false,js|node.js|nodejs
+csharp,C#,language,false,c#|.net|dotnet
+cpp,C++,language,false,c++
+airflow,Apache Airflow,orchestration,false,airflow|apache airflow|mwaa|cloud composer|composer
+dagster,Dagster,orchestration,false,
+prefect,Prefect,orchestration,false,
+luigi,Luigi,orchestration,false,
+argo_workflows,Argo Workflows,orchestration,false,argo
+step_functions,AWS Step Functions,orchestration,false,step functions
+adf,Azure Data Factory,orchestration,false,adf|azure data factory|data factory
+nifi,Apache NiFi,orchestration,false,nifi
+dbt,dbt,transformation,false,dbt core|dbt cloud|data build tool
+sqlmesh,SQLMesh,transformation,false,
+pandas,pandas,transformation,false,
+polars,Polars,transformation,false,
+numpy,NumPy,transformation,false,
+dlt,dlt,transformation,false,dlthub|data load tool
+fivetran,Fivetran,transformation,false,
+airbyte,Airbyte,transformation,false,
+informatica,Informatica,transformation,false,informatica powercenter
+talend,Talend,transformation,false,
+ssis,SSIS,transformation,false,sql server integration services
+spark,Apache Spark,lakehouse,false,spark|apache spark|pyspark|spark sql|spark streaming|structured streaming
+databricks,Databricks,lakehouse,false,databricks sql|unity catalog|delta live tables|dlt pipelines
+delta_lake,Delta Lake,lakehouse,false,delta|delta lake|delta tables
+iceberg,Apache Iceberg,lakehouse,false,iceberg|apache iceberg
+hudi,Apache Hudi,lakehouse,false,hudi
+trino,Trino,lakehouse,false,presto|prestodb|starburst
+hadoop,Hadoop,lakehouse,false,hdfs|mapreduce|hive|apache hive
+flink,Apache Flink,streaming,false,flink|apache flink
+kafka,Apache Kafka,streaming,false,kafka|apache kafka|kafka streams|ksql|ksqldb|confluent
+kinesis,Amazon Kinesis,streaming,false,kinesis|kinesis firehose
+pubsub,Google Pub/Sub,streaming,false,pub/sub|pubsub|cloud pub/sub
+event_hubs,Azure Event Hubs,streaming,false,event hubs|eventhub
+rabbitmq,RabbitMQ,streaming,false,
+redpanda,Redpanda,streaming,false,
+debezium,Debezium,streaming,false,cdc|change data capture
+snowflake,Snowflake,warehouse,false,
+bigquery,BigQuery,warehouse,false,big query|google bigquery|bq
+redshift,Amazon Redshift,warehouse,false,redshift|aws redshift
+synapse,Azure Synapse,warehouse,false,synapse|azure synapse analytics
+fabric,Microsoft Fabric,warehouse,false,fabric|ms fabric
+clickhouse,ClickHouse,warehouse,false,
+duckdb,DuckDB,warehouse,false,
+teradata,Teradata,warehouse,false,
+vertica,Vertica,warehouse,false,
+postgres,PostgreSQL,database,false,postgres|postgresql|psql|pg
+mysql,MySQL,database,false,mariadb
+sql_server,SQL Server,database,false,ms sql|mssql|ms sql server|microsoft sql server|sql server
+oracle,Oracle,database,false,oracle db|oracle database
+mongodb,MongoDB,database,false,mongo
+cassandra,Cassandra,database,false,apache cassandra|scylladb
+redis,Redis,database,false,
+elasticsearch,Elasticsearch,database,false,elastic|elk|opensearch
+dynamodb,DynamoDB,database,false,
+cosmos_db,Azure Cosmos DB,database,false,cosmos db|cosmosdb
+neo4j,Neo4j,database,false,graph database
+sybase,SAP Sybase,database,false,sybase
+sap,SAP,database,false,sap hana|sap bw|hana
+aws,AWS,cloud,false,amazon web services
+aws_s3,Amazon S3,cloud,false,s3|aws s3
+aws_glue,AWS Glue,cloud,false,glue|aws glue
+aws_lambda,AWS Lambda,cloud,false,lambda
+aws_athena,Amazon Athena,cloud,false,athena
+aws_emr,Amazon EMR,cloud,false,emr
+gcp,Google Cloud,cloud,false,gcp|google cloud platform|google cloud
+dataflow,Google Dataflow,cloud,false,dataflow|apache beam|beam
+dataproc,Google Dataproc,cloud,false,dataproc
+gcs,Google Cloud Storage,cloud,false,gcs|cloud storage
+azure,Azure,cloud,false,microsoft azure|ms azure
+azure_databricks,Azure Databricks,cloud,false,
+adls,Azure Data Lake Storage,cloud,false,adls|adls gen2|azure data lake
+azure_functions,Azure Functions,cloud,false,
+docker,Docker,devops,false,docker compose|containers
+kubernetes,Kubernetes,devops,false,k8s|kube|eks|aks|gke|openshift
+terraform,Terraform,devops,false,opentofu
+cicd,CI/CD,devops,false,ci/cd|ci cd|continuous integration|github actions|gitlab ci|jenkins|azure devops|circleci
+git,Git,devops,false,github|gitlab|bitbucket
+linux,Linux,devops,false,unix
+ansible,Ansible,devops,false,
+helm,Helm,devops,false,
+prometheus,Prometheus,devops,false,
+grafana,Grafana,devops,false,
+datadog,Datadog,devops,false,
+power_bi,Power BI,bi,false,powerbi|power bi|dax|power query
+tableau,Tableau,bi,false,
+looker,Looker,bi,false,lookml|looker studio|google data studio|data studio
+superset,Apache Superset,bi,false,superset
+metabase,Metabase,bi,false,
+qlik,Qlik,bi,false,qlikview|qlik sense
+excel,Excel,bi,false,ms excel|microsoft excel
+data_modeling,Data modeling,other,false,data modelling|dimensional modeling|dimensional modelling|kimball|star schema|snowflake schema|data vault|3nf
+data_warehousing,Data warehousing,other,false,data warehouse|dwh|data warehousing|data warehouse design
+etl,ETL/ELT,other,false,etl|elt|etl/elt|elt/etl|etl pipelines|data pipelines
+data_quality,Data quality,other,false,data quality|data validation|great expectations|soda|dbt tests|data observability|monte carlo
+data_governance,Data governance,other,false,data governance|data catalog|data lineage|datahub|openmetadata|collibra|purview
+data_lake,Data lake,other,false,data lake|lakehouse|data lakehouse|medallion architecture
+batch_processing,Batch processing,other,false,
+stream_processing,Stream processing,other,false,real-time processing|real time data|streaming data
+api_integration,REST APIs,other,false,rest|rest api|apis|api integration|graphql
+fastapi,FastAPI,other,false,
+flask,Flask,other,false,
+django,Django,other,false,
+pyarrow,Apache Arrow,other,false,arrow|pyarrow
+parquet,Parquet,other,false,apache parquet|avro|orc
+gdpr,GDPR,other,false,
+agile,Agile/Scrum,other,false,scrum|kanban|agile
+machine_learning,Machine learning,ml_ai,false,ml|machine learning
+deep_learning,Deep learning,ml_ai,false,deep learning|neural networks
+scikit_learn,scikit-learn,ml_ai,false,sklearn|scikit learn
+pytorch,PyTorch,ml_ai,false,torch
+tensorflow,TensorFlow,ml_ai,false,keras
+xgboost,XGBoost,ml_ai,false,lightgbm|catboost
+mlflow,MLflow,ml_ai,false,
+kubeflow,Kubeflow,ml_ai,false,
+sagemaker,Amazon SageMaker,ml_ai,false,sagemaker
+vertex_ai,Vertex AI,ml_ai,false,vertex|vertex ai
+azure_ml,Azure Machine Learning,ml_ai,false,azure ml
+mlops,MLOps,ml_ai,false,ml ops|model deployment|model serving
+feature_store,Feature store,ml_ai,false,feast|feature store
+computer_vision,Computer vision,ml_ai,false,opencv
+nlp,NLP,ml_ai,false,natural language processing|spacy|nltk
+llm,LLM,ml_ai,true,llm|llms|large language models|gpt|chatgpt|claude|gemini|llama|mistral|generative ai|genai|gen ai
+rag,RAG,ml_ai,true,rag|retrieval augmented generation|retrieval-augmented generation
+prompt_engineering,Prompt engineering,ml_ai,true,prompt engineering|prompting
+vector_db,Vector databases,ml_ai,true,vector database|vector databases|vector db|vector store|pgvector|qdrant|pinecone|weaviate|milvus|chroma|chromadb|faiss
+embeddings,Embeddings,ml_ai,true,embeddings|text embeddings|sentence transformers|sentence-transformers
+langchain,LangChain,ml_ai,true,langchain|langgraph
+llamaindex,LlamaIndex,ml_ai,true,llama index|llama_index
+hugging_face,Hugging Face,ml_ai,true,huggingface|hugging face|transformers
+openai_api,OpenAI API,ml_ai,true,openai|openai api|azure openai
+anthropic_api,Anthropic API,ml_ai,true,anthropic|claude api
+mcp,MCP,ml_ai,true,model context protocol|mcp
+ai_agents,AI agents,ml_ai,true,agents|ai agents|agentic|agentic workflows|multi-agent
+llm_evaluation,LLM evaluation,ml_ai,true,ragas|deepeval|llm evaluation|evals
+llmops,LLMOps,ml_ai,true,llm ops|langfuse|langsmith
+fine_tuning,Fine-tuning,ml_ai,true,fine tuning|fine-tuning|lora|peft
+ollama,Ollama,ml_ai,true,
+vllm,vLLM,ml_ai,true,
+ai_coding_tools,AI coding tools,ml_ai,true,copilot|github copilot|cursor|claude code
+palantir_foundry,Palantir Foundry,other,false,palantir|foundry

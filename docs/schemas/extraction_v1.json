@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "Currency": {
+      "enum": [
+        "USD",
+        "EUR",
+        "UAH",
+        "GBP",
+        "PLN"
+      ],
+      "title": "Currency",
+      "type": "string"
+    },
+    "Domain": {
+      "enum": [
+        "fintech",
+        "ecommerce",
+        "gamedev",
+        "healthcare",
+        "adtech",
+        "edtech",
+        "telecom",
+        "logistics",
+        "cybersecurity",
+        "govtech",
+        "outsourcing",
+        "other",
+        "unknown"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "EnglishLevel": {
+      "enum": [
+        "none",
+        "basic",
+        "intermediate",
+        "upper_intermediate",
+        "advanced",
+        "fluent",
+        "unknown"
+      ],
+      "title": "EnglishLevel",
+      "type": "string"
+    },
+    "RemotePolicy": {
+      "enum": [
+        "remote",
+        "hybrid",
+        "onsite",
+        "unknown"
+      ],
+      "title": "RemotePolicy",
+      "type": "string"
+    },
+    "SalaryPeriod": {
+      "enum": [
+        "month",
+        "year",
+        "hour"
+      ],
+      "title": "SalaryPeriod",
+      "type": "string"
+    },
+    "Seniority": {
+      "enum": [
+        "intern",
+        "junior",
+        "middle",
+        "senior",
+        "lead",
+        "unknown"
+      ],
+      "title": "Seniority",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured facts stated in one vacancy. Unknown → 'unknown' / null, never a guess.",
+  "properties": {
+    "skills": {
+      "description": "Technologies, tools and skills required or nice-to-have, short names (e.g. 'Python', 'Airflow', 'dbt', 'AWS Glue').",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Skills",
+      "type": "array"
+    },
+    "seniority": {
+      "$ref": "#/$defs/Seniority",
+      "default": "unknown"
+    },
+    "english_level": {
+      "$ref": "#/$defs/EnglishLevel",
+      "default": "unknown"
+    },
+    "salary_min": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Salary Min"
+    },
+    "salary_max": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Salary Max"
+    },
+    "salary_currency": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Currency"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "salary_period": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SalaryPeriod"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "remote_policy": {
+      "$ref": "#/$defs/RemotePolicy",
+      "default": "unknown"
+    },
+    "remote_regions": {
+      "description": "Where remote candidates may live.",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Remote Regions",
+      "type": "array"
+    },
+    "domain": {
+      "$ref": "#/$defs/Domain",
+      "default": "unknown"
+    },
+    "years_experience_min": {
+      "anyOf": [
+        {
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Years Experience Min"
+    },
+    "evidence": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "field name → short quote (≤ 15 words) from the text supporting it.",
+      "title": "Evidence",
+      "type": "object"
+    }
+  },
+  "title": "VacancyExtractionV1",
+  "type": "object"
+}

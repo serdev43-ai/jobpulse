@@ -28,11 +28,21 @@ class Settings(BaseSettings):
     )
 
     # --- LLM / embeddings --------------------------------------------------------------
-    llm_provider: Literal["ollama", "gemini", "fake"] = "ollama"
+    # rules = deterministic keyword baseline (no LLM); fake = scripted responses for tests.
+    llm_provider: Literal["ollama", "gemini", "rules", "fake"] = "ollama"
     llm_model: str = "qwen2.5:7b-instruct"
     ollama_base_url: str = "http://localhost:11434"
     llm_timeout_s: float = 180.0
     llm_concurrency: int = Field(default=2, ge=1, le=16)
+    llm_seed: int = 42
+    llm_max_attempts: int = Field(default=3, ge=1, le=5, description="1 call + repair turns.")
+    ollama_num_ctx: int = Field(default=8192, ge=2048)
+    extract_prompt: str = Field(default="extract_v1", description="Prompt file stem in use.")
+    # List prices for API providers (USD per 1M tokens) to estimate cost; None = unknown.
+    llm_price_input_per_mtok: float | None = None
+    llm_price_output_per_mtok: float | None = None
+    taxonomy_path: str = "dbt/jobpulse/seeds/skill_taxonomy.csv"
+    taxonomy_fuzzy_threshold: float = Field(default=92.0, ge=50, le=100)
     gemini_api_key: SecretStr | None = None
     gemini_rpm: int = Field(default=10, ge=1)
     embed_provider: Literal["local", "ollama", "fake"] = "local"

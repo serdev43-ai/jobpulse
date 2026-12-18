@@ -15,8 +15,14 @@ dependencies = [
     "psycopg[binary,pool]>=3.3.10",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "rapidfuzz>=4.0.1",
     "structlog>=26.1.0",
     "tenacity>=9.2.1",
+]
+
+[project.optional-dependencies]
+gemini = [
+    "google-genai>=1.20.0",
 ]
 
 [build-system]
@@ -55,7 +61,7 @@ plugins = ["pydantic.mypy"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-module = ["feedparser.*", "feedparser"]
+module = ["feedparser.*", "feedparser", "google.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

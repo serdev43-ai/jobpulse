@@ -50,6 +50,29 @@ build-core: ## Rebuild core.vacancies from raw tables
 retention: ## Apply the retention policy (DRY=1 for a dry run)
 	$(UV) run python -m jobpulse.clean.retention $(if $(DRY),--dry-run)
 
+##@ Extraction and evaluation
+.PHONY: extract reextract label-sample label label-status eval-extraction bakeoff
+extract: ## LLM extraction of new vacancies (LIMIT=50 PROVIDER=ollama|gemini|rules MODEL=...)
+	$(UV) run python -m jobpulse.extraction.extractor $(if $(LIMIT),--limit $(LIMIT)) $(if $(PROVIDER),--provider $(PROVIDER)) $(if $(MODEL),--model $(MODEL))
+
+reextract: ## Re-extract everything with another prompt/model (PROMPT=extract_v2 MODEL=...)
+	$(UV) run python -m jobpulse.extraction.extractor --prompt $(or $(PROMPT),current) $(if $(MODEL),--model $(MODEL)) $(if $(PROVIDER),--provider $(PROVIDER))
+
+label-sample: ## Draw the stratified golden sample for hand-labelling (N=50)
+	$(UV) run python -m jobpulse.evaluation.labeling_cli sample --n $(or $(N),50)
+
+label: ## Hand-label the golden sample (interactive)
+	$(UV) run python -m jobpulse.evaluation.labeling_cli label
+
+label-status: ## How many golden items are confirmed
+	$(UV) run python -m jobpulse.evaluation.labeling_cli status
+
+eval-extraction: ## Extraction accuracy vs hand labels → docs/evaluation.md
+	$(UV) run python -m jobpulse.evaluation.extraction_eval
+
+bakeoff: ## Compare local models on 10 vacancies (needs Ollama)
+	$(UV) run python scripts/bakeoff_extraction.py --n $(or $(N),10)
+
 ##@ Quality
 .PHONY: lint fmt typecheck test test-unit test-int ci
 lint: ## Ruff lint + format check

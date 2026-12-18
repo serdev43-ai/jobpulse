@@ -17,7 +17,8 @@ repos:
     hooks:
       - id: detect-secrets
         args: [--baseline, .secrets.baseline]
-        exclude: ^(uv\.lock|tests/fixtures/.*)$
+        # sha256 ids in golden/fixture files look like high-entropy secrets.
+        exclude: ^(uv\.lock|tests/fixtures/.*|evaluation/(golden|fixtures)/.*)$
   - repo: local
     hooks:
       - id: ruff-check

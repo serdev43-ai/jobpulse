@@ -17,4 +17,21 @@ Owner of every table: the jobpulse pipeline (repo owner). Breaking change = remo
 - **Freshness:** `max(last_seen_at)` within 36 h (warn), 72 h (error).
 - **Quality checks:** no duplicate `vacancy_id`; no email/phone patterns in `description_clean`; row count per day within 3σ of the trailing 14-day mean (warn).
 
-Downstream tables (`core.extractions`, `core.llm_calls`, `core.chunks`, dbt marts) are added to this document as their phases land.
+## core.extractions
+- **Grain:** one extraction of one text version by one prompt version and model. **PK:** (`vacancy_id`, `content_hash`, `prompt_version`, `model_id`). FK `vacancy_id` → core.vacancies (cascade).
+- **Required:** `provider`, `status` ∈ {ok, invalid, failed}, `attempts` ≥ 0, `extracted_at`; `payload` is NOT NULL iff `status = ok` (enforced by a CHECK).
+- **Semantics:** append-only. A new prompt or model version writes new rows; only `invalid`/`failed` rows may be overwritten for the same key; an `ok` row never changes. `payload` validates against `docs/schemas/extraction_v1.json`. `prompt_version` = `<file>@<sha256[:10]>`; `rules_v1` / `rules-baseline` = keyword baseline.
+- **Quality checks:** validation failure rate < 10% (error), unmapped skill rate < 15% (warn), every row has prompt_version and model_id.
+
+## core.extraction_skills
+- **Grain:** extraction × raw skill string. **PK:** extraction key + `raw_skill`. Rebuilt from ok payloads on every extraction run (no LLM calls).
+- `skill_id` references the seed `skill_taxonomy.csv` (NULL when unmapped); `match_method` ∈ {exact, fuzzy, unmapped}.
+
+## core.skill_unmapped
+- **Grain:** normalised raw skill not in the taxonomy. **PK:** `raw_skill_key`. Rebuilt every run; reviewed to extend the taxonomy.
+
+## core.llm_calls
+- **Grain:** one provider call (or cache hit). **PK:** `call_id` (uuid).
+- `purpose` ∈ {extract, answer, judge, embed}; `status` ∈ {ok, invalid, error, cache_hit}; tokens/latency are 0 for cache hits; `est_cost_usd` = 0 for local models, list-price estimate for API providers when prices are configured, NULL when unknown. `trace_id` links to Langfuse (Phase 7).
+
+Downstream tables (`core.chunks`, dbt marts) are added to this document as their phases land.

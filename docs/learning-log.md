@@ -14,3 +14,13 @@
 - Feed categories are not a relevance filter: Djinni's "Data Engineer" feed contained Optical and System engineers. Filter on titles and log drop counts per reason.
 - Redact PII before the clean layer, not at serving time, so the LLM, traces and embeddings never see it.
 - IDs as hashes of natural keys make every rerun idempotent and give the LLM cache a key for free (`content_hash`).
+
+## Phase 3 — LLM extraction
+- Reproducibility = temperature 0 + seed + versioned prompts whose version is a hash of the file; the version is part of the cache key and stored on every row, so a silent prompt edit can never mix outputs.
+- The cache key is the *text* version (content_hash), not the vacancy: duplicates with identical text are extracted once.
+- Append-only results: a new prompt/model writes new rows and dbt picks the "current" version through vars, so rollback is a config change.
+- Validation is part of the loop: Pydantic errors are fed back as a repair turn; invalid after N attempts is a data-quality signal (asset check), not an exception.
+- A boring keyword baseline is worth having: the pipeline runs without an LLM, and the LLM has to prove it is better on hand-labelled data.
+- Bug found: on a repair turn the rules "provider" parsed the error message instead of the vacancy — always take the vacancy from the first user message.
+- Accuracy needs human labels. The CLI pre-fills suggestions but every item needs an explicit confirmation; labels never contain vacancy text (public repo).
+- Schema limits are data contracts too: real vacancies listed 46 skills, more than the 40 we allowed; the rows were marked invalid (not silently truncated), we raised the limit to 60 and retried only those rows.

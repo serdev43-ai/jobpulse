@@ -43,9 +43,17 @@ Requirements: Docker, [uv](https://docs.astral.sh/uv/), GNU make. Optional: [Oll
 make setup   # uv sync + pre-commit + .env from .env.example
 make up      # Postgres 16 + pgvector
 make ci      # lint, types, tests
+
+make ingest                   # RSS / public APIs → raw → core (rate-limited)
+make extract PROVIDER=rules   # field extraction (rules baseline; PROVIDER=ollama with Ollama running)
+make dbt-build                # seeds, marts, contracts and data tests
 ```
 
 `make help` lists every target. An optional Langfuse stack will live in `docker-compose.obs.yml` (`make obs-up`).
+
+## Findings
+
+Snapshot answers to Q1–Q5 with their caveats: [docs/findings.md](docs/findings.md).
 
 ## Docs
 

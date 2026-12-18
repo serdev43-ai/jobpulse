@@ -34,7 +34,9 @@ def main(month: str) -> None:
             new.append({"month": d.isoformat(), "currency": cur, "uah_per_unit": str(data[0]["rate"]),
                         "source": f"NBU official rate on {d.isoformat()}"})  # fmt: skip
     with SEED.open("a", encoding="utf-8", newline="") as f:
-        csv.DictWriter(f, fieldnames=["month", "currency", "uah_per_unit", "source"]).writerows(new)
+        csv.DictWriter(
+            f, fieldnames=["month", "currency", "uah_per_unit", "source"], lineterminator="\n"
+        ).writerows(new)
 
 
 if __name__ == "__main__":

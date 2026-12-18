@@ -24,3 +24,10 @@
 - Bug found: on a repair turn the rules "provider" parsed the error message instead of the vacancy — always take the vacancy from the first user message.
 - Accuracy needs human labels. The CLI pre-fills suggestions but every item needs an explicit confirmation; labels never contain vacancy text (public repo).
 - Schema limits are data contracts too: real vacancies listed 46 skills, more than the 40 we allowed; the rows were marked invalid (not silently truncated), we raised the limit to 60 and retried only those rows.
+
+## Phase 4 — dbt marts
+- Contracts + grain tests on every mart turn "the dashboard looks off" into a failing build with a row-level reason.
+- The first real-data look found two bugs no unit test would: one role posted in 5 countries counted 5 times (and in 5 currencies), and a currency missing from the FX seed silently became NULL salary. Look at the rows before trusting the aggregates.
+- Growth as share change (pp) with a minimum sample, not raw counts: adding a source must not look like market growth.
+- Tables instead of incremental models at this size: simpler, and a prompt/model switch rewrites everything anyway.
+- Dropping a package (dbt_utils) for two 5-line tests made the build fully offline for CI.

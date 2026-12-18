@@ -26,3 +26,6 @@ Five public sources with different shapes (RSS, JSON arrays, paged JSON). Feeds 
 - Upstream type drift fails loudly; recovery steps are in `docs/runbook.md`.
 - Every rerun of any window is idempotent (tested twice end to end).
 - Dedup recomputes over the whole table each run: O(n²) worst case, fine below ~100k rows thanks to the trigram index; at 100x it needs blocking by week (see `docs/scaling_100x.md`).
+
+## Addendum (2026-12-18): same-source re-posts
+Himalayas and Arbeitnow list one role once per country (e.g. one Staff ML Engineer role posted for 5 countries with 5 currencies). These now form one duplicate group when the company is known and equal, the title-based `dedup_key` is ≥ 0.8 similar and the dates are within 7 days. Sources without company names (Djinni RSS) are never merged on title alone: "Senior Data Engineer" from two anonymous posts are two employers. Covered by `tests/integration/test_dedup.py`.

@@ -80,7 +80,9 @@ JOIN core.vacancies b
   ON a.vacancy_id < b.vacancy_id
  AND (
        a.content_hash = b.content_hash
-    OR (a.source <> b.source
+    OR ((a.source <> b.source
+         -- same role re-posted per country by a known company inside one source
+         OR (coalesce(a.company, '') <> '' AND lower(a.company) = lower(b.company)))
         AND a.dedup_key %% b.dedup_key
         AND similarity(a.dedup_key, b.dedup_key) >= %(threshold)s
         AND abs(extract(epoch FROM a.published_at - b.published_at)) <= %(window_s)s)

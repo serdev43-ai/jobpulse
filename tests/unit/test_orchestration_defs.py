@@ -42,6 +42,9 @@ def test_assets_and_lineage(defs: dg.Definitions) -> None:
     assert (
         _keys("raw_dou_jobs", "core_vacancies", "vacancy_extractions", "skill_taxonomy") <= upstream
     )
+    index_upstream = dg.AssetSelection.assets("vacancy_embeddings").upstream().resolve(graph)
+    assert _keys("vacancy_chunks", "core_vacancies", "fct_vacancy") <= index_upstream
+    assert graph.get(dg.AssetKey("vacancy_embeddings")).partitions_def is None
 
 
 def test_checks_are_declared(defs: dg.Definitions) -> None:
@@ -55,6 +58,10 @@ def test_checks_are_declared(defs: dg.Definitions) -> None:
         ("vacancy_extractions", "validation_failure_rate_below_10pct"),
         ("vacancy_extractions", "versions_present"),
         ("core_extraction_skills", "unmapped_skill_rate_below_15pct"),
+        ("vacancy_chunks", "every_vacancy_chunked"),
+        ("vacancy_chunks", "no_pii_in_chunks"),
+        ("vacancy_embeddings", "all_chunks_embedded"),
+        ("vacancy_embeddings", "unit_norm_vectors"),
     } <= checks
     # dbt tests surface as checks too
     assert any(a == "fct_vacancy" and n.startswith("unique_fct_vacancy") for a, n in checks)

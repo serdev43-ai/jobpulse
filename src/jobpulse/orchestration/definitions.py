@@ -18,6 +18,7 @@ from jobpulse.orchestration.automation import (
     unmapped_skills_sensor,
 )
 from jobpulse.orchestration.dbt import DBT_PROJECT, jobpulse_dbt_assets
+from jobpulse.orchestration.embeddings import vacancy_chunks, vacancy_embeddings
 from jobpulse.orchestration.resources import LLMResource, PostgresResource
 
 _settings = get_settings()
@@ -29,7 +30,14 @@ EXECUTOR = dg.multiprocess_executor.configured({"max_concurrent": 2})
 
 defs = dg.Definitions(
     executor=EXECUTOR,
-    assets=[*INGESTION_ASSETS, core_vacancies, vacancy_extractions, jobpulse_dbt_assets],
+    assets=[
+        *INGESTION_ASSETS,
+        core_vacancies,
+        vacancy_extractions,
+        jobpulse_dbt_assets,
+        vacancy_chunks,
+        vacancy_embeddings,
+    ],
     jobs=[daily_ingest_job, reextract_job, taxonomy_review_job],
     schedules=[daily_ingest_schedule],
     sensors=[

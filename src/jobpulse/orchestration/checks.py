@@ -160,3 +160,62 @@ def extraction_quality(
         CheckOutcome(missing == 0, "every extraction has prompt_version and model_id",
                      {"rows_missing_version": missing}),
     )  # fmt: skip
+
+
+# --------------------------------------------------------------------------------------------
+# chunks / embeddings (Phase 6)
+# --------------------------------------------------------------------------------------------
+def chunk_coverage(conn: psycopg.Connection[Any], chunker_version: str) -> CheckOutcome:
+    """Every canonical, live vacancy has chunks of the current chunker version and nothing else."""
+    missing = _one(
+        conn,
+        """SELECT count(*) FROM core.vacancies v
+           WHERE v.is_canonical AND v.archived_at IS NULL
+             AND NOT EXISTS (SELECT 1 FROM core.chunks c
+                             WHERE c.vacancy_id = v.vacancy_id AND c.chunker_version = %s)""",
+        (chunker_version,),
+    )
+    stale = _one(
+        conn, "SELECT count(*) FROM core.chunks WHERE chunker_version <> %s", (chunker_version,)
+    )
+    return CheckOutcome(
+        missing == 0 and stale == 0,
+        f"{missing} vacancies without chunks, {stale} chunks of another chunker version",
+        {"vacancies_without_chunks": int(missing), "stale_chunks": int(stale)},
+    )
+
+
+def chunk_pii(conn: psycopg.Connection[Any]) -> CheckOutcome:
+    rows = conn.execute(b"SELECT chunk_id, title_line, text FROM core.chunks").fetchall()
+    leaks = [r[0] for r in rows if contains_pii(r[1]) or contains_pii(r[2])]
+    return CheckOutcome(
+        not leaks,
+        f"{len(leaks)} of {len(rows)} chunks contain PII patterns",
+        {"chunks_checked": len(rows), "chunks_with_pii": len(leaks)},
+    )
+
+
+def embedding_coverage(conn: psycopg.Connection[Any], model_id: str) -> CheckOutcome:
+    total, done = conn.execute(
+        b"SELECT count(*), count(*) FILTER (WHERE embed_model_id = %s) FROM core.chunks",
+        (model_id,),
+    ).fetchone() or (0, 0)
+    return CheckOutcome(
+        total > 0 and total == done,
+        f"{done}/{total} chunks embedded with {model_id}",
+        {"chunks": int(total), "embedded": int(done), "embed_model_id": model_id},
+    )
+
+
+def embedding_norms(conn: psycopg.Connection[Any], tolerance: float = 1e-3) -> CheckOutcome:
+    """bge-m3 vectors are stored L2-normalised; a drift means a pipeline bug (or a new model)."""
+    bad = _one(
+        conn,
+        """SELECT count(*) FROM core.chunks
+           WHERE embedding IS NOT NULL
+             AND abs(vector_norm(embedding) - 1) > %s""",
+        (tolerance,),
+    )
+    return CheckOutcome(
+        bad == 0, f"{bad} embeddings with |norm - 1| > {tolerance}", {"bad_norms": int(bad)}
+    )

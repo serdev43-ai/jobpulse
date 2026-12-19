@@ -20,10 +20,13 @@ x-app: &app
     OLLAMA_BASE_URL: http://host.docker.internal:11434
     HTTP_CACHE_DIR: /app/data/http_cache
     DLT_PIPELINES_DIR: /app/data/dlt
+    # bge-m3 files downloaded once on the host by `make embed` (HF cache layout, read-only here).
+    EMBED_CACHE_DIR: /models
   extra_hosts:
     - "host.docker.internal:host-gateway"
   volumes:
     - appdata:/app/data
+    - ./data/models:/models:ro
   depends_on:
     postgres:
       condition: service_healthy

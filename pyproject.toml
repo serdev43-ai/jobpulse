@@ -19,12 +19,17 @@ dependencies = [
     "dlt[postgres]>=1.33.0",
     "feedparser>=6.0.14",
     "httpx>=0.29.0",
+    "huggingface-hub>=2.8.0",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
     "psycopg[binary,pool]>=3.3.10",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.5",
     "rapidfuzz>=4.0.1",
     "structlog>=26.1.0",
     "tenacity>=9.2.1",
+    "tokenizers>=0.21,<1",
 ]
 
 [project.optional-dependencies]
@@ -44,6 +49,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "respx>=0.23.1",
     "ruff>=0.17.8",
+    "types-pyyaml>=6.0.12.20261217",
 ]
 
 [tool.ruff]
@@ -68,7 +74,7 @@ plugins = ["pydantic.mypy"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-module = ["feedparser.*", "feedparser", "google.*"]
+module = ["feedparser.*", "feedparser", "google.*", "onnxruntime.*", "onnxruntime"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

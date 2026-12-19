@@ -45,8 +45,21 @@ class Settings(BaseSettings):
     taxonomy_fuzzy_threshold: float = Field(default=92.0, ge=50, le=100)
     gemini_api_key: SecretStr | None = None
     gemini_rpm: int = Field(default=10, ge=1)
-    embed_provider: Literal["local", "ollama", "fake"] = "local"
+    embed_provider: Literal["onnx", "hashing"] = Field(
+        default="onnx", description="onnx = bge-m3 ONNX on CPU; hashing = tests only."
+    )
     embed_model: str = "BAAI/bge-m3"
+    embed_cache_dir: str = Field(
+        default="data/models", description="Where model files are downloaded (not in git)."
+    )
+    embed_batch_size: int = Field(default=16, ge=1, le=256)
+    # --- Retrieval / RAG ---
+    rrf_k: int = Field(default=60, ge=1, description="Reciprocal Rank Fusion constant.")
+    retrieval_candidates: int = Field(default=50, ge=5, le=500)
+    max_chunks_per_vacancy: int = Field(default=2, ge=1, le=10)
+    hnsw_ef_search: int = Field(default=80, ge=10, le=1000)
+    rag_top_k: int = Field(default=8, ge=1, le=20)
+    answer_prompt: str = Field(default="answer_v1", description="RAG answer prompt file stem.")
 
     # --- observability (optional) ------------------------------------------------------
     langfuse_public_key: SecretStr | None = None

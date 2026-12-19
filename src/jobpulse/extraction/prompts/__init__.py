@@ -33,8 +33,10 @@ class Prompt:
         return [{"role": "system", "content": self.system}, {"role": "user", "content": user}]
 
 
-def load_prompt(name: str) -> Prompt:
-    raw = resources.files(__package__).joinpath(f"{name}.md").read_text(encoding="utf-8")
+def load_prompt(name: str, package: str | None = None) -> Prompt:
+    """Load `<name>.md` from `package` (default: this package — extraction prompts)."""
+    pkg = package or __package__
+    raw = resources.files(pkg).joinpath(f"{name}.md").read_text(encoding="utf-8")
     if "### SYSTEM" not in raw or "### USER" not in raw:
         raise ValueError(f"prompt {name} must have '### SYSTEM' and '### USER' sections")
     system, user = raw.split("### USER", 1)

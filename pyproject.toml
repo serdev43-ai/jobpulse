@@ -9,6 +9,11 @@ authors = [
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "dagster>=1.13.35",
+    "dagster-dbt>=0.29.35",
+    "dagster-dlt>=0.29.35",
+    "dagster-postgres>=0.29.35",
+    "dagster-webserver>=1.13.35",
     "dbt-core>=1.10",
     "dbt-postgres>=1.9",
     "dlt[postgres]>=1.33.0",

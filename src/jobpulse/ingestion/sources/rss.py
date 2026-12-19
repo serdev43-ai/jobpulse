@@ -29,8 +29,15 @@ _CURRENCY = {
 }
 
 
+class EmptyFeedError(ValueError):
+    """The body is not a feed at all (empty or not XML) - fail loudly instead of 'zero jobs'."""
+
+
 def parse_feed(text: str) -> list[dict[str, Any]]:
     parsed = feedparser.parse(text)
+    if not parsed.entries and (not text.strip() or "rss" not in parsed.get("version", "")):
+        # An empty feed is still <rss><channel/></rss>; an empty or broken body is an error.
+        raise EmptyFeedError(f"no RSS document in response ({len(text)} chars)")
     return [dict(e) for e in parsed.entries]
 
 

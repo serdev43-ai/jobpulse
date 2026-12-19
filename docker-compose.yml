@@ -1,6 +1,36 @@
 # Local stack. `make up` starts it; Ollama runs natively on the host (no GPU in Docker on macOS).
 name: jobpulse
 
+x-app: &app
+  image: jobpulse:local
+  pull_policy: never   # built locally by the migrate service
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    # Inside the network Postgres is "postgres"; Ollama stays on the host.
+    DATABASE_URL: postgresql://${POSTGRES_USER:-jobpulse}:${POSTGRES_PASSWORD:-jobpulse}@postgres:5432/${POSTGRES_DB:-jobpulse}
+    POSTGRES_USER: ${POSTGRES_USER:-jobpulse}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jobpulse}
+    POSTGRES_DB: ${POSTGRES_DB:-jobpulse}
+    POSTGRES_PORT: "5432"
+    DBT_PG_HOST: postgres
+    DAGSTER_PG_HOST: postgres
+    DAGSTER_PG_PORT: "5432"
+    OLLAMA_BASE_URL: http://host.docker.internal:11434
+    HTTP_CACHE_DIR: /app/data/http_cache
+    DLT_PIPELINES_DIR: /app/data/dlt
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - appdata:/app/data
+  depends_on:
+    postgres:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+  restart: unless-stopped
+
 services:
   postgres:
     image: pgvector/pgvector:pg16
@@ -20,10 +50,36 @@ services:
       retries: 20
     restart: unless-stopped
 
-  # dagster-webserver:   # Phase 5
-  # dagster-daemon:      # Phase 5
+  # One-shot: apply core migrations before anything else touches the database.
+  migrate:
+    <<: *app
+    build: .
+    pull_policy: build
+    command: ["python", "-m", "jobpulse.migrate"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dagster-webserver:
+    <<: *app
+    command: ["dagster-webserver", "-h", "0.0.0.0", "-p", "3000", "-w", "/opt/dagster/home/workspace.yaml"]
+    ports:
+      - "${DAGSTER_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3000/server_info')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  # Schedules, sensors, declarative automation, run queue.
+  dagster-daemon:
+    <<: *app
+    command: ["dagster-daemon", "run", "-w", "/opt/dagster/home/workspace.yaml"]
+
   # api:                 # Phase 8
   # frontend:            # Phase 8
 
 volumes:
   pgdata:
+  appdata:

@@ -52,6 +52,19 @@ class Settings(BaseSettings):
     langfuse_public_key: SecretStr | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_host: str = "https://cloud.langfuse.com"
+    # --- Orchestration (Dagster) ---
+    partitions_start_date: str = Field(
+        default="2026-11-19", description="First daily partition (first day with real data)."
+    )
+    taxonomy_review_threshold: int = Field(
+        default=20, ge=1, description="Unmapped skills that trigger a taxonomy-review run."
+    )
+    reextract_on_prompt_change: bool = Field(
+        default=False,
+        description="Launch re-extraction automatically when the prompt version changes "
+        "(default: only alert).",
+    )
+
     telegram_bot_token: SecretStr | None = None
     telegram_chat_id: str | None = None
 

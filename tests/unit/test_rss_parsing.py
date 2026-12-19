@@ -43,3 +43,18 @@ def test_parse_dou_title_company_with_legal_suffix() -> None:
 
 def test_parse_dou_title_without_company() -> None:
     assert parse_title("Data Engineer")["company"] is None
+
+
+def test_empty_body_is_an_error_not_zero_jobs() -> None:
+    from jobpulse.ingestion.sources.rss import EmptyFeedError, parse_feed
+
+    with pytest.raises(EmptyFeedError):
+        parse_feed("")
+    with pytest.raises(EmptyFeedError):
+        parse_feed("<html>Service unavailable</html>")
+    assert (
+        parse_feed(
+            '<?xml version="1.0"?><rss version="2.0"><channel><title>x</title></channel></rss>'
+        )
+        == []
+    )

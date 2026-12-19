@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import tempfile
 import time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
@@ -110,20 +112,43 @@ class PoliteClient:
         key = hashlib.sha256(url.encode()).hexdigest()[:32]
         return self.cache_dir / urlsplit(url).netloc / f"{key}.body"
 
+    def _read_cache(self, path: Path | None) -> str | None:
+        """Cached body if fresh and non-empty; an empty or unreadable file counts as a miss."""
+        if path is None:
+            return None
+        try:
+            if time.time() - path.stat().st_mtime >= self.settings.http_cache_ttl_s:
+                return None
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            return None
+        return text or None
+
+    @staticmethod
+    def _write_cache(path: Path, text: str) -> None:
+        """Write via temp file + fsync + rename, so a crash never leaves a truncated body."""
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=".body")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(text)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, path)
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
+
     def get(self, url: str, params: dict[str, Any] | None = None) -> Response:
         full_url = f"{url}?{urlencode(params, doseq=True)}" if params else url
         cache_path = self._cache_path(full_url)
-        if (
-            cache_path is not None
-            and cache_path.exists()
-            and time.time() - cache_path.stat().st_mtime < self.settings.http_cache_ttl_s
-        ):
+        cached = self._read_cache(cache_path)
+        if cached is not None:
             log.info("http_get", url=full_url, status=200, from_cache=True)
-            return Response(full_url, 200, cache_path.read_text(encoding="utf-8"), from_cache=True)
+            return Response(full_url, 200, cached, from_cache=True)
         resp = self._get_with_retries(full_url)
-        if cache_path is not None:
-            cache_path.parent.mkdir(parents=True, exist_ok=True)
-            cache_path.write_text(resp.text, encoding="utf-8")
+        if cache_path is not None and resp.text:
+            self._write_cache(cache_path, resp.text)
         return resp
 
     def _get_with_retries(self, url: str) -> Response:

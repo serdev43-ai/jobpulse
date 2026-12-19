@@ -1,0 +1,45 @@
+# Dagster instance for docker compose. Run/event/schedule storage lives in the `dagster` schema of
+# the jobpulse Postgres (one database to back up, no extra service).
+storage:
+  postgres:
+    postgres_db:
+      username: {env: POSTGRES_USER}
+      password: {env: POSTGRES_PASSWORD}
+      hostname: {env: DAGSTER_PG_HOST}
+      db_name: {env: POSTGRES_DB}
+      port: {env: DAGSTER_PG_PORT}
+      params:
+        options: "-c search_path=dagster"
+
+# Runs queue here. One ingestion run and one re-extraction at a time; within a run, pools
+# (one per source, one "llm") keep at most one step per source / LLM busy.
+run_coordinator:
+  module: dagster._core.run_coordinator
+  class: QueuedRunCoordinator
+
+concurrency:
+  runs:
+    max_concurrent_runs: 3
+    tag_concurrency_limits:
+      - key: "jobpulse/kind"
+        value: "ingest"
+        limit: 1
+      - key: "jobpulse/kind"
+        value: "reextract"
+        limit: 1
+  pools:
+    default_limit: 1
+
+# Marks runs whose worker died (e.g. the Docker VM restarted) as failed instead of "Started"
+# forever, so the failure sensor alerts on them.
+run_monitoring:
+  enabled: true
+  start_timeout_seconds: 180
+  max_runtime_seconds: 7200
+
+run_retries:
+  enabled: true
+  max_retries: 0   # step-level RetryPolicy handles transient errors; runs are not blindly retried
+
+telemetry:
+  enabled: false

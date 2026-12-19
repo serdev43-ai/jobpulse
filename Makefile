@@ -91,6 +91,26 @@ dbt-freshness: ## Source freshness check
 dbt-docs: ## Generate dbt docs (open target/index.html or `dbt docs serve`)
 	$(DBT) docs generate
 
+##@ Orchestration (Dagster)
+DAGSTER_EXEC := $(COMPOSE) exec -T dagster-webserver dagster asset materialize -m jobpulse.orchestration.definitions
+PARTITIONED := group:ingestion or group:core or group:extraction
+YESTERDAY := $(shell date -u -v-1d +%Y-%m-%d 2>/dev/null || date -u -d yesterday +%Y-%m-%d)
+.PHONY: dagster dagster-dev materialize backfill
+dagster: ## Open the Dagster UI (started by `make up`)
+	@echo "Dagster UI: http://localhost:$${DAGSTER_PORT:-3000}"; open "http://localhost:$${DAGSTER_PORT:-3000}" 2>/dev/null || true
+
+dagster-dev: ## Run Dagster locally without Docker (UI on :3000, state in data/dagster_home)
+	mkdir -p data/dagster_home && DAGSTER_HOME=$(CURDIR)/data/dagster_home $(UV) run dagster dev -m jobpulse.orchestration.definitions
+
+materialize: ## Materialize one day end to end in Docker (DAY=YYYY-MM-DD, default yesterday UTC)
+	$(DAGSTER_EXEC) --select "$(PARTITIONED)" --partition $(or $(DAY),$(YESTERDAY))
+	$(DAGSTER_EXEC) --select "group:marts"
+
+backfill: ## Backfill a date range, one run per asset (START=2026-11-19 END=2026-11-30)
+	@test -n "$(START)" -a -n "$(END)" || (echo "usage: make backfill START=YYYY-MM-DD END=YYYY-MM-DD"; exit 2)
+	$(DAGSTER_EXEC) --select "$(PARTITIONED)" --partition-range "$(START)...$(END)"
+	$(DAGSTER_EXEC) --select "group:marts"
+
 ##@ Quality
 .PHONY: lint fmt typecheck test test-unit test-int ci
 lint: ## Ruff lint + format check

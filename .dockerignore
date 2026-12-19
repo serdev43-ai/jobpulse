@@ -1,0 +1,13 @@
+.git
+.venv
+.env
+data
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+dbt/jobpulse/target
+dbt/jobpulse/logs
+dbt/jobpulse/dbt_packages
+node_modules
+evaluation/reports

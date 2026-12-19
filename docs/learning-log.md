@@ -41,3 +41,12 @@
 - Resource limits are part of the design: five parallel step processes (each importing dagster + dbt + dlt) on a shared laptop Docker VM coincided with Postgres dropping connections and the VM hanging (no OOM line in the logs, so the cause is likely, not proven). Executor `max_concurrent: 2` and per-source pools fixed the shape of the load.
 - A VM crash left every HTTP cache file at 0 bytes: JSON sources failed loudly, but the RSS parser happily returned "zero jobs". Now cache writes are atomic (temp file + fsync + rename), empty cache files count as misses, and an empty or non-RSS body raises instead of parsing to nothing. Dagster runs also use a throw-away dlt working dir, since dlt keeps its real state in Postgres.
 - `eager()` on a model that reads all partitions waits for *every* upstream partition to exist; with feeds that only list recent days that is never, so the marts use eager without the missing-deps clause.
+
+## Phase 6 — Embeddings, hybrid search, RAG
+- The ONNX export of bge-m3 gives the same vectors as the PyTorch model with a ~20 MB runtime; check the export's outputs (CLS pooling, normalisation, batch invariance) before trusting it.
+- `unaccent()` is STABLE, so a generated tsvector column needs an IMMUTABLE wrapper that pins the dictionary.
+- `websearch_to_tsquery` ANDs every word — useless for questions; OR the terms and let `ts_rank_cd` reward coverage.
+- At a few hundred rows Postgres rightly ignores the HNSW index (an exact scan is cheaper). Keep the query in the shape the index can serve and verify the plan with seqscan priced out.
+- RRF needs no score calibration; implementing it twice (SQL and Python) and asserting equality caught tie-ordering and NULL-rank details early.
+- Retrieval cannot count. Aggregate questions get a statistics block from the marts with its own citation, and small samples are said out loud.
+- Without verified labels, metrics are a regression baseline, not a quality claim — and keyword-rule labels favour full text; the per-language table showed exactly that.

@@ -58,6 +58,20 @@ make backfill START=2026-12-12 END=2026-12-18  # one run for the whole range (on
 
 The daily schedule (06:17 Europe/Kyiv) ships stopped; switch it on in the UI to collect every day.
 
+Search and grounded answers (bge-m3 on CPU; the first `make embed` downloads ~2.3 GB once):
+
+```bash
+make embed                                   # chunk + embed every canonical vacancy into pgvector
+make ask Q="Which skills should a junior data engineer learn for remote EU roles?"
+make ask Q="Віддалені вакансії з Airflow" ARGS="--region EU_REMOTE"
+make eval                                    # retrieval metrics (dev + CI fixture gate) and extraction
+```
+
+Answers cite vacancies as `[n]` with their URLs and mart statistics as `[S1]`. Without a running
+LLM the answerer is a labelled extractive template (`extractive_v1`); with `LLM_PROVIDER=ollama`
+the `answer_v1` prompt is used. In Dagster, `vacancy_chunks` and `vacancy_embeddings` follow the
+marts automatically.
+
 `make help` lists every target. An optional Langfuse stack will live in `docker-compose.obs.yml` (`make obs-up`).
 
 ## Findings
@@ -67,6 +81,7 @@ Snapshot answers to Q1–Q5 with their caveats: [docs/findings.md](docs/findings
 ## Docs
 
 - [Project brief](docs/project-brief.md)
+- [Chunking](docs/chunking.md) · [Evaluation](docs/evaluation.md) · [Vector query plan](docs/sql/explain_vector.md)
 - [Architecture decision records](docs/adr/)
 
 ## License

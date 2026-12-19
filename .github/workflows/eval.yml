@@ -1,0 +1,70 @@
+name: Eval
+
+# Retrieval regression gate on a committed fixture (60 vacancies, snippets ≤ 300 chars,
+# precomputed bge-m3 vectors) — no model download, no network beyond GitHub.
+on:
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"  # weekly, Monday 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_PYTHON: "3.12"
+  LOG_JSON: "false"
+
+jobs:
+  retrieval:
+    name: Retrieval metrics (fixture)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: jobpulse
+          POSTGRES_PASSWORD: jobpulse  # pragma: allowlist secret (throw-away CI service)
+          POSTGRES_DB: jobpulse
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U jobpulse -d jobpulse"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://jobpulse:jobpulse@localhost:5432/jobpulse  # pragma: allowlist secret (throw-away CI service)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --all-groups --locked
+      - name: Retrieval eval + threshold check
+        run: uv run python -m jobpulse.evaluation.retrieval_eval --fixture --check --no-doc | tee eval-summary.md
+      - name: LLM-judged answer metrics
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "LLM-judged metrics skipped: GEMINI_API_KEY secret is not set." | tee -a eval-summary.md
+          else
+            echo "LLM-judged metrics: not implemented yet (TBD, see docs/evaluation.md)." | tee -a eval-summary.md
+          fi
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: retrieval-eval-report
+          path: |
+            evaluation/reports/retrieval_fixture_*.json
+            eval-summary.md
+      - name: Comment summary on the PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body-file eval-summary.md

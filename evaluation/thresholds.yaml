@@ -1,0 +1,13 @@
+# Retrieval regression gate (CI, dataset "fixture"). Values = measured on 2026-12-19 minus 0.05.
+# Measured: fulltext hit@5 0.900 recall@10 0.865 mrr@10 0.850 · vector 0.900 / 0.745 / 0.810 ·
+# hybrid 1.000 / 0.930 / 0.925 (evaluation/reports/retrieval_fixture_2026-12-19.json).
+# Raise them when retrieval improves; never lower them to make a red build green without an ADR.
+fixture:
+  hybrid:
+    hit@5: 0.95
+    recall@10: 0.88
+    mrr@10: 0.875
+  fulltext:
+    recall@10: 0.815
+  vector:
+    recall@10: 0.695

@@ -50,6 +50,29 @@ build-core: ## Rebuild core.vacancies from raw tables
 retention: ## Apply the retention policy (DRY=1 for a dry run)
 	$(UV) run python -m jobpulse.clean.retention $(if $(DRY),--dry-run)
 
+##@ Retrieval and RAG
+.PHONY: embed ask eval eval-retrieval rag-golden rag-fixture
+embed: ## Chunk all canonical vacancies and embed new chunks with bge-m3 (downloads ~2.3 GB once)
+	$(UV) run python -m jobpulse.embeddings.index
+
+ask: ## Grounded answer with citations: make ask Q="Which skills ... ?" [ARGS="--region EU_REMOTE"]
+	@test -n "$(Q)" || (echo 'usage: make ask Q="your question"' && exit 2)
+	$(UV) run python -m jobpulse.retrieval.rag "$(Q)" $(ARGS)
+
+eval-retrieval: ## Retrieval metrics on the dev DB (full golden set) → docs/evaluation.md
+	$(UV) run python -m jobpulse.evaluation.retrieval_eval
+
+eval: ## All evaluations: dev retrieval, CI fixture gate (with thresholds), extraction
+	$(UV) run python -m jobpulse.evaluation.retrieval_eval
+	$(UV) run python -m jobpulse.evaluation.retrieval_eval --fixture --check
+	$(UV) run python -m jobpulse.evaluation.extraction_eval
+
+rag-golden: ## Re-draft unverified RAG golden questions from their rules (verified ones are kept)
+	$(UV) run python scripts/draft_rag_golden.py
+
+rag-fixture: ## Rebuild the CI fixture (60 vacancies, ≤300-char snippets, bge-m3 vectors)
+	$(UV) run python -m jobpulse.evaluation.rag_fixture build
+
 ##@ Extraction and evaluation
 .PHONY: extract reextract label-sample label label-status eval-extraction bakeoff
 extract: ## LLM extraction of new vacancies (LIMIT=50 PROVIDER=ollama|gemini|rules MODEL=...)

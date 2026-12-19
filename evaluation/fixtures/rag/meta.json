@@ -1,0 +1,6 @@
+{
+  "embed_model_id": "BAAI/bge-m3@5617a9f61b:onnx",
+  "n_vacancies": 60,
+  "n_vectors": 130,
+  "snippet_chars": 300
+}

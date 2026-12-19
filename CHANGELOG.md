@@ -13,6 +13,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Extraction: provider-agnostic structured extraction (Ollama, Gemini, rules baseline, fake) with Pydantic validation and repair turns; versioned prompts; content-hash cache; `core.extractions`, `core.extraction_skills`, `core.skill_unmapped`, `core.llm_calls`; skill taxonomy seed (151 skills) with fuzzy normalisation; ADR 0004.
 - Evaluation: labelling CLI with a stratified 50-item golden sample (labels pending), extraction accuracy report, model bake-off script.
 - dbt project: staging/intermediate/marts for Q1–Q5 plus extraction quality, enforced contracts, grain/PII/relationship tests, source freshness, exposures, NBU FX seed; offline dbt build test on fixtures; ADR 0005; snapshot findings.
+- Orchestration: Dagster assets for dlt ingestion (per source), core, extraction (multi-asset) and dbt models with daily UTC partitions and single-run backfills; blocking asset checks (duplicates, PII, empty day, extraction failure rate, versions) and warnings (volume 3σ, unmapped skills); freshness policy; retries; per-source and LLM pools; daily schedule (06:17 Kyiv), eager downstream automation; prompt-version, unmapped-skill and run-failure sensors with optional Telegram alerts; Docker image with webserver, daemon and one-shot migrations; `make materialize`, `make backfill`, `make dagster`; ADR 0006.
 
 ### Fixed
+- HTTP dev cache writes are atomic and empty cache files are ignored; an empty or non-RSS feed body raises instead of yielding zero vacancies.
 - Same-company re-posts of one role per country inside one source are now one duplicate group.

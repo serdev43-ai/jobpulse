@@ -31,3 +31,13 @@
 - Growth as share change (pp) with a minimum sample, not raw counts: adding a source must not look like market growth.
 - Tables instead of incremental models at this size: simpler, and a prompt/model switch rewrites everything anyway.
 - Dropping a package (dbt_utils) for two 5-line tests made the build fully offline for CI.
+
+## Phase 5 — Dagster orchestration
+- Partitions are only useful if a partition can be re-run: every asset takes a time window and writes with merge/upsert/content-hash cache, so "rerun yesterday" is safe by construction.
+- Backfill policy matters for politeness: one run per partition would fetch a feed N times; `BackfillPolicy.single_run()` makes a 7-day backfill one window and one request per feed.
+- Checks belong where the window is known: blocking checks inside the partitioned asset stop extraction and marts from running on a bad day.
+- dagster-dbt needs unique asset keys per dbt source, so the extraction step became a multi-asset that names every table it writes — the lineage graph became more honest as a side effect.
+- `from __future__ import annotations` breaks Dagster's runtime check of the `context` type hint; orchestration modules do without it.
+- Resource limits are part of the design: five parallel step processes (each importing dagster + dbt + dlt) on a shared laptop Docker VM coincided with Postgres dropping connections and the VM hanging (no OOM line in the logs, so the cause is likely, not proven). Executor `max_concurrent: 2` and per-source pools fixed the shape of the load.
+- A VM crash left every HTTP cache file at 0 bytes: JSON sources failed loudly, but the RSS parser happily returned "zero jobs". Now cache writes are atomic (temp file + fsync + rename), empty cache files count as misses, and an empty or non-RSS body raises instead of parsing to nothing. Dagster runs also use a throw-away dlt working dir, since dlt keeps its real state in Postgres.
+- `eager()` on a model that reads all partitions waits for *every* upstream partition to exist; with feeds that only list recent days that is never, so the marts use eager without the missing-deps clause.

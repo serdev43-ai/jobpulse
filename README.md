@@ -49,6 +49,15 @@ make extract PROVIDER=rules   # field extraction (rules baseline; PROVIDER=ollam
 make dbt-build                # seeds, marts, contracts and data tests
 ```
 
+Orchestrated (Dagster, started by `make up`, UI on http://localhost:3000):
+
+```bash
+make materialize DAY=2026-12-18             # one UTC day: sources → core → extraction → marts
+make backfill START=2026-12-12 END=2026-12-18  # one run for the whole range (one request per feed)
+```
+
+The daily schedule (06:17 Europe/Kyiv) ships stopped; switch it on in the UI to collect every day.
+
 `make help` lists every target. An optional Langfuse stack will live in `docker-compose.obs.yml` (`make obs-up`).
 
 ## Findings

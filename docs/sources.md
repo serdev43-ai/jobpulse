@@ -18,3 +18,6 @@ Redistribution: public artifacts (repo, demo) contain titles, companies, links, 
 - **Endpoint:** `https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&date=YYYYMMDD&json` — documented open-data API of the National Bank of Ukraine, no key.
 - **robots.txt (checked 2026-12-18):** `User-agent: *` / `Disallow:` (nothing disallowed).
 - **Use:** ~10 requests per month via `scripts/fetch_nbu_fx.py` (shared polite client, rate-limited). Rates are public official data; the seed stores rate + date + source.
+
+## Backfills and politeness
+Dagster backfills run as **one run per range** (`BackfillPolicy.single_run()`, ADR 0006): a 7-day backfill fetches each feed once with a 7-day filter window, the same number of requests as a daily run. Feeds only list recent postings, so a backfill recovers what the feed still shows and nothing older. In development the HTTP cache (`HTTP_CACHE_DIR`, 6 h TTL) also absorbs repeated runs.

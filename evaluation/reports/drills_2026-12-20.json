@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-20T08:54:50+00:00",
+  "drills": {
+    "a_source_429_503": {
+      "himalayas_http_calls": 3,
+      "dou_statuses": [
+        503,
+        429,
+        200,
+        200,
+        200
+      ],
+      "failed_sources": {
+        "himalayas": "ResourceExtractionError"
+      },
+      "raw_rows_during_outage": {
+        "dou": 3,
+        "djinni": 3,
+        "himalayas": 0,
+        "arbeitnow": 1,
+        "remoteok": 1,
+        "core": 8,
+        "core_distinct": 8
+      },
+      "raw_rows_after_two_reruns": {
+        "dou": 3,
+        "djinni": 3,
+        "himalayas": 1,
+        "arbeitnow": 1,
+        "remoteok": 1,
+        "core": 9,
+        "core_distinct": 9
+      }
+    },
+    "b_schema_drift": {
+      "exception_chain": [
+        "PipelineStepFailed",
+        "NormalizeJobFailed",
+        "DataValidationError"
+      ],
+      "raw_rows_before": 1,
+      "plain_rerun": "fails again: dlt retries the pending package",
+      "aborted_packages": 1,
+      "raw_rows_after_fix": 1,
+      "contract": "columns: freeze, data_type: freeze"
+    },
+    "c_llm_down_mid_run": {
+      "canonical_vacancies": 9,
+      "run1": {
+        "ok": 4,
+        "failed": 5
+      },
+      "run2": {
+        "cache_hits": 4,
+        "provider_calls": 5,
+        "ok": 5
+      },
+      "run3": {
+        "provider_calls": 0,
+        "cache_hits": 9
+      },
+      "statuses": {
+        "extract_v1@0ff6213e9e": {
+          "ok": 9
+        }
+      }
+    },
+    "d_invalid_llm_output": {
+      "run1": {
+        "ok": 6,
+        "invalid": 3,
+        "provider_calls": 15
+      },
+      "check_before": {
+        "extractions": 9,
+        "invalid": 3,
+        "failure_rate": 0.3333
+      },
+      "run2_skipped_invalid": 3,
+      "run3_retry_invalid": {
+        "ok": 3,
+        "provider_calls": 3
+      },
+      "check_after": {
+        "extractions": 9,
+        "invalid": 0,
+        "failure_rate": 0.0
+      }
+    },
+    "f_late_arriving": {
+      "raw_rows_day1": 1,
+      "late_2d_caught_by_lag": 1,
+      "late_5d_after_regular_run": 0,
+      "late_5d_after_backfill": 1,
+      "raw_rows_final": 3,
+      "backfill_command": "make backfill START=2026-12-09 END=2026-12-20"
+    },
+    "g_prompt_change": {
+      "sensor_run_key": "reextract-rules_v2",
+      "rows_by_version": {
+        "rules_v2": {
+          "ok": 9
+        },
+        "rules_v1": {
+          "ok": 9
+        }
+      },
+      "rerun_cache_hits": 9,
+      "dbt_switch": "DBT_CURRENT_PROMPT_VERSION=rules_v2 make dbt-build"
+    },
+    "h_embedding_blue_green": {
+      "chunks": 11,
+      "green_prepared": 11,
+      "live_after_prepare": {
+        "hashing-test-embedder": 11
+      },
+      "switched": 11,
+      "live_after_switch": {
+        "hashing-test-embedder-green": 11
+      },
+      "rollback_rows": 11,
+      "blue_cache_rows_retired": 11
+    },
+    "retention_on_fixture": {
+      "dry_run": {
+        "raw_descriptions_purged": 3,
+        "vacancies_archived": 3
+      },
+      "run": {
+        "raw_descriptions_purged": 3,
+        "vacancies_archived": 3
+      },
+      "rerun": {
+        "raw_descriptions_purged": 0,
+        "vacancies_archived": 0
+      },
+      "live_vacancies_before": 9,
+      "live_vacancies_after": 6
+    }
+  }
+}

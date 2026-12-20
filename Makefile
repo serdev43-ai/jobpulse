@@ -150,6 +150,18 @@ backfill: ## Backfill a date range, one run per asset (START=2026-11-19 END=2026
 
 ##@ Quality
 .PHONY: lint fmt typecheck test test-unit test-int ci
+drills: ## All failure drills on the test DB → evaluation/reports/drills_<date>.json
+	JOBPULSE_DRILL_REPORT=1 $(UV) run pytest tests/drills -m drill -q
+
+drill-%: ## One drill: make drill-a | b | c | d | f | g | h | retention (see docs/runbook.md)
+	JOBPULSE_DRILL_REPORT=1 $(UV) run pytest tests/drills -m drill -q -k "test_$*_"
+
+ingest-abort-pending: ## Drop dlt packages left by a failed load (SOURCE=himalayas), see runbook
+	$(UV) run python -m jobpulse.ingestion.pipeline --source $(or $(SOURCE),all) --abort-pending
+
+embed-switch: ## Blue/green embedding switch: ACTION=status|prepare|switch|retire MODEL=… MODEL_ID=…
+	$(UV) run python -m jobpulse.embeddings.switch $(or $(ACTION),status) $(if $(MODEL),--model $(MODEL)) $(if $(MODEL_ID),--model-id '$(MODEL_ID)')
+
 lint: ## Ruff lint + format check
 	$(UV) run ruff check .
 	$(UV) run ruff format --check .

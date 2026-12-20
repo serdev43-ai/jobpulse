@@ -94,5 +94,11 @@ def test_sensors_and_jobs(defs: dg.Definitions) -> None:
         assert defs.resolve_sensor_def(name) is not None
     auto = defs.resolve_sensor_def("jobpulse_automation")
     assert auto.default_status == dg.DefaultSensorStatus.RUNNING
-    for job in ("daily_ingest", "reextract_job", "taxonomy_review_job"):
+    for job in ("daily_ingest", "reextract_job", "taxonomy_review_job", "retention"):
         assert defs.resolve_job_def(job) is not None
+
+
+def test_retention_is_scheduled_weekly(defs: dg.Definitions) -> None:
+    schedule = defs.resolve_schedule_def("retention_schedule")
+    assert schedule.cron_schedule == "40 3 * * 0"
+    assert schedule.job_name == "retention"

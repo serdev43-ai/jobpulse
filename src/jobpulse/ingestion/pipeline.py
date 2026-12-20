@@ -3,6 +3,7 @@
     python -m jobpulse.ingestion.pipeline --source dou
     python -m jobpulse.ingestion.pipeline --source all
     python -m jobpulse.ingestion.pipeline --source himalayas --since 2026-12-01   # backfill window
+    python -m jobpulse.ingestion.pipeline --source himalayas --abort-pending       # after a failed load
 
 Each source loads into its own dataset `raw_<source>` (table `jobs`). dlt keeps the incremental
 cursor in the destination (`_dlt_pipeline_state`), so a fresh container still resumes where the
@@ -84,14 +85,41 @@ def run_source(
     return info
 
 
+def abort_pending(source: str, settings: Settings | None = None) -> list[str]:
+    """Drop load packages a failed run left behind (e.g. a contract violation).
+
+    dlt keeps a failed package and retries *it* on the next run, ignoring newly extracted data,
+    so after fixing a schema problem the stale package must go first (docs/runbook.md, drill b).
+    Returns the dropped load ids.
+    """
+    settings = settings or get_settings()
+    pipeline = make_pipeline(source, settings)
+    pending = list(pipeline.list_normalized_load_packages()) + list(
+        pipeline.list_extracted_load_packages()
+    )
+    if pending:
+        pipeline.abort_packages()
+    log.warning("pending_packages_aborted", source=source, load_ids=pending)
+    return pending
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
     parser.add_argument("--source", default="all", choices=["all", *SOURCES])
     parser.add_argument("--since", type=lambda s: datetime.fromisoformat(s).replace(tzinfo=UTC))
     parser.add_argument("--until", type=lambda s: datetime.fromisoformat(s).replace(tzinfo=UTC))
+    parser.add_argument(
+        "--abort-pending",
+        action="store_true",
+        help="drop packages left by a failed load, then exit",
+    )
     args = parser.parse_args(argv)
     settings = get_settings()
     configure_logging(settings.log_level, json=settings.log_json)
+    if args.abort_pending:
+        for name in list(SOURCES) if args.source == "all" else [args.source]:
+            abort_pending(name, settings)
+        return
     bind_context(run_id=str(uuid.uuid4()))
     names = list(SOURCES) if args.source == "all" else [args.source]
     failed: list[str] = []

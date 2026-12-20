@@ -167,7 +167,9 @@ class PoliteClient:
         @retry(
             retry=retry_if_exception(_is_retryable),
             stop=stop_after_attempt(self.settings.http_max_attempts),
-            wait=wait_exponential_jitter(multiplier=2, max=120, jitter=2),
+            wait=wait_exponential_jitter(
+                initial=self.settings.http_backoff_s, max=120, jitter=self.settings.http_backoff_s
+            ),
             before_sleep=before_sleep,
             reraise=True,
         )

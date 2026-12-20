@@ -88,6 +88,11 @@ class Settings(BaseSettings):
     user_agent: str = "jobpulse-portfolio/0.1 (+https://github.com/jobpulse-portfolio)"
     rate_limit_rps: float = Field(default=0.5, gt=0, description="Requests per second per host.")
     http_timeout_s: float = 30.0
+    http_backoff_s: float = Field(
+        default=2.0,
+        gt=0,
+        description="Base of the exponential retry backoff (2, 4, 8 … s + jitter).",
+    )
     http_max_attempts: int = Field(default=5, ge=1)
     http_cache_dir: str | None = Field(
         default=None, description="If set, raw HTTP responses are cached on disk (dev only)."

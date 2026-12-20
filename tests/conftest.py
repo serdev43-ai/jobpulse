@@ -112,6 +112,7 @@ def test_settings(tmp_path: Path, test_database_url: str) -> Settings:
         rate_limit_rps=1000,
         http_cache_dir=None,
         http_max_attempts=3,
+        http_backoff_s=0.01,
         ingest_lookback_days=3650,
         dlt_pipelines_dir=str(tmp_path / "dlt"),
         llm_provider="fake",

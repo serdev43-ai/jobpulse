@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars (gitignored). Credentials go in env vars, not here.
+github_owner      = "your-github-user"
+github_repository = "jobpulse"
+enable_neon       = false

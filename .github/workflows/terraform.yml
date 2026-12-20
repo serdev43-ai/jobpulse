@@ -1,0 +1,45 @@
+name: Terraform
+
+on:
+  push:
+    branches: [main]
+    paths: ["infra/terraform/**", ".github/workflows/terraform.yml"]
+  pull_request:
+    paths: ["infra/terraform/**", ".github/workflows/terraform.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: fmt, validate, plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: infra/terraform
+    env:
+      TF_IN_AUTOMATION: "1"
+      TF_INPUT: "0"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -lockfile=readonly
+      - run: terraform validate
+      # Plan only: CI never applies. Without the owner's tokens there is nothing to plan
+      # against (both providers need credentials even to configure), so the step says so.
+      - name: terraform plan
+        env:
+          GITHUB_TOKEN: ${{ secrets.TF_GITHUB_TOKEN }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          TF_VAR_github_owner: ${{ github.repository_owner }}
+          TF_VAR_github_repository: ${{ github.event.repository.name }}
+        run: |
+          if [ -z "$GITHUB_TOKEN" ] || [ -z "$NEON_API_KEY" ]; then
+            echo "::notice::terraform plan skipped: TF_GITHUB_TOKEN / NEON_API_KEY secrets not set (owner action, see infra/terraform/README.md)"
+            exit 0
+          fi
+          terraform plan -lock=false -var enable_neon=true

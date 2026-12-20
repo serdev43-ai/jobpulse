@@ -9,6 +9,8 @@ evaluation/reports/retrieval_<dataset>_<date>.json and the table between the RET
 docs/evaluation.md. With --check, exits 1 if a metric is below evaluation/thresholds.yaml.
 
 LLM-judged answer metrics (faithfulness etc.) are not part of this gate yet: no LLM runs here.
+With Langfuse configured, each question × mode becomes an `eval_retrieval` trace carrying
+hit@5 / recall@10 / mrr@10 as scores, so a regression can be opened question by question.
 """
 
 from __future__ import annotations
@@ -40,6 +42,7 @@ from jobpulse.evaluation.retrieval_metrics import (
 )
 from jobpulse.logging import configure_logging, get_logger
 from jobpulse.migrate import migrate
+from jobpulse.obs.tracing import Tracer, get_tracer
 from jobpulse.retrieval.filters import Filters
 from jobpulse.retrieval.hybrid import Mode, search
 
@@ -61,7 +64,9 @@ def evaluate(
     rrf_k: int = 60,
     candidates: int = 50,
     ef_search: int = 80,
+    tracer: Tracer | None = None,
 ) -> dict[str, Any]:
+    tr = tracer or Tracer(None)
     questions = [g for g in golden if g["relevant_vacancy_ids"]]
     vectors = embedder.embed_query([g["question"] for g in questions])
     per_mode: dict[str, list[dict[str, float]]] = defaultdict(list)
@@ -72,18 +77,23 @@ def evaluate(
         filters = Filters(**g.get("filters", {}))
         row: dict[str, Any] = {"id": g["id"], "lang": g["lang"], "n_relevant": len(relevant)}
         for mode in MODES:
-            hits = search(
-                conn, g["question"], qv, embedder.model_id, mode=mode, k=rrf_k,
-                candidates=candidates, max_per_vacancy=1, top_k=10, ef_search=ef_search,
-                filters=filters, engine="sql" if mode == "hybrid" else "python",
-            )  # fmt: skip
-            conn.rollback()  # SET LOCAL ends with the transaction
-            ranking = dedupe([h.vacancy_id for h in hits])
-            m = {
-                "hit@5": hit_at_k(ranking, relevant, 5),
-                "recall@10": recall_at_k(ranking, relevant, 10),
-                "mrr@10": reciprocal_rank(ranking, relevant, 10),
-            }
+            meta = {"question_id": g["id"], "mode": mode, "embed_model_id": embedder.model_id}
+            with tr.span("eval_retrieval", input={"question": g["question"]}, metadata=meta) as sp:
+                hits = search(
+                    conn, g["question"], qv, embedder.model_id, mode=mode, k=rrf_k,
+                    candidates=candidates, max_per_vacancy=1, top_k=10, ef_search=ef_search,
+                    filters=filters, engine="sql" if mode == "hybrid" else "python",
+                )  # fmt: skip
+                conn.rollback()  # SET LOCAL ends with the transaction
+                ranking = dedupe([h.vacancy_id for h in hits])
+                m = {
+                    "hit@5": hit_at_k(ranking, relevant, 5),
+                    "recall@10": recall_at_k(ranking, relevant, 10),
+                    "mrr@10": reciprocal_rank(ranking, relevant, 10),
+                }
+                sp.update(output={"ranking": ranking[:10]})
+                for name, value in m.items():
+                    tr.score(sp.trace_id, name, value, comment=f"{g['id']} {mode}")
             per_mode[mode].append(m)
             by_lang[g["lang"]][mode].append(m)
             row[mode] = {k: round(v, 4) for k, v in m.items()}
@@ -130,7 +140,7 @@ def run_fixture(base_url: str) -> tuple[dict[str, Any], str]:
         conn.commit()
     build_index(embedder=embedder, database_url=url, docs=[to_doc(v) for v in vacancies])
     with psycopg.connect(url) as conn:
-        return evaluate(conn, embedder, golden), embedder.model_id
+        return evaluate(conn, embedder, golden, tracer=get_tracer()), embedder.model_id
 
 
 def run_dev(database_url: str) -> tuple[dict[str, Any], str]:
@@ -145,7 +155,7 @@ def run_dev(database_url: str) -> tuple[dict[str, Any], str]:
             g["relevant_vacancy_ids"] = [v for v in g["relevant_vacancy_ids"] if v in known]
         return (
             evaluate(conn, embedder, golden, rrf_k=s.rrf_k, candidates=s.retrieval_candidates,
-                     ef_search=s.hnsw_ef_search),
+                     ef_search=s.hnsw_ef_search, tracer=get_tracer()),
             embedder.model_id,
         )  # fmt: skip
 
@@ -222,6 +232,7 @@ def main(argv: list[str] | None = None) -> None:
         "rrf_k": s.rrf_k,
         "result": result,
     }
+    get_tracer().flush()
     REPORTS.mkdir(parents=True, exist_ok=True)
     out = REPORTS / f"retrieval_{dataset}_{report['generated_at'][:10]}.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -37,3 +37,16 @@ def test_empty_env_values_are_treated_as_unset(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setenv("LANGFUSE_SECRET_KEY", "")
     s = Settings(_env_file=None)  # type: ignore[call-arg]
     assert not s.langfuse_enabled
+
+
+def test_env_example_documents_every_setting() -> None:
+    """Config only via env, and `.env.example` documents every variable."""
+    import re
+    from pathlib import Path
+
+    from jobpulse.config import Settings
+
+    doc = Path(__file__).parents[2].joinpath(".env.example").read_text(encoding="utf-8")
+    documented = set(re.findall(r"^#?\s*([A-Z][A-Z0-9_]+)=", doc, re.MULTILINE))
+    missing = [name.upper() for name in Settings.model_fields if name.upper() not in documented]
+    assert missing == []

@@ -122,6 +122,17 @@ DAGSTER_EXEC := $(COMPOSE) exec -T dagster-webserver dagster asset materialize -
 PARTITIONED := group:ingestion or group:core or group:extraction
 YESTERDAY := $(shell date -u -v-1d +%Y-%m-%d 2>/dev/null || date -u -d yesterday +%Y-%m-%d)
 .PHONY: dagster dagster-dev materialize backfill
+obs-up: ## OPTIONAL self-hosted Langfuse on :3100 (~2.5 GB RAM; secrets in .env.obs)
+	bash scripts/obs_env.sh .env.obs
+	docker compose -f docker-compose.obs.yml --env-file .env.obs up -d --wait
+	@echo "Langfuse UI: http://localhost:3100 — set LANGFUSE_HOST=http://localhost:3100 and the OBS_*_KEY values in .env"
+
+obs-down: ## Stop the self-hosted Langfuse (data volumes kept)
+	docker compose -f docker-compose.obs.yml --env-file .env.obs down
+
+obs-stats: ## Memory of the observability containers
+	docker stats --no-stream $$(docker compose -f docker-compose.obs.yml --env-file .env.obs ps -q)
+
 dagster: ## Open the Dagster UI (started by `make up`)
 	@echo "Dagster UI: http://localhost:$${DAGSTER_PORT:-3000}"; open "http://localhost:$${DAGSTER_PORT:-3000}" 2>/dev/null || true
 

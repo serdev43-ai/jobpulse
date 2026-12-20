@@ -25,6 +25,7 @@ import psycopg
 
 from jobpulse.embeddings.embedder import Vectors
 from jobpulse.embeddings.index import to_pgvector
+from jobpulse.obs.tracing import Tracer
 from jobpulse.retrieval.filters import Filters
 from jobpulse.retrieval.fulltext import FULLTEXT_CTE, fulltext_search, tsquery_text
 from jobpulse.retrieval.vector import VECTOR_CTE, set_search_params, vector_search
@@ -161,41 +162,67 @@ def search(
     ef_search: int = 80,
     filters: Filters | None = None,
     engine: Literal["sql", "python"] = "sql",
+    tracer: Tracer | None = None,
 ) -> list[Hit]:
-    """One entry point for the API, RAG and evaluation (fulltext-only / vector-only / hybrid)."""
+    """One entry point for the API, RAG and evaluation (fulltext-only / vector-only / hybrid).
+
+    `tracer` adds one span per step (no-op when tracing is off).
+    """
+    tr = tracer or Tracer(None)
+    params = {"candidates": candidates, "ef_search": ef_search, "k": k, "top_k": top_k}
     if mode == "hybrid" and engine == "sql":
         if query_vector is None:
             raise ValueError("hybrid search needs a query vector")
-        return hybrid_search_sql(
-            conn,
-            query,
-            query_vector,
-            model_id,
-            k=k,
-            candidates=candidates,
-            max_per_vacancy=max_per_vacancy,
-            top_k=top_k,
-            ef_search=ef_search,
-            filters=filters,
-        )
-    ranked: dict[str, Sequence[tuple[str, str, int]]] = {}
-    if mode in ("hybrid", "fulltext"):
-        ranked["fulltext"] = [
-            (c, v, r)
-            for c, v, r, _ in fulltext_search(conn, query, candidates=candidates, filters=filters)
-        ]
-    if mode in ("hybrid", "vector"):
-        if query_vector is None:
-            raise ValueError(f"{mode} search needs a query vector")
-        ranked["vector"] = [
-            (c, v, r)
-            for c, v, r, _ in vector_search(
+        with tr.span("retrieve_hybrid_sql", as_type="retriever", metadata=params) as sp:
+            hits = hybrid_search_sql(
                 conn,
+                query,
                 query_vector,
                 model_id,
+                k=k,
                 candidates=candidates,
+                max_per_vacancy=max_per_vacancy,
+                top_k=top_k,
                 ef_search=ef_search,
                 filters=filters,
             )
-        ]
-    return rrf_fuse(ranked, k=k, max_per_vacancy=max_per_vacancy, top_k=top_k)
+            sp.update(output=_hit_summary(hits))
+        return hits
+    ranked: dict[str, Sequence[tuple[str, str, int]]] = {}
+    if mode in ("hybrid", "fulltext"):
+        with tr.span("retrieve_fulltext", as_type="retriever", metadata=params) as sp:
+            ranked["fulltext"] = [
+                (c, v, r)
+                for c, v, r, _ in fulltext_search(
+                    conn, query, candidates=candidates, filters=filters
+                )
+            ]
+            sp.update(output={"candidates": len(ranked["fulltext"])})
+    if mode in ("hybrid", "vector"):
+        if query_vector is None:
+            raise ValueError(f"{mode} search needs a query vector")
+        with tr.span("retrieve_vector", as_type="retriever", metadata=params) as sp:
+            ranked["vector"] = [
+                (c, v, r)
+                for c, v, r, _ in vector_search(
+                    conn,
+                    query_vector,
+                    model_id,
+                    candidates=candidates,
+                    ef_search=ef_search,
+                    filters=filters,
+                )
+            ]
+            sp.update(output={"candidates": len(ranked["vector"])})
+    with tr.span("rrf_fuse", metadata=params) as sp:
+        hits = rrf_fuse(ranked, k=k, max_per_vacancy=max_per_vacancy, top_k=top_k)
+        sp.update(output=_hit_summary(hits))
+    return hits
+
+
+def _hit_summary(hits: Sequence[Hit]) -> dict[str, Any]:
+    return {
+        "hits": len(hits),
+        "vacancies": [h.vacancy_id for h in hits],
+        "top_score": round(hits[0].score, 6) if hits else None,
+    }

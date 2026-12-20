@@ -130,3 +130,25 @@ def test_markdown_says_who_labelled() -> None:
     )
     assert "(assistant: 2)" in md
     assert "not yet reviewed by the owner" in md
+
+
+def test_tracer_without_keys_is_a_noop() -> None:
+    from jobpulse.config import Settings
+    from jobpulse.obs.tracing import build_tracer
+
+    tracer = build_tracer(Settings(langfuse_public_key=None, langfuse_secret_key=None))
+    assert not tracer.enabled
+    with tracer.span("anything", input={"q": "x"}) as span:
+        span.update(output="ignored")
+        assert span.trace_id is None
+    tracer.score(None, "faithfulness", 1.0)
+    tracer.flush()
+
+
+def test_trace_mask_redacts_and_truncates() -> None:
+    from jobpulse.obs.tracing import MAX_CHARS, mask
+
+    out = mask(data={"q": "mail jobs@acme.io", "n": 3, "msgs": [{"c": "x" * (MAX_CHARS + 50)}]})
+    assert out["q"] == "mail [EMAIL]"
+    assert out["n"] == 3
+    assert len(out["msgs"][0]["c"]) == MAX_CHARS + 1

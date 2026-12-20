@@ -35,6 +35,7 @@ from jobpulse.extraction.providers.base import LLMError, LLMProvider, LLMResult,
 from jobpulse.extraction.schema import VacancyExtractionV1, json_schema
 from jobpulse.extraction.taxonomy import Taxonomy, load_taxonomy, normalize_key
 from jobpulse.logging import bind_context, configure_logging, get_logger
+from jobpulse.obs.tracing import Tracer, get_tracer
 
 log = get_logger(__name__)
 
@@ -114,6 +115,7 @@ class Outcome:
     attempts: int
     error: str | None
     calls: list[CallLog] = field(default_factory=list)
+    trace_id: str | None = None
 
 
 def vacancy_text(row: dict[str, Any]) -> str:
@@ -148,33 +150,79 @@ async def extract_one(
     schema: dict[str, Any],
     max_attempts: int,
     seed: int,
+    tracer: Tracer | None = None,
+    prompt_version: str | None = None,
+) -> Outcome:
+    """Call → validate → repair turn(s); one trace per vacancy, one generation per attempt."""
+    tr = tracer or Tracer(None)
+    meta = {
+        "vacancy_id": vac.vacancy_id,
+        "content_hash": vac.content_hash,
+        "prompt_version": prompt_version or prompt.version,
+        "model_id": provider.model_id,
+        "provider": provider.name,
+    }
+    with tr.span("extract_vacancy", input={"title": vac.title}, metadata=meta) as root:
+        out = await _attempts(
+            provider, prompt, vac, schema=schema, max_attempts=max_attempts, seed=seed, tracer=tr
+        )
+        out.trace_id = root.trace_id
+        root.update(
+            output={"status": out.status, "attempts": out.attempts, "error": out.error},
+            metadata={"skills": len((out.payload or {}).get("skills", []))},
+        )
+    return out
+
+
+async def _attempts(
+    provider: LLMProvider,
+    prompt: Prompt,
+    vac: VacancyInput,
+    *,
+    schema: dict[str, Any],
+    max_attempts: int,
+    seed: int,
+    tracer: Tracer,
 ) -> Outcome:
     messages: list[Message] = prompt.render(title=vac.title, company=vac.company, text=vac.text)
     calls: list[CallLog] = []
     last_error = ""
     for attempt in range(1, max_attempts + 1):
-        try:
-            result = await provider.generate_structured(
-                messages, schema, temperature=0.0, seed=seed
+        with tracer.span(
+            f"generate_attempt_{attempt}",
+            as_type="generation",
+            model=provider.model_id,
+            input=messages,
+            metadata={"attempt": attempt, "seed": seed},
+        ) as gen:
+            try:
+                result = await provider.generate_structured(
+                    messages, schema, temperature=0.0, seed=seed
+                )
+            except LLMError as exc:
+                gen.update(level="ERROR", status_message=str(exc)[:300])
+                calls.append(CallLog(attempt, "error", None, str(exc)[:500]))
+                return Outcome(vac, "failed", None, attempt, str(exc)[:500], calls)
+            gen.update(
+                output=result.text,
+                usage_details={"input": result.input_tokens, "output": result.output_tokens},
             )
-        except LLMError as exc:
-            calls.append(CallLog(attempt, "error", None, str(exc)[:500]))
-            return Outcome(vac, "failed", None, attempt, str(exc)[:500], calls)
-        try:
-            parsed = VacancyExtractionV1.model_validate_json(result.text)
-        except (ValidationError, ValueError) as exc:
-            last_error = _validation_message(exc)
-            calls.append(CallLog(attempt, "invalid", result, last_error))
-            messages = [
-                *messages,
-                {"role": "assistant", "content": result.text[:4000]},
-                {
-                    "role": "user",
-                    "content": "Your answer did not pass validation: "
-                    f"{last_error}\nReturn the corrected JSON only.",
-                },
-            ]
-            continue
+            try:
+                parsed = VacancyExtractionV1.model_validate_json(result.text)
+            except (ValidationError, ValueError) as exc:
+                last_error = _validation_message(exc)
+                gen.update(level="WARNING", status_message=last_error[:300])
+                calls.append(CallLog(attempt, "invalid", result, last_error))
+                messages = [
+                    *messages,
+                    {"role": "assistant", "content": result.text[:4000]},
+                    {
+                        "role": "user",
+                        "content": "Your answer did not pass validation: "
+                        f"{last_error}\nReturn the corrected JSON only.",
+                    },
+                ]
+                continue
         calls.append(CallLog(attempt, "ok", result))
         return Outcome(vac, "ok", parsed.model_dump(mode="json"), attempt, None, calls)
     return Outcome(vac, "invalid", None, max_attempts, last_error, calls)
@@ -269,7 +317,7 @@ def _write_outcome(
                 estimate_cost_usd(settings, provider.name, r) if r else None,
                 False,
                 c.error,
-                None,
+                out.trace_id,
                 run_id,
             ),
         )
@@ -345,6 +393,7 @@ async def run_extraction(
     pv = prompt_version_for(provider, prompt)
     run_id = str(uuid.uuid4())
     bind_context(run_id=run_id, prompt_version=pv, model_id=provider.model_id)
+    tracer = get_tracer()
     schema = json_schema()
     stats = ExtractionStats()
     try:
@@ -396,6 +445,7 @@ async def run_extraction(
                     return await extract_one(
                         provider, prompt, v, schema=schema,
                         max_attempts=settings.llm_max_attempts, seed=settings.llm_seed,
+                        tracer=tracer, prompt_version=pv,
                     )  # fmt: skip
 
             for fut in asyncio.as_completed([guarded(v) for v in todo]):
@@ -416,6 +466,7 @@ async def run_extraction(
     finally:
         if own_provider:
             await provider.aclose()
+        tracer.flush()
     log.info("extraction_done", skills_rows=n_skills, **stats.__dict__)
     return stats
 

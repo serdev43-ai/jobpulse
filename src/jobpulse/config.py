@@ -65,6 +65,9 @@ class Settings(BaseSettings):
     langfuse_public_key: SecretStr | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_host: str = "https://cloud.langfuse.com"
+    langfuse_environment: str = Field(
+        default="development", description="Langfuse environment tag (lowercase, a-z0-9_-)."
+    )
     # --- Orchestration (Dagster) ---
     partitions_start_date: str = Field(
         default="2026-11-19", description="First daily partition (first day with real data)."

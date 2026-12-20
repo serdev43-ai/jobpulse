@@ -32,10 +32,12 @@ import psycopg
 from psycopg.rows import dict_row
 
 from jobpulse.config import Settings, get_settings
+from jobpulse.embeddings.chunking import CHUNKER_VERSION
 from jobpulse.embeddings.embedder import Embedder, build_embedder
 from jobpulse.extraction.prompts import Prompt, load_prompt
 from jobpulse.extraction.providers.base import LLMError, LLMProvider
 from jobpulse.logging import bind_context, configure_logging, get_logger
+from jobpulse.obs.tracing import Tracer, get_tracer
 from jobpulse.retrieval.filters import Filters
 from jobpulse.retrieval.fulltext import query_terms
 from jobpulse.retrieval.hybrid import Hit, search
@@ -196,6 +198,7 @@ class Answer:
     latency_ms: int
     input_tokens: int
     output_tokens: int
+    trace_id: str | None = None
 
 
 # --------------------------------------------------------------------------------------------
@@ -457,12 +460,13 @@ def log_call(
     output_tokens: int = 0,
     error: str | None = None,
     run_id: str | None = None,
+    trace_id: str | None = None,
 ) -> None:
     conn.execute(
         """INSERT INTO core.llm_calls (call_id, purpose, provider, model_id, prompt_version, status,
                                        input_tokens, output_tokens, latency_ms, est_cost_usd,
-                                       error, run_id)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 0, %s, %s)""",
+                                       error, run_id, trace_id)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 0, %s, %s, %s)""",
         (
             str(uuid.uuid4()),
             purpose,
@@ -475,6 +479,7 @@ def log_call(
             latency_ms,
             error,
             run_id,
+            trace_id,
         ),
     )
 
@@ -488,8 +493,16 @@ def ask(
     filters: Filters | None = None,
     database_url: str | None = None,
     run_id: str | None = None,
+    tracer: Tracer | None = None,
 ) -> Answer:
+    """Retrieve → (stats) → generate → check citations; one Langfuse trace per call if enabled.
+
+    With tracing on, hybrid retrieval runs the step-by-step engine so the trace shows
+    retrieve_fulltext / retrieve_vector / rrf_fuse separately; it returns the same hits as the
+    single-query SQL engine (tests/integration/test_retrieval.py proves it).
+    """
     s = settings or get_settings()
+    tr = tracer or get_tracer()
     started = time.perf_counter()
     emb = embedder or build_embedder(
         s.embed_provider, s.embed_model, s.embed_cache_dir, s.embed_batch_size
@@ -499,10 +512,22 @@ def ask(
 
         provider = build_provider(s)
     prompt = load_prompt(s.answer_prompt, PROMPT_PACKAGE)
+    meta = {
+        "embed_model_id": emb.model_id,
+        "chunker_version": CHUNKER_VERSION,
+        "answer_prompt": prompt.version if provider is not None else EXTRACTIVE_MODEL_ID,
+        "filters": asdict(filters) if filters is not None else None,
+        "run_id": run_id,
+    }
 
-    with psycopg.connect(database_url or s.database_url) as conn:
+    with (
+        tr.span("rag_request", input={"question": question}, metadata=meta) as root,
+        psycopg.connect(database_url or s.database_url) as conn,
+    ):
+        trace_id = root.trace_id
         t = time.perf_counter()
-        qv = emb.embed_query([question])[0]
+        with tr.span("embed_query", as_type="embedding", model=emb.model_id):
+            qv = emb.embed_query([question])[0]
         log_call(
             conn,
             purpose="embed",
@@ -511,6 +536,7 @@ def ask(
             prompt_version=None,
             status="ok",
             run_id=run_id,
+            trace_id=trace_id,
             latency_ms=round((time.perf_counter() - t) * 1000),
         )
         hits = search(
@@ -525,15 +551,21 @@ def ask(
             top_k=s.rag_top_k,
             ef_search=s.hnsw_ef_search,
             filters=filters,
+            engine="python" if tr.enabled else "sql",
+            tracer=tr,
         )
         sources = load_sources(conn, hits)
         stats: Stats | None = None
         if wants_statistics(question):
-            region, seniority = detect_scope(question)
-            if filters is not None:
-                region = filters.region or region
-                seniority = filters.seniority or seniority
-            stats = build_stats(conn, region, seniority)
+            with tr.span("fetch_stats", as_type="tool") as sp:
+                region, seniority = detect_scope(question)
+                if filters is not None:
+                    region = filters.region or region
+                    seniority = filters.seniority or seniority
+                stats = build_stats(conn, region, seniority)
+                sp.update(
+                    output={"n_vacancies": stats.n_vacancies if stats else 0, "found": bool(stats)}
+                )
 
         in_tok = out_tok = 0
         if provider is None:
@@ -543,7 +575,9 @@ def ask(
                 EXTRACTIVE_MODEL_ID,
             )
             t = time.perf_counter()
-            raw = extractive_answer(question, sources, stats)
+            with tr.span("generate_answer", as_type="generation", model=model_id) as gen:
+                raw = extractive_answer(question, sources, stats)
+                gen.update(output=raw, usage_details={"input": 0, "output": 0})
             log_call(
                 conn,
                 purpose="answer",
@@ -552,28 +586,45 @@ def ask(
                 prompt_version=version,
                 status="ok",
                 run_id=run_id,
+                trace_id=trace_id,
                 latency_ms=round((time.perf_counter() - t) * 1000),
             )
         else:
             provider_name, model_id, version = provider.name, provider.model_id, prompt.version
             messages = render_messages(prompt, question, sources, stats)
-            try:
-                result = asyncio.run(provider.generate_structured(messages, None, temperature=0.0))
-            except LLMError as exc:
-                log_call(
-                    conn,
-                    purpose="answer",
-                    provider=provider_name,
-                    model_id=model_id,
-                    prompt_version=version,
-                    status="error",
-                    latency_ms=0,
-                    error=str(exc)[:500],
-                    run_id=run_id,
+            with tr.span(
+                "generate_answer",
+                as_type="generation",
+                model=model_id,
+                input=messages,
+                metadata={"prompt_version": version, "provider": provider_name},
+            ) as gen:
+                try:
+                    result = asyncio.run(
+                        provider.generate_structured(messages, None, temperature=0.0)
+                    )
+                except LLMError as exc:
+                    gen.update(level="ERROR", status_message=str(exc)[:300])
+                    log_call(
+                        conn,
+                        purpose="answer",
+                        provider=provider_name,
+                        model_id=model_id,
+                        prompt_version=version,
+                        status="error",
+                        latency_ms=0,
+                        error=str(exc)[:500],
+                        run_id=run_id,
+                        trace_id=trace_id,
+                    )
+                    conn.commit()
+                    raise
+                raw, in_tok, out_tok = (
+                    result.text.strip(),
+                    result.input_tokens,
+                    result.output_tokens,
                 )
-                conn.commit()
-                raise
-            raw, in_tok, out_tok = result.text.strip(), result.input_tokens, result.output_tokens
+                gen.update(output=raw, usage_details={"input": in_tok, "output": out_tok})
             log_call(
                 conn,
                 purpose="answer",
@@ -585,13 +636,24 @@ def ask(
                 input_tokens=in_tok,
                 output_tokens=out_tok,
                 run_id=run_id,
+                trace_id=trace_id,
             )
         conn.commit()
 
-    answer_text, check = check_citations(raw, len(sources), {stats.label} if stats else set())
-    if check.invalid:
-        log.warning("invalid_citations_stripped", invalid=check.invalid)
-    cited = set(check.cited_sources)
+        with tr.span("citation_check", as_type="evaluator") as sp:
+            answer_text, check = check_citations(
+                raw, len(sources), {stats.label} if stats else set()
+            )
+            sp.update(output={**asdict(check), "grounded": check.grounded})
+        if check.invalid:
+            log.warning("invalid_citations_stripped", invalid=check.invalid)
+        cited = set(check.cited_sources)
+        latency_ms = round((time.perf_counter() - started) * 1000)
+        root.update(
+            output={"answer": answer_text, "cited": sorted(cited)},
+            metadata={"latency_ms": latency_ms, "grounded": check.grounded},
+        )
+    tr.flush()
     return Answer(
         question=question,
         answer=answer_text,
@@ -614,9 +676,10 @@ def ask(
         model_id=model_id,
         prompt_version=version,
         embed_model_id=emb.model_id,
-        latency_ms=round((time.perf_counter() - started) * 1000),
+        latency_ms=latency_ms,
         input_tokens=in_tok,
         output_tokens=out_tok,
+        trace_id=trace_id,
     )
 
 

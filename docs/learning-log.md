@@ -50,3 +50,12 @@
 - RRF needs no score calibration; implementing it twice (SQL and Python) and asserting equality caught tie-ordering and NULL-rank details early.
 - Retrieval cannot count. Aggregate questions get a statistics block from the marts with its own citation, and small samples are said out loud.
 - Without verified labels, metrics are a regression baseline, not a quality claim — and keyword-rule labels favour full text; the per-language table showed exactly that.
+- (Follow-up) A second embedding model (multilingual-e5-large) on 20 meaning-level queries: bge-m3 kept (recall@10 0.534 vs 0.444), and on these paraphrases hybrid trails vector-only — RRF lets weak full-text hits take top-10 slots. Which fusion is best depends on the query mix.
+
+## Phase 7 — Observability, drills, runbook
+- The Langfuse SDK is OpenTelemetry underneath, so it accepts an in-memory span exporter: real tracing code can be tested with no server. It also keeps one client per public key — tests need a fresh key per exporter.
+- Tracing sits behind a small facade that is a no-op without keys and redacts + truncates everything leaving the process; `core.llm_calls` stays the source of truth and carries the `trace_id`.
+- Drills found two real gaps: dlt keeps a package that failed on a contract violation and retries *it* next run, ignoring new data (fix: abort pending packages, now a make target); and the HTTP backoff base was hard-coded, which made the drill slow — now a setting.
+- Blue/green for embeddings fits in the existing cache table: prepare into `embedding_cache`, switch in one transaction that refuses partial coverage, roll back by switching again.
+- A prompt bump measured on the labels that motivated it is optimistic by construction; the v2 rules gained on salary and domain, and one plausible rule (city-only location → onsite) made things worse and was dropped.
+- Self-hosting Langfuse v4 is six services (~3 GB RAM limits); on a shared laptop Docker VM it was not started — budget memory before adding observability infrastructure.

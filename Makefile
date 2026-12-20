@@ -168,6 +168,21 @@ api: ## REST API on http://127.0.0.1:8010 (docs at /docs); loads bge-m3 on the f
 mcp: ## MCP server on stdio (client setup: docs/mcp.md)
 	uv run python -m jobpulse.mcp_server.server
 
+demo-export: ## Static JSON snapshot for the Pages demo → frontend/public/demo (loads bge-m3)
+	uv run python -m jobpulse.serving.demo_export
+
+FRONTEND_NODE ?= $(HOME)/.nvm/versions/node/v26.13.1/bin
+NPM = PATH="$(FRONTEND_NODE):$$PATH" npm --prefix frontend
+
+frontend-install: ## Install frontend deps (Node ≥ 24, see frontend/.nvmrc)
+	$(NPM) ci
+
+frontend-dev: ## Vite dev server on http://127.0.0.1:5173 (needs `make api`)
+	$(NPM) run dev
+
+frontend-check: ## Frontend: API types current, tsc, eslint, prettier, vitest, build
+	$(NPM) run check:api && $(NPM) run typecheck && $(NPM) run lint && $(NPM) run format:check && $(NPM) test && $(NPM) run build
+
 openapi: ## Regenerate openapi.json (the frontend's typed client is generated from it)
 	uv run python scripts/export_openapi.py
 

@@ -1,0 +1,299 @@
+{
+ "region": "EU_REMOTE",
+ "skills": [
+  {
+   "category": "language",
+   "is_ai_skill": false,
+   "n_last_4w": 28,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.7778,
+   "skill": "Python",
+   "skill_id": "python",
+   "weekly": [
+    {
+     "n": 2,
+     "share": 1.0,
+     "week": "2026-12-07"
+    },
+    {
+     "n": 26,
+     "share": 0.7647,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "other",
+   "is_ai_skill": false,
+   "n_last_4w": 18,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.5,
+   "skill": "ETL/ELT",
+   "skill_id": "etl",
+   "weekly": [
+    {
+     "n": 18,
+     "share": 0.5294,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "language",
+   "is_ai_skill": false,
+   "n_last_4w": 18,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.5,
+   "skill": "SQL",
+   "skill_id": "sql",
+   "weekly": [
+    {
+     "n": 18,
+     "share": 0.5294,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "devops",
+   "is_ai_skill": false,
+   "n_last_4w": 16,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.4444,
+   "skill": "CI/CD",
+   "skill_id": "cicd",
+   "weekly": [
+    {
+     "n": 2,
+     "share": 1.0,
+     "week": "2026-12-07"
+    },
+    {
+     "n": 14,
+     "share": 0.4118,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "other",
+   "is_ai_skill": false,
+   "n_last_4w": 14,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.3889,
+   "skill": "Data quality",
+   "skill_id": "data_quality",
+   "weekly": [
+    {
+     "n": 1,
+     "share": 0.5,
+     "week": "2026-12-07"
+    },
+    {
+     "n": 13,
+     "share": 0.3824,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "cloud",
+   "is_ai_skill": false,
+   "n_last_4w": 13,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.3611,
+   "skill": "AWS",
+   "skill_id": "aws",
+   "weekly": [
+    {
+     "n": 13,
+     "share": 0.3824,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "devops",
+   "is_ai_skill": false,
+   "n_last_4w": 13,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.3611,
+   "skill": "Git",
+   "skill_id": "git",
+   "weekly": [
+    {
+     "n": 13,
+     "share": 0.3824,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "ml_ai",
+   "is_ai_skill": true,
+   "n_last_4w": 13,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.3611,
+   "skill": "LLM",
+   "skill_id": "llm",
+   "weekly": [
+    {
+     "n": 2,
+     "share": 1.0,
+     "week": "2026-12-07"
+    },
+    {
+     "n": 11,
+     "share": 0.3235,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "ml_ai",
+   "is_ai_skill": false,
+   "n_last_4w": 13,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.3611,
+   "skill": "Machine learning",
+   "skill_id": "machine_learning",
+   "weekly": [
+    {
+     "n": 1,
+     "share": 0.5,
+     "week": "2026-12-07"
+    },
+    {
+     "n": 12,
+     "share": 0.3529,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "transformation",
+   "is_ai_skill": false,
+   "n_last_4w": 12,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.3333,
+   "skill": "dbt",
+   "skill_id": "dbt",
+   "weekly": [
+    {
+     "n": 12,
+     "share": 0.3529,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "other",
+   "is_ai_skill": false,
+   "n_last_4w": 11,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.3056,
+   "skill": "Data modeling",
+   "skill_id": "data_modeling",
+   "weekly": [
+    {
+     "n": 11,
+     "share": 0.3235,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "ml_ai",
+   "is_ai_skill": true,
+   "n_last_4w": 10,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.2778,
+   "skill": "AI agents",
+   "skill_id": "ai_agents",
+   "weekly": [
+    {
+     "n": 2,
+     "share": 1.0,
+     "week": "2026-12-07"
+    },
+    {
+     "n": 8,
+     "share": 0.2353,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "orchestration",
+   "is_ai_skill": false,
+   "n_last_4w": 10,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.2778,
+   "skill": "Apache Airflow",
+   "skill_id": "airflow",
+   "weekly": [
+    {
+     "n": 10,
+     "share": 0.2941,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "cloud",
+   "is_ai_skill": false,
+   "n_last_4w": 10,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.2778,
+   "skill": "Azure",
+   "skill_id": "azure",
+   "weekly": [
+    {
+     "n": 2,
+     "share": 1.0,
+     "week": "2026-12-07"
+    },
+    {
+     "n": 8,
+     "share": 0.2353,
+     "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "category": "lakehouse",
+   "is_ai_skill": false,
+   "n_last_4w": 9,
+   "n_prior_4w": 0,
+   "share_change_pp": null,
+   "share_last_4w": 0.25,
+   "skill": "Databricks",
+   "skill_id": "databricks",
+   "weekly": [
+    {
+     "n": 9,
+     "share": 0.2647,
+     "week": "2026-12-14"
+    }
+   ]
+  }
+ ],
+ "total_vacancies_last_4w": 36,
+ "weeks": 8,
+ "window_end": "2026-12-14",
+ "window_start": "2026-12-07"
+}

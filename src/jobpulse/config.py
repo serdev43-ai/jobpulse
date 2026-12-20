@@ -71,7 +71,8 @@ class Settings(BaseSettings):
         default=None, description="Password migrate sets on the jobpulse_api login role."
     )
     api_cors_origins: str = Field(
-        default="http://localhost:5173", description="Comma-separated origins allowed by CORS."
+        default="http://localhost:5173,http://127.0.0.1:5173",
+        description="Comma-separated origins allowed by CORS.",
     )
     api_ask_per_minute: int = Field(default=6, ge=1, description="Token-bucket refill for /ask.")
     api_ask_burst: int = Field(default=3, ge=1)

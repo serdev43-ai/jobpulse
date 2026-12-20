@@ -1,0 +1,601 @@
+{
+ "Which skills are most in demand for data engineers in Ukraine?": {
+  "answer": "Most frequent skills in 75 matching vacancies (2026-11-21..2026-12-18): SQL 60 (80%), Python 59 (79%), ETL/ELT 46 (61%), CI/CD 37 (49%), Data modeling 36 (48%), Data quality 36 (48%) [S1].\nExamples:\n- Senior Data Engineer (Azure Synapse/PySpark /MS SQL) — Tieto Tech Consulting (m/f/d) — Tieto Ukraine (ex-Infopulse Ukraine): - Strong Python programming skills [1]\n- Middle+/Senior Data Engineer (Ukraine only) — StartupSoft: - Clean, transform, and match incoming data against existing datasets. [3]\n- Senior Data Engineer — Knowledge Graphs & Ontologies (f/m/x) — Sii Ukraine: - Experience in Data Science [5]\n- Data Engineer (#1271) — ZONE3000: Location: Remote (Europe) Your expertise: - Strong Python development skills and practical experience building and maintaining production applications and services - Strong SQL skills and experience… [6]\n- Data Engineer / Data Scientist — n/a: - Strong Python programming skills. [7]",
+  "citation_check": {
+   "cited_sources": [
+    1,
+    3,
+    5,
+    6,
+    7
+   ],
+   "cited_stats": true,
+   "grounded": true,
+   "invalid": [],
+   "uncited_sentences": 2
+  },
+  "citations": [
+   {
+    "company": "Tieto Ukraine (ex-Infopulse Ukraine)",
+    "n": 1,
+    "published_at": "2026-12-18",
+    "snippet": "- Strong hands-on experience with Apache Spark and PySpark - Experience designing, developing, and maintaining data pipelines using Azure Synapse Analytics - Advanced knowledge of Microsoft SQL Server / Azure SQL Database and T-SQL - Strong Python programming skills - Experience with Delta Lake…",
+    "source": "dou",
+    "title": "Senior Data Engineer (Azure Synapse/PySpark /MS SQL) — Tieto Tech Consulting (m/f/d)",
+    "url": "https://jobs.dou.ua/companies/tieto/vacancies/383242/",
+    "vacancy_id": "767ca4c69230292c5051677779cf23e0ed6c17427781eb1770f03b83729934d0"
+   },
+   {
+    "company": "StartupSoft",
+    "n": 3,
+    "published_at": "2026-12-17",
+    "snippet": "- Develop and maintain data engineering solutions closely integrated with the existing Python/Django application stack. - Build and maintain data ingestion pipelines from multiple external sources, including APIs and bulk data dumps. - Clean, transform, and match incoming data against existing…",
+    "source": "dou",
+    "title": "Middle+/Senior Data Engineer (Ukraine only)",
+    "url": "https://jobs.dou.ua/companies/startup-soft/vacancies/383134/",
+    "vacancy_id": "6edadb22e12ec7ad4509fb344b41a13f024ea93ddf6266d40f12713a1c0c7403"
+   },
+   {
+    "company": "Sii Ukraine",
+    "n": 5,
+    "published_at": "2026-12-09",
+    "snippet": "- Minimum 5 years of experience in Data Engineering, Data Science, or related roles - Practical knowledge of Knowledge Graphs, Ontologies, or Semantic Data Modeling - Hands-on experience with Neo4j, Amazon Neptune, or similar technologies - Experience in integrating structured and unstructured…",
+    "source": "dou",
+    "title": "Senior Data Engineer — Knowledge Graphs & Ontologies (f/m/x)",
+    "url": "https://jobs.dou.ua/companies/sii-ukraine/vacancies/382402/",
+    "vacancy_id": "f4a1c20a23def596b6240b8e0cd16d03751c76a92730f79e2959a172f07b9e72"
+   },
+   {
+    "company": "ZONE3000",
+    "n": 6,
+    "published_at": "2026-12-09",
+    "snippet": "Location: Remote (Europe) Your expertise: - Strong Python development skills and practical experience building and maintaining production applications and services - Strong SQL skills and experience working with SQL-based databases, data warehouses, or data lakehouse technologies - Experience…",
+    "source": "dou",
+    "title": "Data Engineer (#1271)",
+    "url": "https://jobs.dou.ua/companies/zone3000/vacancies/382482/",
+    "vacancy_id": "066bcc6a27b8c61b2fe0a3c00a00fba0458de19bc3ff18b22273a7200ca9002e"
+   },
+   {
+    "company": null,
+    "n": 7,
+    "published_at": "2026-11-30",
+    "snippet": "- 2+ years of commercial experience in Data Engineering, Data Science, or Machine Learning. - Strong Python programming skills. - Advanced SQL knowledge. - Experience building scalable data pipelines. - Experience with cloud data platforms. - Strong understanding of data modeling and database…",
+    "source": "djinni",
+    "title": "Data Engineer / Data Scientist",
+    "url": "https://djinni.co/jobs/841302-data-engineer-data-scientist/",
+    "vacancy_id": "4496e2e889c11422e915f8dad34dd784a1c16b449c79d5a2bdcd18887a8accb0"
+   }
+  ],
+  "embed_model_id": "BAAI/bge-m3@5617a9f61b:onnx",
+  "latency_ms": 47,
+  "model_id": "extractive_v1",
+  "prompt_version": "extractive_v1",
+  "provider": "extractive",
+  "question": "Which skills are most in demand for data engineers in Ukraine?",
+  "retrieval": [
+   {
+    "chunk_id": "35dd6ac632fbccae8628ad552102b73d620f9b3b688c4903ba78b6fcf1613ee6",
+    "fulltext_rank": 2,
+    "n": 1,
+    "rrf_score": 0.030835,
+    "section": "about",
+    "vacancy_id": "767ca4c69230292c5051677779cf23e0ed6c17427781eb1770f03b83729934d0",
+    "vector_rank": 8
+   },
+   {
+    "chunk_id": "28b4de46a98498e99f6752171acc60ce114088ae2063ebee6cdeb7d41ee54a98",
+    "fulltext_rank": 1,
+    "n": 2,
+    "rrf_score": 0.029907,
+    "section": "intro",
+    "vacancy_id": "767ca4c69230292c5051677779cf23e0ed6c17427781eb1770f03b83729934d0",
+    "vector_rank": 14
+   },
+   {
+    "chunk_id": "d8c3c4d11321506a25d732a23ba09440c869ef915f5b49fcb607f4bf9b672f5f",
+    "fulltext_rank": 18,
+    "n": 3,
+    "rrf_score": 0.028694,
+    "section": "responsibilities",
+    "vacancy_id": "6edadb22e12ec7ad4509fb344b41a13f024ea93ddf6266d40f12713a1c0c7403",
+    "vector_rank": 3
+   },
+   {
+    "chunk_id": "0b23d87dbbf800411a1c5fb95afe28cb730371c44d66249cfdfe2fd55c6070ae",
+    "fulltext_rank": 41,
+    "n": 4,
+    "rrf_score": 0.026294,
+    "section": "requirements",
+    "vacancy_id": "6edadb22e12ec7ad4509fb344b41a13f024ea93ddf6266d40f12713a1c0c7403",
+    "vector_rank": 1
+   },
+   {
+    "chunk_id": "dc79726ab34e5cac6ffbbd87cbd2a3de026c22de3ca9501e64571d4bd347fe24",
+    "fulltext_rank": 35,
+    "n": 5,
+    "rrf_score": 0.025678,
+    "section": "requirements+nice_to_have",
+    "vacancy_id": "f4a1c20a23def596b6240b8e0cd16d03751c76a92730f79e2959a172f07b9e72",
+    "vector_rank": 6
+   },
+   {
+    "chunk_id": "12dd431b0703d1a1bc50fb3d4ad0324b5eb8d9356e9b8dcbb2f5269c822568ab",
+    "fulltext_rank": 25,
+    "n": 6,
+    "rrf_score": 0.025463,
+    "section": "intro",
+    "vacancy_id": "066bcc6a27b8c61b2fe0a3c00a00fba0458de19bc3ff18b22273a7200ca9002e",
+    "vector_rank": 13
+   },
+   {
+    "chunk_id": "cb4ecf5f9256857d4cbea7cf9948c70876123ee5858eec609f7d4b3c4fecd6bb",
+    "fulltext_rank": 43,
+    "n": 7,
+    "rrf_score": 0.022867,
+    "section": "requirements",
+    "vacancy_id": "4496e2e889c11422e915f8dad34dd784a1c16b449c79d5a2bdcd18887a8accb0",
+    "vector_rank": 16
+   },
+   {
+    "chunk_id": "0d77645a0b7fdbea22daa6c9cf0777e5e19e86807fc23bda1fd3fdc88d3136cf",
+    "fulltext_rank": 42,
+    "n": 8,
+    "rrf_score": 0.02215,
+    "section": "responsibilities",
+    "vacancy_id": "f4a1c20a23def596b6240b8e0cd16d03751c76a92730f79e2959a172f07b9e72",
+    "vector_rank": 21
+   }
+  ],
+  "stats": {
+   "baseline_n": null,
+   "baseline_top": [],
+   "label": "S1",
+   "n_vacancies": 75,
+   "region": "UA",
+   "seniority": null,
+   "small_sample": false,
+   "tables": "analytics.fct_vacancy × analytics.int_vacancy_skills × analytics.dim_skill",
+   "top_skills": [
+    {
+     "n": 60,
+     "share": 0.8,
+     "skill": "SQL"
+    },
+    {
+     "n": 59,
+     "share": 0.7866666666666666,
+     "skill": "Python"
+    },
+    {
+     "n": 46,
+     "share": 0.6133333333333333,
+     "skill": "ETL/ELT"
+    },
+    {
+     "n": 37,
+     "share": 0.49333333333333335,
+     "skill": "CI/CD"
+    },
+    {
+     "n": 36,
+     "share": 0.48,
+     "skill": "Data modeling"
+    },
+    {
+     "n": 36,
+     "share": 0.48,
+     "skill": "Data quality"
+    },
+    {
+     "n": 34,
+     "share": 0.4533333333333333,
+     "skill": "Git"
+    },
+    {
+     "n": 33,
+     "share": 0.44,
+     "skill": "Azure"
+    },
+    {
+     "n": 31,
+     "share": 0.41333333333333333,
+     "skill": "Data lake"
+    },
+    {
+     "n": 29,
+     "share": 0.38666666666666666,
+     "skill": "Apache Spark"
+    }
+   ],
+   "window_end": "2026-12-18",
+   "window_start": "2026-11-21"
+  }
+ },
+ "Which skills should a junior data engineer learn for remote EU roles?": {
+  "answer": "Most frequent skills in 3 matching vacancies (2026-11-21..2026-12-18), small sample: LLM 2 (67%), Python 2 (67%), AI agents 1 (33%), Apache Airflow 1 (33%), ClickHouse 1 (33%), Computer vision 1 (33%) [S1].\nExamples:\n- Senior Databricks Engineer, Remote — RecruityTalent: - German language skills would be considered an advantage. [1]\n- Junior Software/Data Engineer — CoW DAO: Skills: Apache Airflow, ClickHouse, Dagster, Data quality, dbt, ETL/ELT, Git, Grafana, Kubernetes, PostgreSQL, Prometheus, Python, Rust, SQL [2]\n- Cybersecurity Data Analytics Engineer (Poland Remote) — Danaher: Remote policy: remote [3]\n- Senior Data Engineer — Bonapolia: Skills: AI agents, CI/CD, Data modeling, Data quality, Data warehousing, ETL/ELT, Python, SQL, Stream processing [4]\n- Data Scientist/ Data Engineer — LightForce: - Strong Python and SQL skills. [5]",
+  "citation_check": {
+   "cited_sources": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cited_stats": true,
+   "grounded": true,
+   "invalid": [],
+   "uncited_sentences": 2
+  },
+  "citations": [
+   {
+    "company": "RecruityTalent",
+    "n": 1,
+    "published_at": "2026-12-16",
+    "snippet": "- Design, develop, and maintain data engineering solutions using Databricks, Python and PySpark. - Work with Microsoft SQL Server, cloud databases, and modern data warehouses to build and manage data solutions. - Work with data lake technologies and optimized storage formats to support efficient…",
+    "source": "himalayas",
+    "title": "Senior Databricks Engineer, Remote",
+    "url": "https://himalayas.app/companies/recruitytalent/jobs/senior-databricks-engineer-remote",
+    "vacancy_id": "a3f2721d1017b999b65c9b3d0eca5e1675880a8802608c61910f0fda63e8ee7b"
+   },
+   {
+    "company": "CoW DAO",
+    "n": 2,
+    "published_at": "2026-12-18",
+    "snippet": "Role: Junior Software/Data Engineer Skills: Apache Airflow, ClickHouse, Dagster, Data quality, dbt, ETL/ELT, Git, Grafana, Kubernetes, PostgreSQL, Prometheus, Python, Rust, SQL Seniority: junior Remote policy: remote Salary: 200 USD/month",
+    "source": "arbeitnow",
+    "title": "Junior Software/Data Engineer",
+    "url": "https://www.arbeitnow.com/jobs/companies/cow-dao/remote-junior-software-data-engineer-288655",
+    "vacancy_id": "81e97255b201c64dbca0bb39f974fe46faf09b7bd87bea471a18f05f202ffe79"
+   },
+   {
+    "company": "Danaher",
+    "n": 3,
+    "published_at": "2026-12-16",
+    "snippet": "Role: Cybersecurity Data Analytics Engineer (Poland Remote) Skills: AI agents, ETL/ELT, Power BI, SQL Seniority: unknown Remote policy: remote Salary: not stated",
+    "source": "himalayas",
+    "title": "Cybersecurity Data Analytics Engineer (Poland Remote)",
+    "url": "https://himalayas.app/companies/danaher/jobs/cybersecurity-data-analytics-engineer-poland-remote",
+    "vacancy_id": "cb67abe5ac162560067a4b21debdc4d204265f4c08c995c8dd3ae17d2df4faf5"
+   },
+   {
+    "company": "Bonapolia",
+    "n": 4,
+    "published_at": "2026-12-18",
+    "snippet": "Role: Senior Data Engineer Skills: AI agents, CI/CD, Data modeling, Data quality, Data warehousing, ETL/ELT, Python, SQL, Stream processing Seniority: senior Remote policy: unknown Salary: not stated",
+    "source": "himalayas",
+    "title": "Senior Data Engineer",
+    "url": "https://himalayas.app/companies/bonapolia/jobs/senior-data-engineer-5366409122",
+    "vacancy_id": "6d7db5ae441c1c68173e5a6576323e5a5a1003f4872e2e2f0a7bf298d7946da6"
+   },
+   {
+    "company": "LightForce",
+    "n": 5,
+    "published_at": "2026-12-17",
+    "snippet": "- Support the ML Researcher with analysis, tooling, and reproducible data pipelines. Education and Experience - Bachelor's or Master's degree in a relevant field (Computer Science, Statistics, Data Science, etc.). - 2+ years of practical experience in data science, analytics, or data engineering.…",
+    "source": "himalayas",
+    "title": "Data Scientist/ Data Engineer",
+    "url": "https://himalayas.app/companies/lightforce/jobs/data-scientist-data-engineer",
+    "vacancy_id": "df508042baeb21cbcc19ab8fdcfd628294c2ddfb27a7c6a2bfd7d4b08aaa2dae"
+   }
+  ],
+  "embed_model_id": "BAAI/bge-m3@5617a9f61b:onnx",
+  "latency_ms": 45,
+  "model_id": "extractive_v1",
+  "prompt_version": "extractive_v1",
+  "provider": "extractive",
+  "question": "Which skills should a junior data engineer learn for remote EU roles?",
+  "retrieval": [
+   {
+    "chunk_id": "c73c85dd47e1077cd631159c357a7bbd3876551b4e9a3ab08ce1de10058a0489",
+    "fulltext_rank": 5,
+    "n": 1,
+    "rrf_score": 0.031514,
+    "section": "responsibilities",
+    "vacancy_id": "a3f2721d1017b999b65c9b3d0eca5e1675880a8802608c61910f0fda63e8ee7b",
+    "vector_rank": 2
+   },
+   {
+    "chunk_id": "f1de0a5cc43f56a930cacbad3595b36705bda95fab09e7e2a59be30876ddb1f3",
+    "fulltext_rank": 25,
+    "n": 2,
+    "rrf_score": 0.02739,
+    "section": "card",
+    "vacancy_id": "81e97255b201c64dbca0bb39f974fe46faf09b7bd87bea471a18f05f202ffe79",
+    "vector_rank": 4
+   },
+   {
+    "chunk_id": "6e5c15845552d0cc66f43a68c63e05c2b88ae4a7f1abb96310c6b38aa0d43135",
+    "fulltext_rank": 31,
+    "n": 3,
+    "rrf_score": 0.025482,
+    "section": "card",
+    "vacancy_id": "cb67abe5ac162560067a4b21debdc4d204265f4c08c995c8dd3ae17d2df4faf5",
+    "vector_rank": 9
+   },
+   {
+    "chunk_id": "9ed09b3515ae761f625f9785c0c68ed34110a03b39f3dd94e0837da1eabaaae7",
+    "fulltext_rank": 46,
+    "n": 4,
+    "rrf_score": 0.02414,
+    "section": "card",
+    "vacancy_id": "6d7db5ae441c1c68173e5a6576323e5a5a1003f4872e2e2f0a7bf298d7946da6",
+    "vector_rank": 8
+   },
+   {
+    "chunk_id": "6903b10f9d49a65cfaa546cb7295d6f3a9ff1e0d259b750f665d18d34fdb5446",
+    "fulltext_rank": 10,
+    "n": 5,
+    "rrf_score": 0.02409,
+    "section": "about",
+    "vacancy_id": "df508042baeb21cbcc19ab8fdcfd628294c2ddfb27a7c6a2bfd7d4b08aaa2dae",
+    "vector_rank": 42
+   },
+   {
+    "chunk_id": "f322b609cdea50c1997f63569375c92aadc815b6e538dc8078daccbdbf1f2a36",
+    "fulltext_rank": 38,
+    "n": 6,
+    "rrf_score": 0.023903,
+    "section": "about",
+    "vacancy_id": "81e97255b201c64dbca0bb39f974fe46faf09b7bd87bea471a18f05f202ffe79",
+    "vector_rank": 13
+   },
+   {
+    "chunk_id": "03453f3dcd5f6176c7706810b07c642566c68a6e9de356ba073dc3685d4bdcdc",
+    "fulltext_rank": 14,
+    "n": 7,
+    "rrf_score": 0.023615,
+    "section": "intro",
+    "vacancy_id": "5f8e4c70a3ff45d991b2324a0898cd05caa86b7aa98b242d297dc686d61906b2",
+    "vector_rank": 39
+   },
+   {
+    "chunk_id": "050c5931d58832183c979a1caaa5199b400351be9e86dad7220e9b11b07c4a88",
+    "fulltext_rank": 41,
+    "n": 8,
+    "rrf_score": 0.023415,
+    "section": "card",
+    "vacancy_id": "a3f2721d1017b999b65c9b3d0eca5e1675880a8802608c61910f0fda63e8ee7b",
+    "vector_rank": 14
+   }
+  ],
+  "stats": {
+   "baseline_n": 36,
+   "baseline_top": [
+    {
+     "n": 28,
+     "share": 0.7777777777777778,
+     "skill": "Python"
+    },
+    {
+     "n": 18,
+     "share": 0.5,
+     "skill": "ETL/ELT"
+    },
+    {
+     "n": 18,
+     "share": 0.5,
+     "skill": "SQL"
+    },
+    {
+     "n": 16,
+     "share": 0.4444444444444444,
+     "skill": "CI/CD"
+    },
+    {
+     "n": 14,
+     "share": 0.3888888888888889,
+     "skill": "Data quality"
+    }
+   ],
+   "label": "S1",
+   "n_vacancies": 3,
+   "region": "EU_REMOTE",
+   "seniority": "junior-friendly",
+   "small_sample": true,
+   "tables": "analytics.fct_vacancy × analytics.int_vacancy_skills × analytics.dim_skill",
+   "top_skills": [
+    {
+     "n": 2,
+     "share": 0.6666666666666666,
+     "skill": "LLM"
+    },
+    {
+     "n": 2,
+     "share": 0.6666666666666666,
+     "skill": "Python"
+    },
+    {
+     "n": 1,
+     "share": 0.3333333333333333,
+     "skill": "AI agents"
+    },
+    {
+     "n": 1,
+     "share": 0.3333333333333333,
+     "skill": "Apache Airflow"
+    },
+    {
+     "n": 1,
+     "share": 0.3333333333333333,
+     "skill": "ClickHouse"
+    },
+    {
+     "n": 1,
+     "share": 0.3333333333333333,
+     "skill": "Computer vision"
+    },
+    {
+     "n": 1,
+     "share": 0.3333333333333333,
+     "skill": "Dagster"
+    },
+    {
+     "n": 1,
+     "share": 0.3333333333333333,
+     "skill": "Data quality"
+    },
+    {
+     "n": 1,
+     "share": 0.3333333333333333,
+     "skill": "dbt"
+    },
+    {
+     "n": 1,
+     "share": 0.3333333333333333,
+     "skill": "Deep learning"
+    }
+   ],
+   "window_end": "2026-12-18",
+   "window_start": "2026-11-21"
+  }
+ },
+ "Which vacancies ask for LLM or RAG experience?": {
+  "answer": "Examples:\n- Senior AI Engineer (LLM / RAG) — Mind Studios: - Practical experience with RAG. [1]\n- Senior AI Engineer — Codebridge Technology, Inc.: - Strong practical experience with RAG [3]\n- AI Research Engineer (Pre-training - LLM & Multi-Modal) — Tether Operations Limited: Hands-on experience contributing to large-scale LLM or Multi-Modal pre-training runs on large, distributed servers equipped with thousands of NVIDIA GPUs, ensuring scalability and impactful… [4]\n- AI Research Engineer (Pre-training - LLM & Multi-Modal) - 100% Remote Worldwide — Tether Operations Limited: Hands-on experience contributing to large-scale LLM or Multi-Modal pre-training runs on large, distributed servers equipped with thousands of NVIDIA GPUs, ensuring scalability and impactful… [5]\n- Remote Machine Learning Engineer — Scopic: - Hands-on experience building applications on large language models: prompt and context engineering, RAG with vector or hybrid search, agents and tool calling, and evaluation. [6]",
+  "citation_check": {
+   "cited_sources": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cited_stats": false,
+   "grounded": true,
+   "invalid": [],
+   "uncited_sentences": 2
+  },
+  "citations": [
+   {
+    "company": "Mind Studios",
+    "n": 1,
+    "published_at": "2026-12-18",
+    "snippet": "Essential Technical Experience - Senior-level Python backend development experience, with Python as your primary production language. - Hands-on experience developing and deploying LLM applications or agentic pipelines in production. - Practical experience with RAG. - Experience processing…",
+    "source": "dou",
+    "title": "Senior AI Engineer (LLM / RAG)",
+    "url": "https://jobs.dou.ua/companies/mindstudios/vacancies/383314/",
+    "vacancy_id": "ec13670cd60501aa4cef50a1178bc478da54fa2e66379ebbbe4118400ddfafc6"
+   },
+   {
+    "company": "Codebridge Technology, Inc.",
+    "n": 3,
+    "published_at": "2026-12-18",
+    "snippet": "- 5+ years of strong backend development experience, with Python as your main production language - Hands-on experience building and deploying LLM applications or agentic pipelines in production - Strong practical experience with RAG - Experience processing unstructured data (PDFs, emails, OCR…",
+    "source": "dou",
+    "title": "Senior AI Engineer",
+    "url": "https://jobs.dou.ua/companies/codebridge-technology/vacancies/383288/",
+    "vacancy_id": "b914f74c1e32fb252df89f06ff8f71040534b173d3501f59d2791e4faaf6b30c"
+   },
+   {
+    "company": "Tether Operations Limited",
+    "n": 4,
+    "published_at": "2026-12-18",
+    "snippet": "A degree in Computer Science or related field. Ideally PhD in NLP, Machine Learning, or a related field, complemented by a solid track record in AI R&D (with good publications in A* conferences). Hands-on experience contributing to large-scale LLM or Multi-Modal pre-training runs on large,…",
+    "source": "arbeitnow",
+    "title": "AI Research Engineer (Pre-training - LLM & Multi-Modal)",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/tether-operations-limited/remote-ai-research-engineer-pre-training-llm-multi-modal-united-kindom-497269",
+    "vacancy_id": "cbd967e5bb84cd677b3471b73b583156cd292794442249a68f31dd38c4d0650a"
+   },
+   {
+    "company": "Tether Operations Limited",
+    "n": 5,
+    "published_at": "2026-12-18",
+    "snippet": "A degree in Computer Science or related field. Ideally PhD in NLP, Machine Learning, or a related field, complemented by a solid track record in AI R&D (with good publications in A* conferences). Hands-on experience contributing to large-scale LLM or Multi-Modal pre-training runs on large,…",
+    "source": "arbeitnow",
+    "title": "AI Research Engineer (Pre-training - LLM & Multi-Modal) - 100% Remote Worldwide",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/tether-operations-limited/ai-research-engineer-pre-training-llm-multi-modal-100-remote-worldwide-united-kindom-442530",
+    "vacancy_id": "d7283a9b6e66365f64ea76dbbdda77aa19fc5f8fcfc3d4390f4e87d2fa2c2bde"
+   },
+   {
+    "company": "Scopic",
+    "n": 6,
+    "published_at": "2026-12-17",
+    "snippet": "- 4+ years of hands-on experience building production software, with equally strong Python and TypeScript/JavaScript (Node.js), and the flexibility to move between them as a project needs. - 3+ years of hands-on experience with machine learning and deep learning (PyTorch preferred), with models…",
+    "source": "himalayas",
+    "title": "Remote Machine Learning Engineer",
+    "url": "https://himalayas.app/companies/scopic/jobs/remote-machine-learning-engineer",
+    "vacancy_id": "6e646cf1a103cfda3065f9dd140279e54661d8779873aa4c3623a3de4fcc91b9"
+   }
+  ],
+  "embed_model_id": "BAAI/bge-m3@5617a9f61b:onnx",
+  "latency_ms": 37,
+  "model_id": "extractive_v1",
+  "prompt_version": "extractive_v1",
+  "provider": "extractive",
+  "question": "Which vacancies ask for LLM or RAG experience?",
+  "retrieval": [
+   {
+    "chunk_id": "3148e811170083cdf3d8ea89b709b98c60c0eb00a0cfafa00f57760f430be5f5",
+    "fulltext_rank": 1,
+    "n": 1,
+    "rrf_score": 0.032787,
+    "section": "requirements",
+    "vacancy_id": "ec13670cd60501aa4cef50a1178bc478da54fa2e66379ebbbe4118400ddfafc6",
+    "vector_rank": 1
+   },
+   {
+    "chunk_id": "ee1b1aae588afd97ea52cdd5ce027389fa20aad434af49d740c2464d7d451f62",
+    "fulltext_rank": 12,
+    "n": 2,
+    "rrf_score": 0.029762,
+    "section": "responsibilities",
+    "vacancy_id": "ec13670cd60501aa4cef50a1178bc478da54fa2e66379ebbbe4118400ddfafc6",
+    "vector_rank": 3
+   },
+   {
+    "chunk_id": "270ef929bb34ab2fad616851ce8f80c00e6d73671e62721fbfcc86f314f1ede5",
+    "fulltext_rank": 7,
+    "n": 3,
+    "rrf_score": 0.028624,
+    "section": "requirements",
+    "vacancy_id": "b914f74c1e32fb252df89f06ff8f71040534b173d3501f59d2791e4faaf6b30c",
+    "vector_rank": 13
+   },
+   {
+    "chunk_id": "4796f4b113bc137211f8885859a37fb106144a45766543a7af74f9203f98a377",
+    "fulltext_rank": 23,
+    "n": 4,
+    "rrf_score": 0.027433,
+    "section": "responsibilities",
+    "vacancy_id": "cbd967e5bb84cd677b3471b73b583156cd292794442249a68f31dd38c4d0650a",
+    "vector_rank": 5
+   },
+   {
+    "chunk_id": "cdc975d94549a639ceef07eea966fb1b23c670582f58f190015c40fe4ba3d80e",
+    "fulltext_rank": 25,
+    "n": 5,
+    "rrf_score": 0.026471,
+    "section": "responsibilities",
+    "vacancy_id": "d7283a9b6e66365f64ea76dbbdda77aa19fc5f8fcfc3d4390f4e87d2fa2c2bde",
+    "vector_rank": 8
+   },
+   {
+    "chunk_id": "4fa3dfd614a20f999049b997a6f8b7f87b6625bec64baf5bf3f85f1fa39e9678",
+    "fulltext_rank": 15,
+    "n": 6,
+    "rrf_score": 0.02632,
+    "section": "requirements",
+    "vacancy_id": "6e646cf1a103cfda3065f9dd140279e54661d8779873aa4c3623a3de4fcc91b9",
+    "vector_rank": 17
+   },
+   {
+    "chunk_id": "93e4785738957bc46bf2d369219e3a4a0d2257b2255cdd31521c4763ab81fa0c",
+    "fulltext_rank": 4,
+    "n": 7,
+    "rrf_score": 0.026263,
+    "section": "nice_to_have",
+    "vacancy_id": "6e646cf1a103cfda3065f9dd140279e54661d8779873aa4c3623a3de4fcc91b9",
+    "vector_rank": 34
+   },
+   {
+    "chunk_id": "7e0bfbc212296fbe14cdab6821e2d33169de81d045044fdc5acedb121de15fb3",
+    "fulltext_rank": 24,
+    "n": 8,
+    "rrf_score": 0.025989,
+    "section": "responsibilities",
+    "vacancy_id": "db4c6ac1ff2763b8896dac47a8767facb1db534d7afe1ba1df68ce0b35b96ffe",
+    "vector_rank": 11
+   }
+  ],
+  "stats": null
+ }
+}

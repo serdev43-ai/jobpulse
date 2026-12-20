@@ -1,0 +1,90 @@
+{
+ "definition": "Share of vacancies with a known seniority that are intern/junior or say no commercial experience is needed.",
+ "metric": "junior_share",
+ "points": [
+  {
+   "n": 0,
+   "region": "ALL",
+   "share": 0.0,
+   "total_vacancies": 2,
+   "week": "2026-11-16"
+  },
+  {
+   "n": 0,
+   "region": "UA",
+   "share": 0.0,
+   "total_vacancies": 2,
+   "week": "2026-11-16"
+  },
+  {
+   "n": 0,
+   "region": "ALL",
+   "share": 0.0,
+   "total_vacancies": 7,
+   "week": "2026-11-23"
+  },
+  {
+   "n": 0,
+   "region": "UA",
+   "share": 0.0,
+   "total_vacancies": 7,
+   "week": "2026-11-23"
+  },
+  {
+   "n": 1,
+   "region": "ALL",
+   "share": 0.0769,
+   "total_vacancies": 13,
+   "week": "2026-11-30"
+  },
+  {
+   "n": 1,
+   "region": "UA",
+   "share": 0.0769,
+   "total_vacancies": 13,
+   "week": "2026-11-30"
+  },
+  {
+   "n": 0,
+   "region": "ALL",
+   "share": 0.0,
+   "total_vacancies": 23,
+   "week": "2026-12-07"
+  },
+  {
+   "n": 0,
+   "region": "EU_REMOTE",
+   "share": 0.0,
+   "total_vacancies": 2,
+   "week": "2026-12-07"
+  },
+  {
+   "n": 0,
+   "region": "UA",
+   "share": 0.0,
+   "total_vacancies": 21,
+   "week": "2026-12-07"
+  },
+  {
+   "n": 3,
+   "region": "ALL",
+   "share": 0.0441,
+   "total_vacancies": 68,
+   "week": "2026-12-14"
+  },
+  {
+   "n": 3,
+   "region": "EU_REMOTE",
+   "share": 0.0882,
+   "total_vacancies": 34,
+   "week": "2026-12-14"
+  },
+  {
+   "n": 0,
+   "region": "UA",
+   "share": 0.0,
+   "total_vacancies": 34,
+   "week": "2026-12-14"
+  }
+ ]
+}

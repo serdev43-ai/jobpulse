@@ -102,3 +102,11 @@ def test_retention_is_scheduled_weekly(defs: dg.Definitions) -> None:
     schedule = defs.resolve_schedule_def("retention_schedule")
     assert schedule.cron_schedule == "40 3 * * 0"
     assert schedule.job_name == "retention"
+
+
+def test_demo_export_depends_on_marts_and_index(defs: dg.Definitions) -> None:
+    graph = defs.resolve_asset_graph()
+    node = graph.get(dg.AssetKey(["serving", "demo_export"]))
+    assert dg.AssetKey("vacancy_embeddings") in node.parent_keys
+    for parent in node.parent_keys:
+        assert graph.get(parent).is_materializable, parent

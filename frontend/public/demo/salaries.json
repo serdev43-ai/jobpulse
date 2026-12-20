@@ -1,0 +1,66 @@
+{
+ "bands": [
+  {
+   "currency": "USD",
+   "median": 4000.0,
+   "n": 11,
+   "p25": 915.0,
+   "p75": 8217.0,
+   "seniority": "all",
+   "skill": "all skills",
+   "skill_id": "__all__"
+  },
+  {
+   "currency": "USD",
+   "median": 1700.0,
+   "n": 9,
+   "p25": 880.0,
+   "p75": 7479.0,
+   "seniority": "all",
+   "skill": "Python",
+   "skill_id": "python"
+  },
+  {
+   "currency": "USD",
+   "median": 8217.0,
+   "n": 6,
+   "p25": 4870.0,
+   "p75": 9793.0,
+   "seniority": "all",
+   "skill": "Data quality",
+   "skill_id": "data_quality"
+  },
+  {
+   "currency": "USD",
+   "median": 4300.0,
+   "n": 6,
+   "p25": 2275.0,
+   "p75": 7866.0,
+   "seniority": "all",
+   "skill": "SQL",
+   "skill_id": "sql"
+  },
+  {
+   "currency": "USD",
+   "median": 4600.0,
+   "n": 5,
+   "p25": 1700.0,
+   "p75": 7479.0,
+   "seniority": "all",
+   "skill": "ETL/ELT",
+   "skill_id": "etl"
+  },
+  {
+   "currency": "USD",
+   "median": 4000.0,
+   "n": 5,
+   "p25": 950.0,
+   "p75": 10073.0,
+   "seniority": "all",
+   "skill": "Machine learning",
+   "skill_id": "machine_learning"
+  }
+ ],
+ "min_n": 5,
+ "note": "USD per month, normalised with monthly NBU rates; cells with n < 5 are hidden."
+}

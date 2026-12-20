@@ -18,6 +18,7 @@ from jobpulse.orchestration.automation import (
     unmapped_skills_sensor,
 )
 from jobpulse.orchestration.dbt import DBT_PROJECT, jobpulse_dbt_assets
+from jobpulse.orchestration.demo import demo_export
 from jobpulse.orchestration.embeddings import vacancy_chunks, vacancy_embeddings
 from jobpulse.orchestration.resources import LLMResource, PostgresResource
 from jobpulse.orchestration.retention import data_retention, retention_job, retention_schedule
@@ -39,6 +40,7 @@ defs = dg.Definitions(
         vacancy_chunks,
         vacancy_embeddings,
         data_retention,
+        demo_export,
     ],
     jobs=[daily_ingest_job, reextract_job, taxonomy_review_job, retention_job],
     schedules=[daily_ingest_schedule, retention_schedule],

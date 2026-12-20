@@ -17,3 +17,14 @@ function subscribe(cb: () => void): () => void {
 export function usePage(): Page {
   return useSyncExternalStore(subscribe, () => pageFromHash(window.location.hash));
 }
+
+/** Query part of the hash route: `#/search?q=dbt` → URLSearchParams("q=dbt"). */
+export function hashParams(hash: string): URLSearchParams {
+  const i = hash.indexOf("?");
+  return new URLSearchParams(i < 0 ? "" : hash.slice(i + 1));
+}
+
+/** Initial value of a deep-link parameter (read once, on mount). */
+export function initialParam(name: string): string | null {
+  return typeof window === "undefined" ? null : hashParams(window.location.hash).get(name);
+}

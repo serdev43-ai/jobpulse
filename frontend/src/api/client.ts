@@ -45,10 +45,24 @@ export class ApiError extends Error {
   }
 }
 
+function unreachable(e: unknown): ApiError {
+  return new ApiError(
+    `Cannot reach the API at ${API_URL} (${e instanceof Error ? e.message : String(e)}). ` +
+      "Is `make api` running, and is this origin in API_CORS_ORIGINS?",
+    0,
+  );
+}
+
 async function unwrap<T>(
   call: Promise<{ data?: T; error?: unknown; response: Response }>,
 ): Promise<T> {
-  const { data, error, response } = await call;
+  let result: Awaited<typeof call>;
+  try {
+    result = await call;
+  } catch (e) {
+    throw unreachable(e);
+  }
+  const { data, error, response } = result;
   if (data !== undefined) return data;
   const retry = response.headers.get("Retry-After");
   const detail =
@@ -163,12 +177,18 @@ export async function askStream(
     onEvent({ type: "done", result: rest });
     return;
   }
-  const res = await fetch(`${API_URL}/ask/stream`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    signal,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/ask/stream`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal,
+    });
+  } catch (e) {
+    if (signal?.aborted) throw e;
+    throw unreachable(e);
+  }
   if (!res.ok || !res.body) {
     const retry = res.headers.get("Retry-After");
     let detail = res.statusText;

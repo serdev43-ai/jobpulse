@@ -10,6 +10,7 @@ import {
 } from "../api/client";
 import { Card, ErrorBox, Loading, RegionSelect, SenioritySelect } from "../components";
 import { REGION_NAMES, SOURCE_NAMES } from "../lib/format";
+import { initialParam } from "../lib/route";
 
 const PAGE = 10;
 
@@ -36,10 +37,13 @@ export function VacancyCard({ hit }: { hit: VacancyHit }) {
 }
 
 export function SearchPage() {
-  const [draft, setDraft] = useState("dbt Snowflake");
+  const linked = initialParam("q");
+  const [draft, setDraft] = useState(linked ?? "dbt Snowflake");
   const [region, setRegion] = useState<Region>("ALL");
   const [seniority, setSeniority] = useState<Seniority | "">("");
-  const [query, setQuery] = useState<{ q: string; page: number } | null>(null);
+  const [query, setQuery] = useState<{ q: string; page: number } | null>(
+    linked && linked.trim().length >= 2 ? { q: linked.trim(), page: 0 } : null,
+  );
   const meta = useQuery({ queryKey: ["meta"], queryFn: demoMeta, enabled: DEMO });
 
   const result = useQuery({

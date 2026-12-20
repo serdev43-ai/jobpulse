@@ -1,6 +1,6 @@
 import { createSseParser, type SseMessage } from "./sse";
 import { fmtPct, fmtPp, fmtUsd, splitCitations } from "./format";
-import { pageFromHash } from "./route";
+import { hashParams, pageFromHash } from "./route";
 
 describe("createSseParser", () => {
   it("parses events split across arbitrary chunks", () => {
@@ -54,4 +54,11 @@ describe("pageFromHash", () => {
     ["#/salaries?x=1", "salaries"],
     ["#/admin", "trends"],
   ])("%s → %s", (hash, page) => expect(pageFromHash(hash)).toBe(page));
+});
+
+describe("hashParams", () => {
+  it("reads deep-link parameters", () => {
+    expect(hashParams("#/search?q=dbt%20Snowflake").get("q")).toBe("dbt Snowflake");
+    expect(hashParams("#/ask").get("q")).toBeNull();
+  });
 });

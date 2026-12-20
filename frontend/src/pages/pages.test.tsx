@@ -60,6 +60,20 @@ describe("SearchPage", () => {
   });
 });
 
+describe("unreachable API", () => {
+  it("explains how to start the backend", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new TypeError("Failed to fetch");
+      }),
+    );
+    wrap(<SearchPage />);
+    await userEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Cannot reach the API.*make api/);
+  });
+});
+
 describe("Answer", () => {
   it("links vacancy citations and leaves stats markers unlinked", () => {
     render(

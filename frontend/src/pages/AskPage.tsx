@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, askStream, DEMO, demoMeta, type AskResponse, type Region } from "../api/client";
 import { Card, ErrorBox, RegionSelect } from "../components";
 import { SOURCE_NAMES, splitCitations } from "../lib/format";
+import { initialParam } from "../lib/route";
 
 type Done = Omit<AskResponse, "answer" | "retrieval">;
 
@@ -40,8 +41,9 @@ export function Answer({ text, citations }: { text: string; citations: Done["cit
 }
 
 export function AskPage() {
+  const [linked] = useState(() => initialParam("q"));
   const [question, setQuestion] = useState(
-    "Which skills are most in demand for data engineers in Ukraine?",
+    linked ?? "Which skills are most in demand for data engineers in Ukraine?",
   );
   const [region, setRegion] = useState<Region>("ALL");
   const [text, setText] = useState("");
@@ -77,6 +79,18 @@ export function AskPage() {
       setBusy(false);
     }
   };
+
+  useEffect(() => {
+    // Deep link #/ask?q=...: start the stream once after mount; the timer is cleared if React
+    // unmounts first (StrictMode), so the question is asked a single time.
+    if (!linked || linked.trim().length < 3) return;
+    const timer = setTimeout(() => void run(linked.trim()), 0);
+    return () => {
+      clearTimeout(timer);
+      abort.current?.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per deep link
+  }, [linked]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();

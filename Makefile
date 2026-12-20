@@ -165,6 +165,9 @@ embed-switch: ## Blue/green embedding switch: ACTION=status|prepare|switch|retir
 api: ## REST API on http://127.0.0.1:8010 (docs at /docs); loads bge-m3 on the first search
 	uv run uvicorn --factory jobpulse.api.app:main_app --host 127.0.0.1 --port $${API_PORT:-8010}
 
+mcp: ## MCP server on stdio (client setup: docs/mcp.md)
+	uv run python -m jobpulse.mcp_server.server
+
 openapi: ## Regenerate openapi.json (the frontend's typed client is generated from it)
 	uv run python scripts/export_openapi.py
 

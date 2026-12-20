@@ -23,7 +23,27 @@
         "fp": 86,
         "fn": 140
       }
+    },
+    "rules-baseline | rules_v2": {
+      "n": 50,
+      "accuracy": {
+        "seniority": 0.96,
+        "english_level": 0.88,
+        "remote_policy": 0.82,
+        "domain": 0.34,
+        "salary_currency": 0.98
+      },
+      "salary_exact": 0.98,
+      "salary_within_10pct": 0.98,
+      "skills": {
+        "precision": 0.865625,
+        "recall": 0.7982708933717579,
+        "f1": 0.8305847076461769,
+        "tp": 554,
+        "fp": 86,
+        "fn": 140
+      }
     }
   },
-  "generated_at": "2026-12-20T08:36:39+00:00"
+  "generated_at": "2026-12-20T08:49:40+00:00"
 }

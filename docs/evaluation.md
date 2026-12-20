@@ -10,12 +10,29 @@ Golden set: `evaluation/golden/extraction_labels.jsonl` — a stratified sample 
 | model \| prompt | n | seniority | english_level | remote_policy | domain | salary_currency | salary exact | salary ±10% | skills P | skills R | skills F1 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | rules-baseline \| rules_v1 | 50 | 96% | 82% | 82% | 24% | 80% | 80% | 80% | 87% | 80% | 83% |
+| rules-baseline \| rules_v2 | 50 | 96% | 88% | 82% | 34% | 98% | 98% | 98% | 87% | 80% | 83% |
 
-Labelled vacancies: 50 (assistant: 50). Generated 2026-12-20T08:36:39+00:00.
+Labelled vacancies: 50 (assistant: 50). Generated 2026-12-20T08:49:40+00:00.
 Assistant labels were written by an AI model from the redacted text, without looking at extractor output; they are not yet reviewed by the owner.
 <!-- EXTRACTION:END -->
 
-Baselines to compare: `rules-baseline | rules_v1` (keyword rules, no LLM) vs local LLMs (`qwen2.5:7b-instruct`, `llama3.1:8b`) on `extract_v1`.
+Baselines to compare: `rules-baseline | rules_v1` (keyword rules, no LLM) vs local LLMs (`qwen2.5:7b-instruct`, `llama3.1:8b`) on `extract_v1`. LLM rows: **TBD** (the project runs without an LLM so far; `make bakeoff` once Ollama is set up).
+
+### Prompt change v1 → v2 (drill g on real data)
+
+`extract_v2` adds five instructions to the prompt: prefer the board's "Listed salary", ignore
+money that is not pay (valuations, funding), map English wording without a CEFR level,
+infer onsite from a city-only location, and domain conventions (iGaming → other, public sector →
+govtech, benefits are not a domain). The rules baseline mirrors it as `rules_v2`, except the
+onsite rule: a regex cannot tell a city from a country (Himalayas lists eligible countries), and
+trying it lowered remote_policy from 82% to 76%, so it was dropped.
+
+Measured on the same 50 labels (table above): salary 80% → 98%, domain 24% → 34%,
+english 82% → 88%, the rest unchanged. **Caveat:** v2 was written after reading v1's mistakes on
+these very 50 items, so the gain is optimistic; a held-out set is needed before promoting it.
+v2 is therefore *not* the default: `EXTRACT_PROMPT` stays `extract_v1`, and both versions' rows
+are kept side by side (`core.extractions` has 123 rows for each). To switch the marts:
+`DBT_CURRENT_PROMPT_VERSION=rules_v2 make dbt-build`.
 
 ## Retrieval (fulltext vs vector vs hybrid)
 

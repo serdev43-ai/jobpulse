@@ -71,6 +71,11 @@ def build_provider(settings: Settings, taxonomy: Taxonomy | None = None) -> LLMP
 
 
 def prompt_version_for(provider: LLMProvider, prompt: Prompt) -> str:
+    """Version stored on rows. Providers with their own versioning (the rules baseline) are
+    first bound to the prompt in use, so extract_v2 selects rules_v2."""
+    bind = getattr(provider, "bind_prompt", None)
+    if callable(bind):
+        bind(prompt.name)
     override = getattr(provider, "prompt_version_override", None)
     return str(override) if override else prompt.version
 

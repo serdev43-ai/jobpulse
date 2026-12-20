@@ -118,7 +118,7 @@ def main() -> None:
     if report["results"]:
         REPORTS.mkdir(parents=True, exist_ok=True)
         out = REPORTS / f"extraction_{datetime.now(UTC):%Y-%m-%d}.json"
-        out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         update_doc(md)
     print(md)
 

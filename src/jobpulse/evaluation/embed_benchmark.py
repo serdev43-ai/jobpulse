@@ -203,7 +203,7 @@ def main() -> None:
     report = run()
     REPORTS.mkdir(parents=True, exist_ok=True)
     out = REPORTS / f"embed_benchmark_{datetime.now(UTC):%Y-%m-%d}.json"
-    out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     md = to_markdown(report)
     update_doc(md)
     print(md)

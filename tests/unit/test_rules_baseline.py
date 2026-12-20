@@ -60,3 +60,51 @@ def test_provider_ignores_repair_turns(rules: RulesExtractor) -> None:
     payload = json.loads(res.text)
     assert payload["skills"] == ["Python"]
     assert payload["seniority"] == "senior"
+
+
+@pytest.fixture(scope="module")
+def rules_v2() -> RulesExtractor:
+    return RulesExtractor(Taxonomy.from_csv(CSV), "rules_v2")
+
+
+def test_v2_ignores_money_that_is_not_pay(rules: RulesExtractor, rules_v2: RulesExtractor) -> None:
+    text = "WinWin raised at a $880 млн valuation. Salary $4000 – 5000 per month."
+    assert rules.extract("Data Engineer", text)["salary_min"] == 880  # the v1 mistake
+    v2 = rules_v2.extract("Data Engineer", text)
+    assert (v2["salary_min"], v2["salary_max"], v2["salary_currency"]) == (4000, 5000, "USD")
+
+
+def test_v2_prefers_the_listed_salary_and_reads_suffix_currencies(
+    rules_v2: RulesExtractor,
+) -> None:
+    listed = rules_v2.extract(
+        "Data Engineer", "Listed salary: 3000–4500 USD per month\n\nWe pay up to $9000 bonus."
+    )
+    assert (listed["salary_min"], listed["salary_max"], listed["salary_period"]) == (
+        3000,
+        4500,
+        "month",
+    )
+    pln = rules_v2.extract("Data Engineer", "Wynagrodzenie: 15 000 - 20 000 PLN netto")
+    assert (pln["salary_min"], pln["salary_max"], pln["salary_currency"]) == (15000, 20000, "PLN")
+
+
+def test_v2_english_words_and_domain_conventions(rules_v2: RulesExtractor) -> None:
+    out = rules_v2.extract(
+        "Data Engineer",
+        "Good English is required.\nBenefits: health insurance, delivered lunches.\n"
+        "We build a sportsbook and casino platform (iGaming).",
+    )
+    assert out["english_level"] == "upper_intermediate"
+    assert out["domain"] == "other"
+
+
+def test_provider_follows_the_prompt_version() -> None:
+    provider = RulesProvider(Taxonomy.from_csv(CSV))
+    assert provider.prompt_version_override == "rules_v1"
+    provider.bind_prompt("extract_v2")
+    assert provider.prompt_version_override == "rules_v2"
+    provider.bind_prompt("extract_v9")  # unknown prompt → the v1 rules
+    assert provider.prompt_version_override == "rules_v1"
+    with pytest.raises(ValueError, match="unknown rules version"):
+        RulesExtractor(Taxonomy.from_csv(CSV), "rules_v9")

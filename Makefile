@@ -168,6 +168,14 @@ api: ## REST API on http://127.0.0.1:8010 (docs at /docs); loads bge-m3 on the f
 mcp: ## MCP server on stdio (client setup: docs/mcp.md)
 	uv run python -m jobpulse.mcp_server.server
 
+demo: ## Fresh-clone demo data: committed 60-vacancy fixture → core, rules extraction, index, dbt (FORCE=1 replaces data)
+	$(UV) run python -m jobpulse.demo $(if $(FORCE),--force)
+	$(MAKE) dbt-build
+	@echo "Demo data loaded. Next: 'make api' and 'make frontend-dev' (http://127.0.0.1:5173), or 'make app-up'; Dagster UI: http://localhost:3000"
+
+demo-publish: ## Public-safe snapshot (marts + ≤300-char text) → DEMO_DATABASE_URL (Neon), see infra/terraform
+	$(UV) run python -m jobpulse.serving.demo_publish
+
 app-up: ## API (:8010) + UI (:8095) in Docker, profile "app" (API needs ~2.5 GB of Docker memory)
 	docker compose --profile app up -d --build api frontend
 

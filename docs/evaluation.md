@@ -12,7 +12,7 @@ Golden set: `evaluation/golden/extraction_labels.jsonl` — a stratified sample 
 | rules-baseline \| rules_v1 | 50 | 96% | 82% | 82% | 24% | 80% | 80% | 80% | 87% | 80% | 83% |
 | rules-baseline \| rules_v2 | 50 | 96% | 88% | 82% | 34% | 98% | 98% | 98% | 87% | 80% | 83% |
 
-Labelled vacancies: 50 (assistant: 50). Generated 2026-12-20T08:49:40+00:00.
+Labelled vacancies: 50 (assistant: 50). Generated 2026-12-20T12:20:41+00:00.
 Assistant labels were written by an AI model from the redacted text, without looking at extractor output; they are not yet reviewed by the owner.
 <!-- EXTRACTION:END -->
 

@@ -39,3 +39,12 @@ def test_bullet_chars_normalized() -> None:
 )
 def test_detect_lang(text: str, lang: str) -> None:
     assert detect_lang(text) == lang
+
+
+def test_clean_inline_decodes_double_escaped_entities() -> None:
+    from jobpulse.clean.normalize import clean_inline
+
+    assert clean_inline("Knowledge Graphs &amp;amp; Ontologies") == "Knowledge Graphs & Ontologies"
+    assert clean_inline("R&amp;D  Data\nEngineer") == "R&D Data Engineer"
+    assert clean_inline("AT&T") == "AT&T"
+    assert clean_inline(None) is None

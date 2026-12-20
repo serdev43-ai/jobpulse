@@ -12,6 +12,7 @@ stop words. See ADR 0003 for why not lingua / fastText.
 
 from __future__ import annotations
 
+import html
 import re
 from html.parser import HTMLParser
 
@@ -81,6 +82,22 @@ def html_to_text(html: str | None) -> str:
     parser.feed(html)
     parser.close()
     return normalize_whitespace("".join(parser.parts))
+
+
+def clean_inline(text: str | None) -> str | None:
+    """Single-line field (title, company): decode leftover HTML entities, collapse spaces.
+
+    Some feeds escape twice (DOU titles arrive as `&amp;amp;`), so after the feed parser one
+    `&amp;` is still left; decoding until stable fixes that without touching literal text.
+    """
+    if text is None:
+        return None
+    for _ in range(3):
+        decoded = html.unescape(text)
+        if decoded == text:
+            break
+        text = decoded
+    return _SPACES_RE.sub(" ", text.replace("\n", " ")).strip()
 
 
 def normalize_whitespace(text: str) -> str:

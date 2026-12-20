@@ -28,7 +28,7 @@ from jobpulse.clean.dedup import (
     group_duplicates,
 )
 from jobpulse.clean.hashing import content_hash, vacancy_id
-from jobpulse.clean.normalize import detect_lang, html_to_text
+from jobpulse.clean.normalize import clean_inline, detect_lang, html_to_text
 from jobpulse.clean.pii import redact
 from jobpulse.config import get_settings
 from jobpulse.logging import configure_logging, get_logger
@@ -125,7 +125,7 @@ def iter_raw(
 
 def transform(source: str, raw: dict[str, Any]) -> dict[str, Any]:
     """Pure function raw row → core row (no IO), unit-tested."""
-    title = redact(raw["title"]).strip()
+    title = redact(clean_inline(raw["title"]) or "")
     description = redact(html_to_text(raw.get("description_raw")))
     return {
         "vacancy_id": vacancy_id(source, raw["source_item_id"]),
@@ -133,7 +133,7 @@ def transform(source: str, raw: dict[str, Any]) -> dict[str, Any]:
         "source_item_id": raw["source_item_id"],
         "source_url": raw["url"],
         "title": title,
-        "company": raw.get("company"),
+        "company": clean_inline(raw.get("company")),
         "location_raw": raw.get("location_raw"),
         "region": "UA" if source in UA_SOURCES else "EU_REMOTE",
         "is_remote": raw.get("is_remote"),
@@ -148,7 +148,7 @@ def transform(source: str, raw: dict[str, Any]) -> dict[str, Any]:
         "text_completeness": raw.get("text_completeness") or "full",
         "lang": detect_lang(f"{title}\n{description}"),
         "content_hash": content_hash(title, description),
-        "dedup_key": dedup_key(raw.get("company"), title),
+        "dedup_key": dedup_key(clean_inline(raw.get("company")), title),
     }
 
 

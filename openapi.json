@@ -1,0 +1,1447 @@
+{
+  "components": {
+    "schemas": {
+      "AskRequest": {
+        "properties": {
+          "question": {
+            "examples": [
+              "Which skills are most in demand for junior data engineers in Ukraine?"
+            ],
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ALL",
+                  "UA",
+                  "EU_REMOTE",
+                  "OTHER"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "seniority": {
+            "anyOf": [
+              {
+                "enum": [
+                  "intern",
+                  "junior",
+                  "middle",
+                  "senior",
+                  "lead"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seniority"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "AskRequest",
+        "type": "object"
+      },
+      "AskResponse": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "citation_check": {
+            "additionalProperties": true,
+            "title": "Citation Check",
+            "type": "object"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "embed_model_id": {
+            "title": "Embed Model Id",
+            "type": "string"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "integer"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "retrieval": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Retrieval",
+            "type": "array"
+          },
+          "stats": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stats"
+          },
+          "trace_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trace Id"
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "citations",
+          "stats",
+          "citation_check",
+          "retrieval",
+          "provider",
+          "model_id",
+          "prompt_version",
+          "embed_model_id",
+          "latency_ms"
+        ],
+        "title": "AskResponse",
+        "type": "object"
+      },
+      "Citation": {
+        "properties": {
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "published_at": {
+            "title": "Published At",
+            "type": "string"
+          },
+          "snippet": {
+            "title": "Snippet",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "vacancy_id": {
+            "title": "Vacancy Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "n",
+          "vacancy_id",
+          "title",
+          "company",
+          "url",
+          "source",
+          "published_at",
+          "snippet"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "Cooccurrence": {
+        "properties": {
+          "n_total": {
+            "title": "N Total",
+            "type": "integer"
+          },
+          "n_with_skill": {
+            "title": "N With Skill",
+            "type": "integer"
+          },
+          "partners": {
+            "items": {
+              "$ref": "#/components/schemas/Partner"
+            },
+            "title": "Partners",
+            "type": "array"
+          },
+          "period": {
+            "title": "Period",
+            "type": "string"
+          },
+          "skill": {
+            "title": "Skill",
+            "type": "string"
+          },
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "skill_id",
+          "skill",
+          "period",
+          "n_with_skill",
+          "n_total",
+          "partners"
+        ],
+        "title": "Cooccurrence",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "database": {
+            "title": "Database",
+            "type": "string"
+          },
+          "ollama": {
+            "title": "Ollama",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "database",
+          "ollama",
+          "version"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Partner": {
+        "properties": {
+          "confidence": {
+            "description": "Share of vacancies with the chosen skill that also ask for this one.",
+            "title": "Confidence",
+            "type": "number"
+          },
+          "lift": {
+            "title": "Lift",
+            "type": "number"
+          },
+          "n_both": {
+            "title": "N Both",
+            "type": "integer"
+          },
+          "skill": {
+            "title": "Skill",
+            "type": "string"
+          },
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "skill_id",
+          "skill",
+          "n_both",
+          "confidence",
+          "lift"
+        ],
+        "title": "Partner",
+        "type": "object"
+      },
+      "SalaryBand": {
+        "properties": {
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "median": {
+            "title": "Median",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "p25": {
+            "title": "P25",
+            "type": "number"
+          },
+          "p75": {
+            "title": "P75",
+            "type": "number"
+          },
+          "seniority": {
+            "title": "Seniority",
+            "type": "string"
+          },
+          "skill": {
+            "title": "Skill",
+            "type": "string"
+          },
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seniority",
+          "skill_id",
+          "skill",
+          "currency",
+          "n",
+          "p25",
+          "median",
+          "p75"
+        ],
+        "title": "SalaryBand",
+        "type": "object"
+      },
+      "SalaryBands": {
+        "properties": {
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/SalaryBand"
+            },
+            "title": "Bands",
+            "type": "array"
+          },
+          "min_n": {
+            "default": 5,
+            "title": "Min N",
+            "type": "integer"
+          },
+          "note": {
+            "default": "USD per month, normalised with monthly NBU rates; cells with n < 5 are hidden.",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bands"
+        ],
+        "title": "SalaryBands",
+        "type": "object"
+      },
+      "SearchResult": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VacancyHit"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "total_returned": {
+            "title": "Total Returned",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query",
+          "total_returned",
+          "offset",
+          "items"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      },
+      "ShareSeries": {
+        "properties": {
+          "definition": {
+            "title": "Definition",
+            "type": "string"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/ShareWeek"
+            },
+            "title": "Points",
+            "type": "array"
+          }
+        },
+        "required": [
+          "metric",
+          "definition",
+          "points"
+        ],
+        "title": "ShareSeries",
+        "type": "object"
+      },
+      "ShareWeek": {
+        "properties": {
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share"
+          },
+          "total_vacancies": {
+            "title": "Total Vacancies",
+            "type": "integer"
+          },
+          "week": {
+            "format": "date",
+            "title": "Week",
+            "type": "string"
+          }
+        },
+        "required": [
+          "week",
+          "region",
+          "total_vacancies",
+          "n",
+          "share"
+        ],
+        "title": "ShareWeek",
+        "type": "object"
+      },
+      "Skill": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "is_ai_skill": {
+            "title": "Is Ai Skill",
+            "type": "boolean"
+          },
+          "skill": {
+            "title": "Skill",
+            "type": "string"
+          },
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "skill_id",
+          "skill",
+          "category",
+          "is_ai_skill"
+        ],
+        "title": "Skill",
+        "type": "object"
+      },
+      "SkillTrend": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "is_ai_skill": {
+            "title": "Is Ai Skill",
+            "type": "boolean"
+          },
+          "n_last_4w": {
+            "title": "N Last 4W",
+            "type": "integer"
+          },
+          "n_prior_4w": {
+            "title": "N Prior 4W",
+            "type": "integer"
+          },
+          "share_change_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share change vs the prior 4 weeks, in pp.",
+            "title": "Share Change Pp"
+          },
+          "share_last_4w": {
+            "title": "Share Last 4W",
+            "type": "number"
+          },
+          "skill": {
+            "title": "Skill",
+            "type": "string"
+          },
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          },
+          "weekly": {
+            "items": {
+              "$ref": "#/components/schemas/WeeklyCount"
+            },
+            "title": "Weekly",
+            "type": "array"
+          }
+        },
+        "required": [
+          "skill_id",
+          "skill",
+          "category",
+          "is_ai_skill",
+          "n_last_4w",
+          "n_prior_4w",
+          "share_last_4w",
+          "share_change_pp",
+          "weekly"
+        ],
+        "title": "SkillTrend",
+        "type": "object"
+      },
+      "SkillTrends": {
+        "properties": {
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillTrend"
+            },
+            "title": "Skills",
+            "type": "array"
+          },
+          "total_vacancies_last_4w": {
+            "title": "Total Vacancies Last 4W",
+            "type": "integer"
+          },
+          "weeks": {
+            "title": "Weeks",
+            "type": "integer"
+          },
+          "window_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window End"
+          },
+          "window_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window Start"
+          }
+        },
+        "required": [
+          "region",
+          "weeks",
+          "window_start",
+          "window_end",
+          "total_vacancies_last_4w",
+          "skills"
+        ],
+        "title": "SkillTrends",
+        "type": "object"
+      },
+      "VacancyHit": {
+        "properties": {
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "fulltext_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fulltext Rank"
+          },
+          "published_at": {
+            "format": "date",
+            "title": "Published At",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "score": {
+            "description": "Reciprocal Rank Fusion score.",
+            "title": "Score",
+            "type": "number"
+          },
+          "section": {
+            "description": "Which part of the vacancy matched.",
+            "title": "Section",
+            "type": "string"
+          },
+          "snippet": {
+            "maxLength": 301,
+            "title": "Snippet",
+            "type": "string"
+          },
+          "source": {
+            "description": "Where it was published: dou, djinni, himalayas, ...",
+            "title": "Source",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "description": "Original vacancy page (attribution).",
+            "title": "Url",
+            "type": "string"
+          },
+          "vacancy_id": {
+            "title": "Vacancy Id",
+            "type": "string"
+          },
+          "vector_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vector Rank"
+          }
+        },
+        "required": [
+          "vacancy_id",
+          "title",
+          "company",
+          "url",
+          "source",
+          "region",
+          "published_at",
+          "section",
+          "snippet",
+          "score",
+          "fulltext_rank",
+          "vector_rank"
+        ],
+        "title": "VacancyHit",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WeeklyCount": {
+        "properties": {
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "share": {
+            "title": "Share",
+            "type": "number"
+          },
+          "week": {
+            "format": "date",
+            "title": "Week",
+            "type": "string"
+          }
+        },
+        "required": [
+          "week",
+          "n",
+          "share"
+        ],
+        "title": "WeeklyCount",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Data/AI job market: hybrid search, skill trends, salaries and grounded answers over public vacancy feeds (contacts removed; snippets ≤ 300 chars, always with a link to the original posting).",
+    "title": "jobpulse API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/ask": {
+      "post": {
+        "operationId": "ask_endpoint_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate limited; see Retry-After."
+          }
+        },
+        "summary": "Ask Endpoint",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/ask/stream": {
+      "post": {
+        "operationId": "ask_stream_ask_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {}
+            },
+            "description": "SSE: retrieval, token…, done"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask Stream",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "ops"
+        ]
+      }
+    },
+    "/salaries": {
+      "get": {
+        "operationId": "salaries_salaries_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "seniority",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "intern",
+                    "junior",
+                    "middle",
+                    "senior",
+                    "lead"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seniority"
+            }
+          },
+          {
+            "in": "query",
+            "name": "skill",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalaryBands"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Salaries",
+        "tags": [
+          "salaries"
+        ]
+      }
+    },
+    "/skills": {
+      "get": {
+        "operationId": "list_skills_skills_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Skill"
+                  },
+                  "title": "Response List Skills Skills Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Skills",
+        "tags": [
+          "trends"
+        ]
+      }
+    },
+    "/trends/ai-skills": {
+      "get": {
+        "operationId": "trends_ai_trends_ai_skills_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ALL",
+                    "UA",
+                    "EU_REMOTE",
+                    "OTHER"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareSeries"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Trends Ai",
+        "tags": [
+          "trends"
+        ]
+      }
+    },
+    "/trends/cooccurrence": {
+      "get": {
+        "operationId": "trends_cooccurrence_trends_cooccurrence_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "skill",
+            "required": true,
+            "schema": {
+              "examples": [
+                "dbt"
+              ],
+              "maxLength": 80,
+              "minLength": 1,
+              "title": "Skill",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "period",
+            "required": false,
+            "schema": {
+              "default": "all_time",
+              "pattern": "^(all_time|last_28d)$",
+              "title": "Period",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 15,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cooccurrence"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Trends Cooccurrence",
+        "tags": [
+          "trends"
+        ]
+      }
+    },
+    "/trends/junior-share": {
+      "get": {
+        "operationId": "trends_junior_trends_junior_share_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ALL",
+                    "UA",
+                    "EU_REMOTE",
+                    "OTHER"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareSeries"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Trends Junior",
+        "tags": [
+          "trends"
+        ]
+      }
+    },
+    "/trends/skills": {
+      "get": {
+        "operationId": "trends_skills_trends_skills_get",
+        "parameters": [
+          {
+            "description": "ALL, UA, EU_REMOTE or OTHER",
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "default": "ALL",
+              "description": "ALL, UA, EU_REMOTE or OTHER",
+              "enum": [
+                "ALL",
+                "UA",
+                "EU_REMOTE",
+                "OTHER"
+              ],
+              "title": "Region",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "weeks",
+            "required": false,
+            "schema": {
+              "default": 8,
+              "maximum": 52,
+              "minimum": 1,
+              "title": "Weeks",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "top",
+            "required": false,
+            "schema": {
+              "default": 15,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Top",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "skill",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillTrends"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Trends Skills",
+        "tags": [
+          "trends"
+        ]
+      }
+    },
+    "/vacancies/search": {
+      "get": {
+        "operationId": "search_vacancies_vacancies_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "examples": [
+                "dbt Airflow"
+              ],
+              "maxLength": 200,
+              "minLength": 2,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "description": "ALL, UA, EU_REMOTE or OTHER",
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "default": "ALL",
+              "description": "ALL, UA, EU_REMOTE or OTHER",
+              "enum": [
+                "ALL",
+                "UA",
+                "EU_REMOTE",
+                "OTHER"
+              ],
+              "title": "Region",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "seniority",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "intern",
+                    "junior",
+                    "middle",
+                    "senior",
+                    "lead"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seniority"
+            }
+          },
+          {
+            "description": "Published at or after (ISO 8601).",
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Published at or after (ISO 8601).",
+              "title": "Since"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 200,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Vacancies",
+        "tags": [
+          "search"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "Hybrid (full text + vector) search over vacancy chunks.",
+      "name": "search"
+    },
+    {
+      "description": "Weekly skill demand, co-occurrence, junior and AI shares.",
+      "name": "trends"
+    },
+    {
+      "description": "Salary bands (USD/month); cells with n < 5 are hidden.",
+      "name": "salaries"
+    },
+    {
+      "description": "Grounded answers with numbered citations.",
+      "name": "ask"
+    },
+    {
+      "description": "Health.",
+      "name": "ops"
+    }
+  ]
+}

@@ -62,6 +62,19 @@ class Settings(BaseSettings):
     answer_prompt: str = Field(default="answer_v1", description="RAG answer prompt file stem.")
 
     # --- observability (optional) ------------------------------------------------------
+    # --- API / MCP serving ---
+    api_database_url: str | None = Field(
+        default=None,
+        description="Read-only DSN for API/MCP (jobpulse_api role); falls back to DATABASE_URL.",
+    )
+    api_db_password: SecretStr | None = Field(
+        default=None, description="Password migrate sets on the jobpulse_api login role."
+    )
+    api_cors_origins: str = Field(
+        default="http://localhost:5173", description="Comma-separated origins allowed by CORS."
+    )
+    api_ask_per_minute: int = Field(default=6, ge=1, description="Token-bucket refill for /ask.")
+    api_ask_burst: int = Field(default=3, ge=1)
     langfuse_public_key: SecretStr | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_host: str = "https://cloud.langfuse.com"

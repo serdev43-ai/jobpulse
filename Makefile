@@ -162,6 +162,12 @@ ingest-abort-pending: ## Drop dlt packages left by a failed load (SOURCE=himalay
 embed-switch: ## Blue/green embedding switch: ACTION=status|prepare|switch|retire MODEL=… MODEL_ID=…
 	$(UV) run python -m jobpulse.embeddings.switch $(or $(ACTION),status) $(if $(MODEL),--model $(MODEL)) $(if $(MODEL_ID),--model-id '$(MODEL_ID)')
 
+api: ## REST API on http://127.0.0.1:8010 (docs at /docs); loads bge-m3 on the first search
+	uv run uvicorn --factory jobpulse.api.app:main_app --host 127.0.0.1 --port $${API_PORT:-8010}
+
+openapi: ## Regenerate openapi.json (the frontend's typed client is generated from it)
+	uv run python scripts/export_openapi.py
+
 lint: ## Ruff lint + format check
 	$(UV) run ruff check .
 	$(UV) run ruff format --check .

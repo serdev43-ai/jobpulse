@@ -14,6 +14,7 @@ import hashlib
 from importlib import resources
 
 import psycopg
+from psycopg import sql
 
 from jobpulse.config import get_settings
 from jobpulse.logging import configure_logging, get_logger
@@ -44,20 +45,38 @@ def migrate(database_url: str | None = None) -> list[str]:
         done: dict[str, str] = dict(
             conn.execute("SELECT version, checksum FROM core.schema_migrations").fetchall()
         )
-        for name, sql in _migrations():
-            checksum = hashlib.sha256(sql.encode()).hexdigest()
+        for name, script in _migrations():
+            checksum = hashlib.sha256(script.encode()).hexdigest()
             if name in done:
                 if done[name] != checksum:
                     raise RuntimeError(f"migration {name} changed after being applied")
                 continue
-            conn.execute(sql.encode())
+            conn.execute(script.encode())
             conn.execute(
                 "INSERT INTO core.schema_migrations (version, checksum) VALUES (%s, %s)",
                 (name, checksum),
             )
             applied_now.append(name)
             log.info("migration_applied", version=name)
+        ensure_api_login(conn)
     return applied_now
+
+
+def ensure_api_login(conn: psycopg.Connection[object], role: str = "jobpulse_api") -> bool:
+    """Create/refresh the API's login role (member of jobpulse_reader) from API_DB_PASSWORD."""
+    secret = get_settings().api_db_password
+    if secret is None:
+        return False
+    exists = conn.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (role,)).fetchone()
+    verb = sql.SQL("ALTER ROLE") if exists else sql.SQL("CREATE ROLE")
+    conn.execute(
+        sql.SQL("{} {} LOGIN PASSWORD {}").format(
+            verb, sql.Identifier(role), sql.Literal(secret.get_secret_value())
+        )
+    )
+    conn.execute(sql.SQL("GRANT jobpulse_reader TO {}").format(sql.Identifier(role)))
+    log.info("api_login_role_ready", role=role)
+    return True
 
 
 def main() -> None:

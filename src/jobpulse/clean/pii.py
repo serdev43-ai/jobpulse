@@ -69,6 +69,53 @@ _NOT_NAMES = frozenset(
 )
 
 
+# An email-style signature: a 2–3 word capitalised name alone on its line, followed (after at most
+# one blank line) by a recruiting job title. Seen on arbeitnow: "Laura K…\n\nSenior Recruiting
+# Specialist". Only the name is replaced; the title stays.
+_SIGNATURE_RE = re.compile(
+    rf"^(?P<name>{_NAME_WORD}(?:[ \t]+{_NAME_WORD}){{1,2}})[ \t]*\n(?:[ \t]*\n)?"
+    r"(?P<title>[ \t]*(?![-•*–])[^\n]{0,40}(?i:recruiter|recruiting|talent[ \t]+acquisition"
+    r"|people[ \t]+partner|\bhr[ \t]+(?:manager|business|generalist|specialist|partner)"
+    r"|рекрутер|hr-менеджер|кадров)[^\n]{0,40})$",
+    re.MULTILINE,
+)
+
+
+_HEADING_WORDS = frozenset(
+    [
+        "the",
+        "our",
+        "about",
+        "data",
+        "engineer",
+        "engineering",
+        "team",
+        "hiring",
+        "interview",
+        "process",
+        "senior",
+        "junior",
+        "lead",
+        "manager",
+        "benefits",
+        "requirements",
+        "what",
+        "why",
+        "how",
+        "we",
+        "offer",
+        "contact",
+    ]
+)
+
+
+def _redact_signature(m: re.Match[str]) -> str:
+    words = {w.lower() for w in m.group("name").split()}
+    if words & (_NOT_NAMES | _HEADING_WORDS):
+        return m.group(0)
+    return m.group(0).replace(m.group("name"), NAME, 1)
+
+
 def _redact_phone(m: re.Match[str]) -> str:
     digits = sum(ch.isdigit() for ch in m.group(0))
     return PHONE if 9 <= digits <= 15 else m.group(0)
@@ -94,6 +141,7 @@ def redact(text: str | None) -> str:
     out = _PHONE_CANDIDATE_RE.sub(_redact_phone, out)
     # Name labels are matched case-insensitively, but names must start with a capital letter.
     out = _NAME_RE.sub(_redact_name, out)
+    out = _SIGNATURE_RE.sub(_redact_signature, out)
     return out
 
 

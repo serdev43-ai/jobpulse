@@ -26,6 +26,13 @@ pytestmark = pytest.mark.unit
         ("Recruiter - John Smith, ext. 5", "Recruiter - [NAME], ext. 5"),
         ("Контактна особа: Ірина Коваленко", "Контактна особа: [NAME]"),
         ("Контактное лицо: Мария Иванова", "Контактное лицо: [NAME]"),
+        # Signature block: name alone on a line, recruiting title on the next (or after a blank).
+        (
+            "Gerne auch über\n\nAnna Beispiel\n\nSenior Recruiting Specialist\n\n[PHONE]",
+            "Gerne auch über\n\n[NAME]\n\nSenior Recruiting Specialist\n\n[PHONE]",
+        ),
+        ("Олена Приклад\nHR Business Partner", "[NAME]\nHR Business Partner"),
+        ("Іван Тестовий\nрекрутерка компанії", "[NAME]\nрекрутерка компанії"),
     ],
 )
 def test_redacts(text: str, expected: str) -> None:

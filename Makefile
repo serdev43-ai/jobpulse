@@ -168,6 +168,12 @@ api: ## REST API on http://127.0.0.1:8010 (docs at /docs); loads bge-m3 on the f
 mcp: ## MCP server on stdio (client setup: docs/mcp.md)
 	uv run python -m jobpulse.mcp_server.server
 
+app-up: ## API (:8010) + UI (:8095) in Docker, profile "app" (API needs ~2.5 GB of Docker memory)
+	docker compose --profile app up -d --build api frontend
+
+app-down: ## Stop the API and UI containers
+	docker compose --profile app stop api frontend
+
 demo-export: ## Static JSON snapshot for the Pages demo → frontend/public/demo (loads bge-m3)
 	uv run python -m jobpulse.serving.demo_export
 

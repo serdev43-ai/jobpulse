@@ -1,4 +1,4 @@
-"""Extraction accuracy against the human-labelled golden set.
+"""Extraction accuracy against the labelled golden set (human and/or assistant labels).
 
     python -m jobpulse.evaluation.extraction_eval
 
@@ -12,7 +12,7 @@ nothing (no made-up numbers).
 from __future__ import annotations
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -21,7 +21,7 @@ import psycopg
 
 from jobpulse.config import get_settings
 from jobpulse.evaluation.extraction_metrics import CATEGORICAL_FIELDS, score_pairs
-from jobpulse.evaluation.labels import confirmed, read_labels
+from jobpulse.evaluation.labels import gold, read_labels
 from jobpulse.extraction.taxonomy import Taxonomy, load_taxonomy
 
 REPORTS = Path("evaluation/reports")
@@ -36,9 +36,9 @@ def _skill_ids(tax: Taxonomy, skills: list[str]) -> set[str]:
 
 def evaluate(database_url: str | None = None) -> dict[str, Any]:
     s = get_settings()
-    labels = confirmed(read_labels())
+    labels = gold(read_labels())
     if not labels:
-        return {"n_labels": 0, "results": {}}
+        return {"n_labels": 0, "labeled_by": {}, "results": {}}
     tax = load_taxonomy(s.taxonomy_path, s.taxonomy_fuzzy_threshold)
     by_key = {(i["vacancy_id"], i["content_hash"]): i["label"] for i in labels}
     groups: dict[str, list[Any]] = defaultdict(list)
@@ -50,17 +50,18 @@ def evaluate(database_url: str | None = None) -> dict[str, Any]:
             ([k[0] for k in by_key], [k[1] for k in by_key]),
         ).fetchall()
     for vid, ch, pv, model, payload in rows:
-        gold = by_key[(vid, ch)]
+        ref = by_key[(vid, ch)]
         groups[f"{model} | {pv}"].append(
             (
                 payload,
-                gold,
+                ref,
                 _skill_ids(tax, payload.get("skills", [])),
-                _skill_ids(tax, gold["skills"]),
+                _skill_ids(tax, ref["skills"]),
             )
         )
     return {
         "n_labels": len(labels),
+        "labeled_by": dict(Counter(i["labeled_by"] for i in labels)),
         "results": {k: score_pairs(v) for k, v in sorted(groups.items())},
     }
 
@@ -71,7 +72,7 @@ def _pct(x: float | None) -> str:
 
 def to_markdown(report: dict[str, Any]) -> str:
     if not report["results"]:
-        return "TBD — no confirmed human labels yet (`make label`)."
+        return "TBD — no labels yet (`make label`)."
     head = [
         "model \\| prompt",
         "n",
@@ -90,7 +91,15 @@ def to_markdown(report: dict[str, Any]) -> str:
                  _pct(r["salary_exact"]), _pct(r["salary_within_10pct"]),
                  _pct(sk["precision"]), _pct(sk["recall"]), _pct(sk["f1"])]  # fmt: skip
         lines.append("| " + " | ".join(cells) + " |")
-    lines.append(f"\nLabelled vacancies: {report['n_labels']}. Generated {report['generated_at']}.")
+    who = ", ".join(f"{k}: {v}" for k, v in sorted(report.get("labeled_by", {}).items()))
+    lines.append(
+        f"\nLabelled vacancies: {report['n_labels']} ({who}). Generated {report['generated_at']}."
+    )
+    if report.get("labeled_by", {}).get("assistant"):
+        lines.append(
+            "Assistant labels were written by an AI model from the redacted text, without "
+            "looking at extractor output; they are not yet reviewed by the owner."
+        )
     return "\n".join(lines)
 
 

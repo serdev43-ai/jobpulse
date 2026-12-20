@@ -502,7 +502,7 @@ def ask(
 
     with psycopg.connect(database_url or s.database_url) as conn:
         t = time.perf_counter()
-        qv = emb.embed([question])[0]
+        qv = emb.embed_query([question])[0]
         log_call(
             conn,
             purpose="embed",

@@ -1,4 +1,4 @@
-"""Hand-labelling CLI for the extraction golden set (HUMAN STEP — never auto-labelled).
+"""Labelling CLI for the extraction golden set.
 
     python -m jobpulse.evaluation.labeling_cli sample --n 50     # stratified sample → jsonl
     python -m jobpulse.evaluation.labeling_cli label             # label unlabelled items
@@ -8,7 +8,9 @@
 order (sha256 of vacancy_id), so re-sampling is reproducible. `label` shows the redacted text
 and, if available, a suggestion from an existing extraction; every field is shown with the
 suggestion as default — press Enter to accept, type to change — and the item is stored only
-after an explicit "y" confirmation (labeled_by="human", confirmed_at).
+after an explicit "y" confirmation (labeled_by="human", confirmed_at). Items that already carry
+an assistant label are offered for review with that label as the default, so a pass over the
+file upgrades them to human labels one by one.
 """
 
 from __future__ import annotations
@@ -24,7 +26,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 from jobpulse.config import get_settings
-from jobpulse.evaluation.labels import LABELS_PATH, confirmed, read_labels, write_labels
+from jobpulse.evaluation.labels import LABELS_PATH, confirmed, gold, read_labels, write_labels
 from jobpulse.extraction.schema import (
     Currency,
     Domain,
@@ -60,8 +62,8 @@ def _stratified(rows: list[dict[str, Any]], n: int) -> list[dict[str, Any]]:
 
 def cmd_sample(n: int) -> None:
     existing = read_labels()
-    if confirmed(existing):
-        raise SystemExit("labels already confirmed; refusing to overwrite (delete the file first)")
+    if gold(existing):
+        raise SystemExit("labels already exist; refusing to overwrite (delete the file first)")
     with psycopg.connect(get_settings().database_url, row_factory=dict_row) as conn:
         rows = conn.execute(
             """SELECT vacancy_id, content_hash, source, lang, title,
@@ -100,7 +102,7 @@ def cmd_label() -> None:
     items = read_labels()
     with psycopg.connect(get_settings().database_url, row_factory=dict_row) as conn:
         for i, item in enumerate(items):
-            if item.get("confirmed_at"):
+            if item.get("labeled_by") == "human" and item.get("confirmed_at"):
                 continue
             v = conn.execute(
                 "SELECT title, company, location_raw, description_clean FROM core.vacancies WHERE vacancy_id = %s",
@@ -114,8 +116,8 @@ def cmd_label() -> None:
                 f"[{i + 1}/{len(items)}] {v['title']} — {v['company'] or '?'} ({v['location_raw'] or ''})"
             )
             print(textwrap.indent(v["description_clean"][:6000], "  "))
-            sug = _suggestion(conn, item)
-            label: dict[str, Any] = {}
+            sug = item["label"] if item.get("label") else _suggestion(conn, item)
+            label: dict[str, Any] = {"remote_regions": list(sug.get("remote_regions") or [])}
             for f in ("seniority", "english_level", "remote_policy", "domain"):
                 label[f] = _ask(f, str(sug.get(f) or "unknown"))
             for f in ("salary_min", "salary_max", "years_experience_min"):
@@ -145,7 +147,10 @@ def cmd_label() -> None:
 
 def cmd_status() -> None:
     items = read_labels()
-    print(f"{len(confirmed(items))}/{len(items)} confirmed in {LABELS_PATH}")
+    print(
+        f"{len(confirmed(items))}/{len(items)} human-confirmed, "
+        f"{len(gold(items)) - len(confirmed(items))} assistant-labelled in {LABELS_PATH}"
+    )
 
 
 def main(argv: list[str] | None = None) -> None:

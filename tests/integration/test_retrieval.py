@@ -37,7 +37,7 @@ def test_sql_hybrid_equals_python_hybrid(
     build_index(test_settings, embedder=emb, database_url=clean_db)
     with psycopg.connect(clean_db) as conn:
         for q in QUERIES:
-            qv = emb.embed([q])[0]
+            qv = emb.embed_query([q])[0]
             kw = {"k": 60, "candidates": 20, "max_per_vacancy": 2, "top_k": 6, "filters": filters}
             sql_hits = search(conn, q, qv, emb.model_id, engine="sql", **kw)  # type: ignore[arg-type]
             py_hits = search(conn, q, qv, emb.model_id, engine="python", **kw)  # type: ignore[arg-type]

@@ -67,6 +67,9 @@ eval: ## All evaluations: dev retrieval, CI fixture gate (with thresholds), extr
 	$(UV) run python -m jobpulse.evaluation.retrieval_eval --fixture --check
 	$(UV) run python -m jobpulse.evaluation.extraction_eval
 
+embed-benchmark: ## bge-m3 vs multilingual-e5-large on 20 meaning-level queries (needs both models cached)
+	$(UV) run python -m jobpulse.evaluation.embed_benchmark
+
 rag-golden: ## Re-draft unverified RAG golden questions from their rules (verified ones are kept)
 	$(UV) run python scripts/draft_rag_golden.py
 

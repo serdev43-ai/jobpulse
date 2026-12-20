@@ -6,7 +6,7 @@ Each question has a rule (regex over title or title+description, optional region
 relevant vacancy ids are whatever the rule matches *now* in core.vacancies — nothing is invented.
 Every entry is marked `verified_by_owner: false` until the owner reviews it
 (`relevant_vacancy_ids` may then be edited by hand; re-running this script would overwrite them,
-so it refuses to touch entries already verified).
+so it refuses to touch entries already verified by the owner or reviewed by the assistant).
 
 Known bias, stated in docs/evaluation.md: keyword rules favour exact-term matching, so these
 labels flatter full-text search; questions are paraphrased and multilingual to soften that.
@@ -75,7 +75,9 @@ def main() -> None:
     rows: list[dict[str, object]] = []
     with psycopg.connect(get_settings().database_url) as conn:
         for qid, lang, question, scope, regex, region, outline in QUESTIONS:
-            if existing.get(qid, {}).get("verified_by_owner"):
+            if existing.get(qid, {}).get("verified_by_owner") or existing.get(qid, {}).get(
+                "reviewed_by"
+            ):
                 rows.append(existing[qid])
                 continue
             col = "title" if scope == "title" else "title || ' ' || description_clean"

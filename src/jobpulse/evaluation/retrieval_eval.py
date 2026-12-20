@@ -63,7 +63,7 @@ def evaluate(
     ef_search: int = 80,
 ) -> dict[str, Any]:
     questions = [g for g in golden if g["relevant_vacancy_ids"]]
-    vectors = embedder.embed([g["question"] for g in questions])
+    vectors = embedder.embed_query([g["question"] for g in questions])
     per_mode: dict[str, list[dict[str, float]]] = defaultdict(list)
     by_lang: dict[str, dict[str, list[dict[str, float]]]] = defaultdict(lambda: defaultdict(list))
     detail: list[dict[str, Any]] = []
@@ -92,6 +92,7 @@ def evaluate(
         "n_questions": len(questions),
         "n_skipped_no_relevant": len(golden) - len(questions),
         "n_verified_by_owner": sum(1 for g in questions if g.get("verified_by_owner")),
+        "n_reviewed_by_assistant": sum(1 for g in questions if g.get("reviewed_by") == "assistant"),
         "metrics": {mode: summarize(per_mode[mode]) for mode in MODES},
         "by_lang": {
             lang: {mode: summarize(ms[mode]) | {"n": len(ms[mode])} for mode in MODES}
@@ -154,8 +155,10 @@ def markdown(report: dict[str, Any]) -> str:
     labels = (
         f"{r['n_verified_by_owner']}/{r['n_questions']} questions verified by the owner"
         if r["n_verified_by_owner"]
-        else "draft, rule-based labels — not yet verified by the owner"
+        else "rule-based draft labels, not yet verified by the owner"
     )
+    if r.get("n_reviewed_by_assistant"):
+        labels += f"; {r['n_reviewed_by_assistant']} reviewed and corrected by the assistant"
     lines = [
         f"_{report['generated_at'][:10]} · dataset `{report['dataset']}` · {r['n_questions']} questions"
         f" · embeddings `{report['embed_model_id']}` · chunker `{report['chunker_version']}` · {labels}_",

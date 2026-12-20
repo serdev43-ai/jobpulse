@@ -1,6 +1,6 @@
 # ADR 0007 — bge-m3 embeddings, pgvector HNSW, hybrid retrieval with RRF, grounded RAG
 
-- Status: accepted (embedding-model benchmark: TBD, see below)
+- Status: accepted (embedding benchmark done 2026-12-20, see Alternatives)
 - Date: 2026-12-19
 
 ## Context
@@ -80,9 +80,12 @@ running locally yet (owner's decision for now), so the answer step must also wor
 
 ## Alternatives
 
-- **multilingual-e5-large** (same size, needs `query:` / `passage:` prefixes): the planned
-  recall@10 comparison on 20 hand-written queries is **TBD** — it needs a second ~2.2 GB download,
-  which the owner has not approved yet, and hand-written relevance labels.
+- **multilingual-e5-large** (same size, needs `query:` / `passage:` prefixes, mean pooling):
+  benchmarked on 20 meaning-level queries (7 en / 7 uk / 6 ru) over the same 630 chunks with
+  exact cosine search. recall@10: bge-m3 **0.534**, e5 **0.444** (uk 0.553 vs 0.372); hit@5
+  0.90 vs 0.95; MRR@10 0.777 vs 0.760; query latency ~16 ms vs ~23 ms on the laptop CPU.
+  bge-m3 stays. Relevance labels were written by the assistant (see docs/evaluation.md), so the
+  gap is indicative; e5 vectors stay in `core.embedding_cache` for a blue/green switch.
 - **Ollama embeddings (`bge-m3` via Ollama)**: would tie embeddings to the LLM server being up;
   ONNX in-process keeps indexing independent.
 - **sentence-transformers / torch**: same vectors, much heavier image.

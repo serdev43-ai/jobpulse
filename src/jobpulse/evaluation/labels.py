@@ -1,8 +1,14 @@
 """Golden extraction labels: evaluation/golden/extraction_labels.jsonl.
 
 One JSON object per line: {vacancy_id, content_hash, source, lang, has_salary, title,
-label: {...VacancyExtractionV1 fields...} | null, labeled_by: "human" | null, confirmed_at}.
-No vacancy text is stored here (the file is public); the labelling CLI reads text from the DB.
+label: {...VacancyExtractionV1 fields...} | null, labeled_by: "human" | "assistant" | null,
+confirmed_at}. No vacancy text is stored here (the file is public); the labelling CLI reads text
+from the DB.
+
+labeled_by="assistant" marks labels written by an AI model, not by a person
+(read from the redacted text, independently of any extractor output). They are a usable gold set
+but not a human one: reports always say who labelled, and the owner can review each item with
+`make label`, which turns it into labeled_by="human".
 """
 
 from __future__ import annotations
@@ -28,6 +34,18 @@ def write_labels(items: list[dict[str, Any]], path: Path = LABELS_PATH) -> None:
         "".join(json.dumps(i, ensure_ascii=False, sort_keys=True) + "\n" for i in items),
         encoding="utf-8",
     )
+
+
+LABELERS = ("human", "assistant")
+
+
+def gold(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every item with a finished label, human or assistant."""
+    return [
+        i
+        for i in items
+        if i.get("label") and i.get("labeled_by") in LABELERS and i.get("confirmed_at")
+    ]
 
 
 def confirmed(items: list[dict[str, Any]]) -> list[dict[str, Any]]:

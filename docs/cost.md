@@ -70,3 +70,33 @@ unchanged texts; the rules baseline handles salary and seniority well enough to 
   (worker 640 MB, web 768 MB, ClickHouse 900 MB, MinIO 256 MB, Redis 128 MB, Postgres 192 MB) and
   ~3 GB of images. Real usage via `make obs-stats`: **TBD** — not started on this machine because
   the Docker VM (7.65 GB) had ~1.75 GB free next to another project's containers.
+
+## Free tiers for the public parts
+
+All checked on 2026-12-21 on the vendors' pages; none needs a card.
+
+| Service | Used for | Free limits that matter here | Source |
+|---|---|---|---|
+| GitHub Actions | CI, eval gate, Terraform validate, Pages build | Standard GitHub-hosted runners are free for public repositories | docs.github.com, "About billing for GitHub Actions" |
+| GitHub Pages | Static demo (~140 KB of JSON + the built UI) | Site ≤ 1 GB, soft 100 GB bandwidth / month | docs.github.com, "GitHub Pages limits" |
+| Neon Free | Optional demo database (`make demo-publish`) | 1 GB storage per project, 100 CU-hours / project / month, scale to zero after 5 min, 6 h history window; compute is suspended (data kept) when a limit is hit | neon.com/pricing (page dated 2026-12-14) |
+| Langfuse Cloud Hobby | Optional tracing | 50k units / month, 30 days of data access, 2 users | langfuse.com/pricing |
+
+Not set up yet (owner accounts needed): Neon, Langfuse Cloud, the GitHub repository and Pages.
+Monthly cost of the project as built: **$0**.
+
+## At 100x
+
+Projected from the measurements above (details and assumptions: [scaling_100x.md](scaling_100x.md)):
+
+```
+new canonical vacancies / day      ≈ 300
+embedding CPU / day                ≈ 300 × 5.6 chunks × 0.144 s ≈ 4 min
+rules extraction / day             ≈ 300 × 18.8 ms ≈ 6 s
+LLM input tokens / day             ≈ 300 × 2,015 ≈ 0.6M   (output: TBD, not measured)
+LLM cost / month on a paid API     ≈ 30 × 0.6M × price_in / 1M + output   → TBD until prices are set
+database size                      ≈ 1.5–3 GB (one Postgres, still laptop-sized)
+```
+
+Everything except a hosted LLM stays inside free tiers or on one machine. With a local model the
+cost stays $0 and the limit becomes seconds per vacancy on the host (TBD until Ollama runs).

@@ -1,4 +1,5 @@
-# Demo database on Neon's free plan (0.5 GB storage, scale-to-zero compute, no card).
+# Demo database on Neon's Free plan (1 GB storage per project, 100 CU-hours/month, scale to
+# zero after 5 min, no card; neon.com/pricing as of 2026-12-14).
 # Only the analytics marts and snippet-level core tables are loaded (make demo-publish).
 resource "neon_project" "demo" {
   count = var.enable_neon ? 1 : 0

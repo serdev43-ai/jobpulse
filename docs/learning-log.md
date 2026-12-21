@@ -59,3 +59,19 @@
 - Blue/green for embeddings fits in the existing cache table: prepare into `embedding_cache`, switch in one transaction that refuses partial coverage, roll back by switching again.
 - A prompt bump measured on the labels that motivated it is optimistic by construction; the v2 rules gained on salary and domain, and one plausible rule (city-only location → onsite) made things worse and was dropped.
 - Self-hosting Langfuse v4 is six services (~3 GB RAM limits); on a shared laptop Docker VM it was not started — budget memory before adding observability infrastructure.
+
+## Phase 8 — API, MCP, UI
+- One query module behind REST, MCP and the static demo export kept three front ends consistent; the tests for each are thin because the queries are tested once.
+- FastAPI resolves `Annotated` dependency aliases at import; defining them inside the app factory broke parameter resolution, so they live at module level.
+- SSE over `fetch` (not `EventSource`) lets the UI POST a question and still stream; the tokenizer for the stream must round-trip whitespace exactly.
+- A read-only database role for the API turned "the API cannot write" from a promise into a grant; only `core.llm_calls` accepts inserts.
+- MCP tools need hard caps (20 results) and plain-text instructions; the model reads the tool descriptions as documentation.
+- A real bug surfaced only in the UI: DOU titles arrived double-escaped (`&amp;amp;`). Decoding until stable fixed titles, companies and dedup keys.
+- Error messages are part of the UI: "Failed to fetch" became "Cannot reach the API at … is `make api` running and is this origin allowed?".
+
+## Phase 9 — Deploy, docs, demo
+- A fresh clone must work without network or keys: `make demo` loads a committed 60-vacancy fixture with precomputed vectors.
+- The public copy is defined by code, not by care: `demo-publish` cuts text to 300 characters and refuses a target equal to the source.
+- Terraform providers need credentials even to plan, so CI validates always and plans only when the secrets exist.
+- Free tiers change; numbers in docs carry the date they were checked.
+- Screenshots come from the running app; the GIF is a labelled slideshow of them rather than a staged recording.

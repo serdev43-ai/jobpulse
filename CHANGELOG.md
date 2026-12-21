@@ -20,6 +20,18 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Evaluation: 28-question multilingual RAG golden set (rule-based draft, pending owner review), hit@5 / recall@10 / MRR for fulltext vs vector vs hybrid, 60-vacancy CI fixture with precomputed vectors, thresholds and an Eval workflow; `make eval`.
 - Orchestration: `vacancy_chunks` and `vacancy_embeddings` assets with blocking coverage / PII checks and a vector-norm warning.
 
+- Evaluation: multilingual-e5-large vs bge-m3 benchmark on 20 meaning-level queries; 50 extraction labels (assistant-made, marked as such); reviewed golden questions.
+- Observability: Langfuse tracing for extraction and RAG behind a no-op facade with masking and truncation; optional self-hosted stack (`make obs-up`).
+- Extraction: `extract_v2` prompt and `rules_v2` baseline, kept side by side with v1.
+- Operations: blue/green embedding switch, weekly retention asset, `make ingest-abort-pending`; failure drills a–h with a runbook; cost and latency measurements.
+- Serving: FastAPI (search, trends, co-occurrence, salaries, junior and AI shares, `/ask` with SSE) on a read-only role with rate-limited `/ask`; MCP server with four read-only tools; ADR 0008.
+- UI: React + TypeScript dashboard (trends, salaries, search, ask) typed from `openapi.json`, demo mode from a static snapshot, deep links, Docker image and compose profile `app`.
+- Demo and deploy: `make demo` from the committed fixture, `make demo-publish` to a Neon copy, Terraform for Neon and GitHub secrets, GitHub Pages workflow, frontend checks in CI.
+- Docs: architecture overview, scaling to 100x, free-tier limits, final README with findings and evaluation.
+
 ### Fixed
 - HTTP dev cache writes are atomic and empty cache files are ignored; an empty or non-RSS feed body raises instead of yielding zero vacancies.
 - Same-company re-posts of one role per country inside one source are now one duplicate group.
+- PII: recruiter names in signature blocks are redacted.
+- Double-escaped HTML entities (`&amp;amp;`) in DOU titles and companies are decoded.
+- dlt packages that failed on a contract violation no longer block later loads (abort-pending).

@@ -15,8 +15,8 @@ free-text questions with hybrid search + RAG that cites the original vacancies.
 
 - **Live demo:** GitHub Pages, TBD (the repository is not published yet; the workflow is ready,
   see [Deploy](#deploy)).
-- **Run it yourself:** `make setup && make up && make demo`, about 10 minutes, no account or
-  key needed.
+- **Run it yourself:** `make setup && make up && make demo`, no account or key needed. In a
+  fresh clone on 2026-12-21 the first `make up` (image build) took 4 min and `make demo` 12 s.
 
 ## Business questions and current answers
 
@@ -72,7 +72,7 @@ layout and the ADR index: [docs/architecture.md](docs/architecture.md).
 
 ## How to run
 
-Requirements: Docker (~3 GB free for the stack), [uv](https://docs.astral.sh/uv/), GNU make,
+Requirements: Docker (~1 GB free for Postgres + Dagster; the API adds ~2.5 GB), [uv](https://docs.astral.sh/uv/), GNU make,
 Node 26 for the UI. Optional: [Ollama](https://ollama.com) natively for LLM extraction.
 
 ```bash

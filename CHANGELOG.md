@@ -35,3 +35,4 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - PII: recruiter names in signature blocks are redacted.
 - Double-escaped HTML entities (`&amp;amp;`) in DOU titles and companies are decoded.
 - dlt packages that failed on a contract violation no longer block later loads (abort-pending).
+- Docker: an empty `DAGSTER_HOME=` copied from `.env.example` no longer overrides the containers' Dagster home (fresh-clone crash loop).

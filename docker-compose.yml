@@ -17,6 +17,8 @@ x-app: &app
     DBT_PG_HOST: postgres
     DAGSTER_PG_HOST: postgres
     DAGSTER_PG_PORT: "5432"
+    # Pinned here because env_file (.env) would otherwise override the image's value.
+    DAGSTER_HOME: /opt/dagster/home
     OLLAMA_BASE_URL: http://host.docker.internal:11434
     HTTP_CACHE_DIR: /app/data/http_cache
     DLT_PIPELINES_DIR: /app/data/dlt

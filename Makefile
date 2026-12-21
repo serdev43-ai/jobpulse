@@ -171,7 +171,7 @@ mcp: ## MCP server on stdio (client setup: docs/mcp.md)
 demo: ## Fresh-clone demo data: committed 60-vacancy fixture → core, rules extraction, index, dbt (FORCE=1 replaces data)
 	$(UV) run python -m jobpulse.demo $(if $(FORCE),--force)
 	$(MAKE) dbt-build
-	@echo "Demo data loaded. Next: 'make api' and 'make frontend-dev' (http://127.0.0.1:5173), or 'make app-up'; Dagster UI: http://localhost:3000"
+	@echo "Demo data loaded. Next: 'make api' and 'make frontend-dev' (http://127.0.0.1:5173), or 'make app-up'; Dagster UI: http://localhost:$${DAGSTER_PORT:-3000}"
 
 demo-publish: ## Public-safe snapshot (marts + ≤300-char text) → DEMO_DATABASE_URL (Neon), see infra/terraform
 	$(UV) run python -m jobpulse.serving.demo_publish

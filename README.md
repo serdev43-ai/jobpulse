@@ -11,7 +11,7 @@ free-text questions with hybrid search + RAG that cites the original vacancies.
 
 ![Demo: trends, salaries, search, a cited answer and the Dagster lineage](docs/img/demo.gif)
 
-<sub>Slideshow of real screenshots of the local app (2026-12-20/21), not a screen recording.</sub>
+<sub>Slideshow of real screenshots of the local app (2026-12-20 to 22), not a screen recording.</sub>
 
 - **Live demo:** GitHub Pages, TBD (the repository is not published yet; the workflow is ready,
   see [Deploy](#deploy)).

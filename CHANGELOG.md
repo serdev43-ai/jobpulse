@@ -36,3 +36,5 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Double-escaped HTML entities (`&amp;amp;`) in DOU titles and companies are decoded.
 - dlt packages that failed on a contract violation no longer block later loads (abort-pending).
 - Docker: an empty `DAGSTER_HOME=` copied from `.env.example` no longer overrides the containers' Dagster home (fresh-clone crash loop).
+- CI secret scan: two reviewed false positives (Dagster tag key, detect-secrets hashes) are allowlisted in `.gitleaks.toml`.
+- README screenshot and GIF: the Trends charts were captured before their bars and lines were drawn.

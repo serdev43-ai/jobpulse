@@ -1,0 +1,17 @@
+# Default gitleaks rules plus two reviewed false positives. Keep each exception as narrow as
+# possible: CI scans the full git history, so a broad allowlist would hide a real leak.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "detect-secrets baseline: stores hashes of reviewed findings, never the values"
+regexTarget = "line"
+regexes = ['''^\s*"hashed_secret": "[0-9a-f]{40}",?\s*$''']
+paths = ['''^\.secrets\.baseline$''']
+condition = "AND"
+
+[[allowlists]]
+description = "Dagster concurrency tag key (`key: \"jobpulse/kind\"`), not a credential"
+regexes = ['''^jobpulse/kind$''']
+paths = ['''^docker/dagster/dagster\.yaml$''']
+condition = "AND"

@@ -3,17 +3,17 @@
  "metric": "ai_share",
  "points": [
   {
-   "n": 1,
+   "n": 0,
    "region": "ALL",
-   "share": 0.5,
-   "total_vacancies": 2,
+   "share": 0.0,
+   "total_vacancies": 1,
    "week": "2026-11-16"
   },
   {
-   "n": 1,
+   "n": 0,
    "region": "UA",
-   "share": 0.5,
-   "total_vacancies": 2,
+   "share": 0.0,
+   "total_vacancies": 1,
    "week": "2026-11-16"
   },
   {
@@ -66,25 +66,46 @@
    "week": "2026-12-07"
   },
   {
-   "n": 36,
+   "n": 41,
    "region": "ALL",
-   "share": 0.5294,
-   "total_vacancies": 68,
+   "share": 0.5,
+   "total_vacancies": 82,
    "week": "2026-12-14"
   },
   {
-   "n": 18,
+   "n": 23,
    "region": "EU_REMOTE",
-   "share": 0.5294,
-   "total_vacancies": 34,
+   "share": 0.5,
+   "total_vacancies": 46,
    "week": "2026-12-14"
   },
   {
    "n": 18,
    "region": "UA",
-   "share": 0.5294,
-   "total_vacancies": 34,
+   "share": 0.5,
+   "total_vacancies": 36,
    "week": "2026-12-14"
+  },
+  {
+   "n": 11,
+   "region": "ALL",
+   "share": 0.5238,
+   "total_vacancies": 21,
+   "week": "2026-12-21"
+  },
+  {
+   "n": 6,
+   "region": "EU_REMOTE",
+   "share": 0.5,
+   "total_vacancies": 12,
+   "week": "2026-12-21"
+  },
+  {
+   "n": 5,
+   "region": "UA",
+   "share": 0.5556,
+   "total_vacancies": 9,
+   "week": "2026-12-21"
   }
  ]
 }

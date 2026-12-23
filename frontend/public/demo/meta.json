@@ -4,8 +4,8 @@
   "Which skills should a junior data engineer learn for remote EU roles?",
   "Which vacancies ask for LLM or RAG experience?"
  ],
- "generated_at": "2026-12-20T12:24:12+00:00",
- "n_vacancies": 113,
+ "generated_at": "2026-12-23T12:57:14+00:00",
+ "n_vacancies": 147,
  "search_examples": [
   "dbt Snowflake",
   "Airflow Kafka streaming",
@@ -13,6 +13,6 @@
   "junior data analyst SQL",
   "Databricks PySpark Azure"
  ],
- "window_end": "2026-12-14",
+ "window_end": "2026-12-21",
  "window_start": "2026-11-16"
 }

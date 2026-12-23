@@ -75,3 +75,14 @@
 - Terraform providers need credentials even to plan, so CI validates always and plans only when the secrets exist.
 - Free tiers change; numbers in docs carry the date they were checked.
 - Screenshots come from the running app; the GIF is a labelled slideshow of them rather than a staged recording.
+
+## First real LLM runs (2026-12-23)
+- A baseline earns its keep: keyword rules beat a 7B model on seniority, English level and skills recall. The LLM won where meaning matters (business domain). Without labels the LLM would have looked "obviously better".
+- Valid JSON says nothing about correct content: 200 of 200 answers passed the schema, and seniority was still right only 69-71% of the time.
+- Ask for evidence quotes and check them against the text. One "Fluent English" quote came from the prompt's own few-shot example: few-shot content leaks into answers.
+- A prompt that reads well can fail quietly: `answer_v1` refused about half the questions although the right vacancies were in its context, and once slipped into Chinese. Only running it over a question set showed that.
+- Decide in code what code can decide. The question's language is detected and named in the prompt; "answer in the language of the question" was not reliable.
+- Keep a second question set untouched while tuning a prompt, or the improvement is only about the questions you looked at.
+- Laptop reality: a 5 GB LLM, a 2.3 GB embedding model and other people's containers do not fit together. Load models one after another, save finished answers, stop when the disk runs low.
+- A metric can be 100% and blind: "every number occurs in the context" passed "Python (64%)" although 64 was a count. Reading the answers found it; then came a stricter check, a question set for it and a guard in the product.
+- Check the checker: the new statistics metric first failed the deterministic template, which cannot be wrong. A job title with "100% Remote" was the cause.

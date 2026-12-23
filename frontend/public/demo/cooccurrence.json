@@ -1,77 +1,77 @@
 {
  "ai_agents": {
-  "n_total": 113,
-  "n_with_skill": 26,
+  "n_total": 146,
+  "n_with_skill": 33,
   "partners": [
    {
-    "confidence": 0.1154,
-    "lift": 4.346,
+    "confidence": 0.0909,
+    "lift": 4.424,
     "n_both": 3,
     "skill": "LLMOps",
     "skill_id": "llmops"
    },
    {
-    "confidence": 0.1923,
-    "lift": 3.104,
+    "confidence": 0.0909,
+    "lift": 4.424,
+    "n_both": 3,
+    "skill": "JavaScript",
+    "skill_id": "javascript"
+   },
+   {
+    "confidence": 0.1515,
+    "lift": 3.16,
+    "n_both": 5,
+    "skill": "TypeScript",
+    "skill_id": "typescript"
+   },
+   {
+    "confidence": 0.303,
+    "lift": 2.949,
+    "n_both": 10,
+    "skill": "MCP",
+    "skill_id": "mcp"
+   },
+   {
+    "confidence": 0.1515,
+    "lift": 2.765,
     "n_both": 5,
     "skill": "LangChain",
     "skill_id": "langchain"
    },
    {
-    "confidence": 0.3077,
-    "lift": 2.675,
-    "n_both": 8,
-    "skill": "MCP",
-    "skill_id": "mcp"
-   },
-   {
-    "confidence": 0.2308,
-    "lift": 2.608,
+    "confidence": 0.1818,
+    "lift": 2.655,
     "n_both": 6,
     "skill": "OpenAI API",
     "skill_id": "openai_api"
    },
    {
-    "confidence": 0.1154,
-    "lift": 2.608,
+    "confidence": 0.0909,
+    "lift": 2.655,
     "n_both": 3,
     "skill": "Google Cloud Storage",
     "skill_id": "gcs"
    },
    {
-    "confidence": 0.1154,
-    "lift": 2.608,
+    "confidence": 0.0909,
+    "lift": 2.655,
     "n_both": 3,
-    "skill": "TypeScript",
-    "skill_id": "typescript"
+    "skill": "Prompt engineering",
+    "skill_id": "prompt_engineering"
    },
    {
-    "confidence": 0.4231,
-    "lift": 2.277,
-    "n_both": 11,
+    "confidence": 0.3939,
+    "lift": 2.396,
+    "n_both": 13,
     "skill": "RAG",
     "skill_id": "rag"
    },
    {
-    "confidence": 0.1538,
-    "lift": 2.173,
-    "n_both": 4,
-    "skill": "Fine-tuning",
-    "skill_id": "fine_tuning"
-   },
-   {
-    "confidence": 0.1154,
-    "lift": 2.173,
+    "confidence": 0.0909,
+    "lift": 2.212,
     "n_both": 3,
     "skill": "FastAPI",
     "skill_id": "fastapi"
-   },
-   {
-    "confidence": 0.6923,
-    "lift": 2.059,
-    "n_both": 18,
-    "skill": "LLM",
-    "skill_id": "llm"
    }
   ],
   "period": "all_time",
@@ -79,75 +79,75 @@
   "skill_id": "ai_agents"
  },
  "airflow": {
-  "n_total": 113,
-  "n_with_skill": 36,
+  "n_total": 146,
+  "n_with_skill": 42,
   "partners": [
    {
-    "confidence": 0.1389,
-    "lift": 3.139,
-    "n_both": 5,
-    "skill": "ClickHouse",
-    "skill_id": "clickhouse"
-   },
-   {
-    "confidence": 0.1389,
-    "lift": 3.139,
-    "n_both": 5,
+    "confidence": 0.1429,
+    "lift": 3.476,
+    "n_both": 6,
     "skill": "Apache Hudi",
     "skill_id": "hudi"
    },
    {
-    "confidence": 0.1389,
-    "lift": 3.139,
+    "confidence": 0.119,
+    "lift": 3.476,
     "n_both": 5,
     "skill": "MongoDB",
     "skill_id": "mongodb"
    },
    {
-    "confidence": 0.1389,
-    "lift": 3.139,
-    "n_both": 5,
-    "skill": "Apache Flink",
-    "skill_id": "flink"
-   },
-   {
-    "confidence": 0.0833,
-    "lift": 3.139,
-    "n_both": 3,
+    "confidence": 0.0952,
+    "lift": 3.476,
+    "n_both": 4,
     "skill": "SAP Sybase",
     "skill_id": "sybase"
    },
    {
-    "confidence": 0.0833,
-    "lift": 3.139,
+    "confidence": 0.0714,
+    "lift": 3.476,
     "n_both": 3,
     "skill": "Trino",
     "skill_id": "trino"
    },
    {
-    "confidence": 0.3056,
-    "lift": 2.877,
-    "n_both": 11,
+    "confidence": 0.2857,
+    "lift": 3.209,
+    "n_both": 12,
     "skill": "Apache Iceberg",
     "skill_id": "iceberg"
    },
    {
-    "confidence": 0.25,
-    "lift": 2.825,
-    "n_both": 9,
+    "confidence": 0.2619,
+    "lift": 3.187,
+    "n_both": 11,
     "skill": "Dagster",
     "skill_id": "dagster"
    },
    {
     "confidence": 0.1667,
-    "lift": 2.69,
-    "n_both": 6,
+    "lift": 3.042,
+    "n_both": 7,
     "skill": "Prefect",
     "skill_id": "prefect"
    },
    {
-    "confidence": 0.2778,
-    "lift": 2.616,
+    "confidence": 0.1667,
+    "lift": 3.042,
+    "n_both": 7,
+    "skill": "Apache Flink",
+    "skill_id": "flink"
+   },
+   {
+    "confidence": 0.0952,
+    "lift": 2.781,
+    "n_both": 4,
+    "skill": "Google Cloud Storage",
+    "skill_id": "gcs"
+   },
+   {
+    "confidence": 0.2381,
+    "lift": 2.674,
     "n_both": 10,
     "skill": "Amazon Redshift",
     "skill_id": "redshift"
@@ -158,78 +158,78 @@
   "skill_id": "airflow"
  },
  "aws": {
-  "n_total": 113,
-  "n_with_skill": 38,
+  "n_total": 146,
+  "n_with_skill": 51,
   "partners": [
    {
-    "confidence": 0.1579,
-    "lift": 2.974,
-    "n_both": 6,
+    "confidence": 0.1765,
+    "lift": 2.863,
+    "n_both": 9,
     "skill": "Amazon Athena",
     "skill_id": "aws_athena"
    },
    {
-    "confidence": 0.0789,
-    "lift": 2.974,
-    "n_both": 3,
+    "confidence": 0.0784,
+    "lift": 2.863,
+    "n_both": 4,
     "skill": "Looker",
     "skill_id": "looker"
    },
    {
-    "confidence": 0.0789,
-    "lift": 2.974,
+    "confidence": 0.0588,
+    "lift": 2.863,
     "n_both": 3,
     "skill": "Django",
     "skill_id": "django"
    },
    {
-    "confidence": 0.2895,
-    "lift": 2.726,
-    "n_both": 11,
+    "confidence": 0.2353,
+    "lift": 2.643,
+    "n_both": 12,
     "skill": "Amazon Redshift",
     "skill_id": "redshift"
    },
    {
-    "confidence": 0.3947,
-    "lift": 2.624,
-    "n_both": 15,
+    "confidence": 0.3333,
+    "lift": 2.561,
+    "n_both": 17,
     "skill": "Amazon S3",
     "skill_id": "aws_s3"
    },
    {
-    "confidence": 0.1316,
-    "lift": 2.478,
-    "n_both": 5,
-    "skill": "MySQL",
-    "skill_id": "mysql"
-   },
-   {
-    "confidence": 0.1053,
-    "lift": 2.379,
+    "confidence": 0.0784,
+    "lift": 2.29,
     "n_both": 4,
     "skill": "Rust",
     "skill_id": "rust"
    },
    {
-    "confidence": 0.0789,
-    "lift": 2.23,
+    "confidence": 0.0588,
+    "lift": 2.147,
+    "n_both": 3,
+    "skill": "Anthropic API",
+    "skill_id": "anthropic_api"
+   },
+   {
+    "confidence": 0.0588,
+    "lift": 2.147,
     "n_both": 3,
     "skill": "Amazon EMR",
     "skill_id": "aws_emr"
    },
    {
-    "confidence": 0.0789,
-    "lift": 2.23,
+    "confidence": 0.0588,
+    "lift": 2.147,
+    "n_both": 3,
+    "skill": "Amazon SageMaker",
+    "skill_id": "sagemaker"
+   },
+   {
+    "confidence": 0.0588,
+    "lift": 2.147,
     "n_both": 3,
     "skill": "Kotlin",
     "skill_id": "kotlin"
-   },
-   {
-    "confidence": 0.3684,
-    "lift": 2.082,
-    "n_both": 14,
-    "skill": "Google Cloud",
-    "skill_id": "gcp"
    }
   ],
   "period": "all_time",
@@ -237,78 +237,78 @@
   "skill_id": "aws"
  },
  "azure": {
-  "n_total": 113,
-  "n_with_skill": 44,
+  "n_total": 146,
+  "n_with_skill": 51,
   "partners": [
    {
-    "confidence": 0.3636,
-    "lift": 2.568,
-    "n_both": 16,
-    "skill": "Azure Data Factory",
-    "skill_id": "adf"
+    "confidence": 0.1765,
+    "lift": 2.863,
+    "n_both": 9,
+    "skill": "Azure Data Lake Storage",
+    "skill_id": "adls"
    },
    {
-    "confidence": 0.1591,
-    "lift": 2.568,
+    "confidence": 0.1373,
+    "lift": 2.863,
     "n_both": 7,
     "skill": "Azure Databricks",
     "skill_id": "azure_databricks"
    },
    {
-    "confidence": 0.1591,
-    "lift": 2.568,
-    "n_both": 7,
-    "skill": "Azure Data Lake Storage",
-    "skill_id": "adls"
-   },
-   {
-    "confidence": 0.1136,
-    "lift": 2.568,
+    "confidence": 0.098,
+    "lift": 2.863,
     "n_both": 5,
     "skill": "Azure Synapse",
     "skill_id": "synapse"
    },
    {
-    "confidence": 0.0682,
-    "lift": 2.568,
+    "confidence": 0.0588,
+    "lift": 2.863,
     "n_both": 3,
     "skill": "Azure Machine Learning",
     "skill_id": "azure_ml"
    },
    {
-    "confidence": 0.0682,
-    "lift": 2.568,
+    "confidence": 0.0588,
+    "lift": 2.863,
     "n_both": 3,
     "skill": "Azure Functions",
     "skill_id": "azure_functions"
    },
    {
-    "confidence": 0.0682,
-    "lift": 2.568,
-    "n_both": 3,
-    "skill": "Prompt engineering",
-    "skill_id": "prompt_engineering"
+    "confidence": 0.3529,
+    "lift": 2.712,
+    "n_both": 18,
+    "skill": "Azure Data Factory",
+    "skill_id": "adf"
    },
    {
-    "confidence": 0.2955,
-    "lift": 2.226,
+    "confidence": 0.2549,
+    "lift": 2.326,
     "n_both": 13,
     "skill": "Microsoft Fabric",
     "skill_id": "fabric"
    },
    {
-    "confidence": 0.1818,
-    "lift": 2.055,
-    "n_both": 8,
+    "confidence": 0.0784,
+    "lift": 2.29,
+    "n_both": 4,
+    "skill": "Prompt engineering",
+    "skill_id": "prompt_engineering"
+   },
+   {
+    "confidence": 0.1765,
+    "lift": 2.147,
+    "n_both": 9,
     "skill": "SQL Server",
     "skill_id": "sql_server"
    },
    {
-    "confidence": 0.1591,
-    "lift": 1.997,
-    "n_both": 7,
-    "skill": "Embeddings",
-    "skill_id": "embeddings"
+    "confidence": 0.1176,
+    "lift": 2.147,
+    "n_both": 6,
+    "skill": "Scala",
+    "skill_id": "scala"
    }
   ],
   "period": "all_time",
@@ -316,78 +316,78 @@
   "skill_id": "azure"
  },
  "cicd": {
-  "n_total": 113,
-  "n_with_skill": 54,
+  "n_total": 146,
+  "n_with_skill": 69,
   "partners": [
    {
-    "confidence": 0.1111,
-    "lift": 2.093,
-    "n_both": 6,
+    "confidence": 0.1014,
+    "lift": 2.116,
+    "n_both": 7,
     "skill": "MySQL",
     "skill_id": "mysql"
    },
    {
-    "confidence": 0.0556,
-    "lift": 2.093,
+    "confidence": 0.0435,
+    "lift": 2.116,
     "n_both": 3,
     "skill": "Azure Functions",
     "skill_id": "azure_functions"
    },
    {
-    "confidence": 0.0556,
-    "lift": 2.093,
+    "confidence": 0.0435,
+    "lift": 2.116,
     "n_both": 3,
     "skill": "LLMOps",
     "skill_id": "llmops"
    },
    {
-    "confidence": 0.0556,
-    "lift": 2.093,
+    "confidence": 0.0435,
+    "lift": 2.116,
     "n_both": 3,
-    "skill": "Prompt engineering",
-    "skill_id": "prompt_engineering"
+    "skill": "Kubeflow",
+    "skill_id": "kubeflow"
    },
    {
-    "confidence": 0.3148,
-    "lift": 1.976,
-    "n_both": 17,
+    "confidence": 0.3478,
+    "lift": 2.031,
+    "n_both": 24,
     "skill": "Terraform",
     "skill_id": "terraform"
    },
    {
-    "confidence": 0.1111,
-    "lift": 1.794,
-    "n_both": 6,
+    "confidence": 0.1159,
+    "lift": 1.881,
+    "n_both": 8,
     "skill": "Azure Data Lake Storage",
     "skill_id": "adls"
    },
    {
-    "confidence": 0.1111,
-    "lift": 1.794,
-    "n_both": 6,
-    "skill": "REST APIs",
-    "skill_id": "api_integration"
+    "confidence": 0.2174,
+    "lift": 1.867,
+    "n_both": 15,
+    "skill": "Delta Lake",
+    "skill_id": "delta_lake"
    },
    {
-    "confidence": 0.1111,
-    "lift": 1.794,
-    "n_both": 6,
-    "skill": "LangChain",
-    "skill_id": "langchain"
-   },
-   {
-    "confidence": 0.1111,
-    "lift": 1.794,
-    "n_both": 6,
+    "confidence": 0.1014,
+    "lift": 1.851,
+    "n_both": 7,
     "skill": "Prometheus",
     "skill_id": "prometheus"
    },
    {
-    "confidence": 0.2037,
-    "lift": 1.771,
-    "n_both": 11,
-    "skill": "Delta Lake",
-    "skill_id": "delta_lake"
+    "confidence": 0.0725,
+    "lift": 1.763,
+    "n_both": 5,
+    "skill": "FastAPI",
+    "skill_id": "fastapi"
+   },
+   {
+    "confidence": 0.1304,
+    "lift": 1.731,
+    "n_both": 9,
+    "skill": "Grafana",
+    "skill_id": "grafana"
    }
   ],
   "period": "all_time",
@@ -395,78 +395,78 @@
   "skill_id": "cicd"
  },
  "data_lake": {
-  "n_total": 113,
-  "n_with_skill": 32,
+  "n_total": 146,
+  "n_with_skill": 37,
   "partners": [
    {
-    "confidence": 0.1563,
-    "lift": 3.531,
-    "n_both": 5,
+    "confidence": 0.1622,
+    "lift": 3.946,
+    "n_both": 6,
     "skill": "Apache Hudi",
     "skill_id": "hudi"
    },
    {
-    "confidence": 0.0938,
-    "lift": 3.531,
-    "n_both": 3,
-    "skill": "Looker",
-    "skill_id": "looker"
-   },
-   {
-    "confidence": 0.1875,
-    "lift": 3.027,
-    "n_both": 6,
+    "confidence": 0.2162,
+    "lift": 3.508,
+    "n_both": 8,
     "skill": "Azure Data Lake Storage",
     "skill_id": "adls"
    },
    {
-    "confidence": 0.1875,
-    "lift": 3.027,
+    "confidence": 0.4054,
+    "lift": 3.482,
+    "n_both": 15,
+    "skill": "Delta Lake",
+    "skill_id": "delta_lake"
+   },
+   {
+    "confidence": 0.1622,
+    "lift": 3.382,
     "n_both": 6,
     "skill": "Azure Databricks",
     "skill_id": "azure_databricks"
    },
    {
-    "confidence": 0.3438,
-    "lift": 2.988,
-    "n_both": 11,
-    "skill": "Delta Lake",
-    "skill_id": "delta_lake"
-   },
-   {
-    "confidence": 0.0938,
-    "lift": 2.648,
+    "confidence": 0.0811,
+    "lift": 2.959,
     "n_both": 3,
-    "skill": "Debezium",
-    "skill_id": "debezium"
+    "skill": "SAP Sybase",
+    "skill_id": "sybase"
    },
    {
-    "confidence": 0.5,
-    "lift": 2.457,
-    "n_both": 16,
-    "skill": "Power BI",
-    "skill_id": "power_bi"
+    "confidence": 0.0811,
+    "lift": 2.959,
+    "n_both": 3,
+    "skill": "Looker",
+    "skill_id": "looker"
    },
    {
-    "confidence": 0.3438,
-    "lift": 2.428,
-    "n_both": 11,
+    "confidence": 0.3243,
+    "lift": 2.492,
+    "n_both": 12,
     "skill": "Azure Data Factory",
     "skill_id": "adf"
    },
    {
-    "confidence": 0.3125,
-    "lift": 2.354,
+    "confidence": 0.2703,
+    "lift": 2.466,
     "n_both": 10,
     "skill": "Microsoft Fabric",
     "skill_id": "fabric"
    },
    {
-    "confidence": 0.125,
-    "lift": 2.354,
-    "n_both": 4,
-    "skill": "Amazon Athena",
-    "skill_id": "aws_athena"
+    "confidence": 0.1351,
+    "lift": 2.466,
+    "n_both": 5,
+    "skill": "Apache Flink",
+    "skill_id": "flink"
+   },
+   {
+    "confidence": 0.1351,
+    "lift": 2.466,
+    "n_both": 5,
+    "skill": "Prefect",
+    "skill_id": "prefect"
    }
   ],
   "period": "all_time",
@@ -474,78 +474,78 @@
   "skill_id": "data_lake"
  },
  "data_modeling": {
-  "n_total": 113,
-  "n_with_skill": 47,
+  "n_total": 146,
+  "n_with_skill": 56,
   "partners": [
    {
-    "confidence": 0.0851,
-    "lift": 2.404,
-    "n_both": 4,
-    "skill": "Debezium",
-    "skill_id": "debezium"
-   },
-   {
-    "confidence": 0.0638,
-    "lift": 2.404,
-    "n_both": 3,
-    "skill": "Looker",
-    "skill_id": "looker"
-   },
-   {
-    "confidence": 0.1489,
-    "lift": 2.104,
-    "n_both": 7,
-    "skill": "Stream processing",
-    "skill_id": "stream_processing"
-   },
-   {
-    "confidence": 0.1277,
-    "lift": 2.061,
+    "confidence": 0.1071,
+    "lift": 2.235,
     "n_both": 6,
     "skill": "Azure Databricks",
     "skill_id": "azure_databricks"
    },
    {
-    "confidence": 0.1064,
-    "lift": 2.004,
-    "n_both": 5,
-    "skill": "Amazon Athena",
-    "skill_id": "aws_athena"
-   },
-   {
-    "confidence": 0.2766,
-    "lift": 1.953,
-    "n_both": 13,
-    "skill": "Azure Data Factory",
-    "skill_id": "adf"
-   },
-   {
-    "confidence": 0.1702,
-    "lift": 1.923,
-    "n_both": 8,
+    "confidence": 0.1786,
+    "lift": 2.173,
+    "n_both": 10,
     "skill": "SQL Server",
     "skill_id": "sql_server"
    },
    {
-    "confidence": 0.0851,
-    "lift": 1.923,
-    "n_both": 4,
-    "skill": "Apache Hudi",
-    "skill_id": "hudi"
+    "confidence": 0.1429,
+    "lift": 2.086,
+    "n_both": 8,
+    "skill": "Stream processing",
+    "skill_id": "stream_processing"
    },
    {
-    "confidence": 0.0851,
-    "lift": 1.923,
-    "n_both": 4,
-    "skill": "Tableau",
-    "skill_id": "tableau"
-   },
-   {
-    "confidence": 0.0851,
-    "lift": 1.923,
+    "confidence": 0.0714,
+    "lift": 2.086,
     "n_both": 4,
     "skill": "Google Cloud Storage",
     "skill_id": "gcs"
+   },
+   {
+    "confidence": 0.125,
+    "lift": 2.028,
+    "n_both": 7,
+    "skill": "Amazon Athena",
+    "skill_id": "aws_athena"
+   },
+   {
+    "confidence": 0.5,
+    "lift": 1.973,
+    "n_both": 28,
+    "skill": "Data lake",
+    "skill_id": "data_lake"
+   },
+   {
+    "confidence": 0.1071,
+    "lift": 1.955,
+    "n_both": 6,
+    "skill": "Oracle",
+    "skill_id": "oracle"
+   },
+   {
+    "confidence": 0.0536,
+    "lift": 1.955,
+    "n_both": 3,
+    "skill": "SAP Sybase",
+    "skill_id": "sybase"
+   },
+   {
+    "confidence": 0.0536,
+    "lift": 1.955,
+    "n_both": 3,
+    "skill": "Looker",
+    "skill_id": "looker"
+   },
+   {
+    "confidence": 0.25,
+    "lift": 1.921,
+    "n_both": 14,
+    "skill": "Amazon S3",
+    "skill_id": "aws_s3"
    }
   ],
   "period": "all_time",
@@ -553,78 +553,78 @@
   "skill_id": "data_modeling"
  },
  "data_quality": {
-  "n_total": 113,
-  "n_with_skill": 50,
+  "n_total": 146,
+  "n_with_skill": 59,
   "partners": [
    {
-    "confidence": 0.1,
-    "lift": 2.26,
+    "confidence": 0.0847,
+    "lift": 2.475,
     "n_both": 5,
     "skill": "Google Cloud Storage",
     "skill_id": "gcs"
    },
    {
-    "confidence": 0.08,
-    "lift": 2.26,
+    "confidence": 0.0678,
+    "lift": 2.475,
     "n_both": 4,
-    "skill": "Debezium",
-    "skill_id": "debezium"
+    "skill": "Looker",
+    "skill_id": "looker"
    },
    {
-    "confidence": 0.06,
-    "lift": 2.26,
+    "confidence": 0.0508,
+    "lift": 2.475,
     "n_both": 3,
     "skill": "Django",
     "skill_id": "django"
    },
    {
-    "confidence": 0.06,
-    "lift": 2.26,
-    "n_both": 3,
-    "skill": "Looker",
-    "skill_id": "looker"
-   },
-   {
-    "confidence": 0.14,
-    "lift": 1.978,
-    "n_both": 7,
-    "skill": "Stream processing",
-    "skill_id": "stream_processing"
-   },
-   {
-    "confidence": 0.12,
-    "lift": 1.937,
-    "n_both": 6,
+    "confidence": 0.1356,
+    "lift": 2.2,
+    "n_both": 8,
     "skill": "Azure Data Lake Storage",
     "skill_id": "adls"
    },
    {
-    "confidence": 0.12,
-    "lift": 1.937,
+    "confidence": 0.1017,
+    "lift": 2.121,
     "n_both": 6,
     "skill": "Azure Databricks",
     "skill_id": "azure_databricks"
    },
    {
-    "confidence": 0.2,
-    "lift": 1.738,
-    "n_both": 10,
-    "skill": "Delta Lake",
-    "skill_id": "delta_lake"
+    "confidence": 0.1356,
+    "lift": 1.98,
+    "n_both": 8,
+    "skill": "Stream processing",
+    "skill_id": "stream_processing"
    },
    {
-    "confidence": 0.26,
-    "lift": 1.728,
-    "n_both": 13,
+    "confidence": 0.0508,
+    "lift": 1.856,
+    "n_both": 3,
+    "skill": "C#",
+    "skill_id": "csharp"
+   },
+   {
+    "confidence": 0.0508,
+    "lift": 1.856,
+    "n_both": 3,
+    "skill": "Amazon EMR",
+    "skill_id": "aws_emr"
+   },
+   {
+    "confidence": 0.2373,
+    "lift": 1.823,
+    "n_both": 14,
     "skill": "Amazon S3",
     "skill_id": "aws_s3"
    },
    {
-    "confidence": 0.06,
-    "lift": 1.695,
-    "n_both": 3,
-    "skill": "C#",
-    "skill_id": "csharp"
+    "confidence": 0.3051,
+    "lift": 1.782,
+    "n_both": 18,
+    "skill": "Data governance",
+    "skill_id": "data_governance"
    }
   ],
   "period": "all_time",
@@ -632,76 +632,76 @@
   "skill_id": "data_quality"
  },
  "data_warehousing": {
-  "n_total": 113,
-  "n_with_skill": 33,
+  "n_total": 146,
+  "n_with_skill": 40,
   "partners": [
    {
-    "confidence": 0.0909,
-    "lift": 3.424,
+    "confidence": 0.075,
+    "lift": 2.738,
     "n_both": 3,
     "skill": "SAP Sybase",
     "skill_id": "sybase"
    },
    {
-    "confidence": 0.1515,
-    "lift": 2.446,
-    "n_both": 5,
-    "skill": "Azure Data Lake Storage",
-    "skill_id": "adls"
-   },
-   {
-    "confidence": 0.1212,
-    "lift": 2.283,
-    "n_both": 4,
-    "skill": "Elasticsearch",
-    "skill_id": "elasticsearch"
-   },
-   {
-    "confidence": 0.1515,
-    "lift": 2.14,
-    "n_both": 5,
-    "skill": "Stream processing",
-    "skill_id": "stream_processing"
-   },
-   {
-    "confidence": 0.0909,
-    "lift": 2.055,
-    "n_both": 3,
+    "confidence": 0.15,
+    "lift": 2.433,
+    "n_both": 6,
     "skill": "Tableau",
     "skill_id": "tableau"
    },
    {
-    "confidence": 0.0909,
-    "lift": 2.055,
-    "n_both": 3,
-    "skill": "Apache Flink",
-    "skill_id": "flink"
+    "confidence": 0.2,
+    "lift": 2.246,
+    "n_both": 8,
+    "skill": "Amazon Redshift",
+    "skill_id": "redshift"
    },
    {
-    "confidence": 0.0909,
-    "lift": 2.055,
+    "confidence": 0.15,
+    "lift": 2.19,
+    "n_both": 6,
+    "skill": "Stream processing",
+    "skill_id": "stream_processing"
+   },
+   {
+    "confidence": 0.075,
+    "lift": 2.19,
+    "n_both": 3,
+    "skill": "Batch processing",
+    "skill_id": "batch_processing"
+   },
+   {
+    "confidence": 0.075,
+    "lift": 2.19,
     "n_both": 3,
     "skill": "Azure Synapse",
     "skill_id": "synapse"
    },
    {
-    "confidence": 0.0909,
-    "lift": 2.055,
-    "n_both": 3,
+    "confidence": 0.325,
+    "lift": 2.157,
+    "n_both": 13,
+    "skill": "BigQuery",
+    "skill_id": "bigquery"
+   },
+   {
+    "confidence": 0.1,
+    "lift": 2.086,
+    "n_both": 4,
+    "skill": "Elasticsearch",
+    "skill_id": "elasticsearch"
+   },
+   {
+    "confidence": 0.1,
+    "lift": 2.086,
+    "n_both": 4,
     "skill": "ClickHouse",
     "skill_id": "clickhouse"
    },
    {
-    "confidence": 0.2121,
-    "lift": 1.997,
-    "n_both": 7,
-    "skill": "Amazon Redshift",
-    "skill_id": "redshift"
-   },
-   {
-    "confidence": 0.3333,
-    "lift": 1.982,
-    "n_both": 11,
+    "confidence": 0.35,
+    "lift": 2.044,
+    "n_both": 14,
     "skill": "Data governance",
     "skill_id": "data_governance"
    }
@@ -711,78 +711,78 @@
   "skill_id": "data_warehousing"
  },
  "databricks": {
-  "n_total": 113,
-  "n_with_skill": 31,
+  "n_total": 146,
+  "n_with_skill": 36,
   "partners": [
    {
-    "confidence": 0.2258,
-    "lift": 3.645,
+    "confidence": 0.1944,
+    "lift": 4.056,
     "n_both": 7,
     "skill": "Azure Databricks",
     "skill_id": "azure_databricks"
    },
    {
-    "confidence": 0.0968,
-    "lift": 3.645,
+    "confidence": 0.3889,
+    "lift": 3.34,
+    "n_both": 14,
+    "skill": "Delta Lake",
+    "skill_id": "delta_lake"
+   },
+   {
+    "confidence": 0.0833,
+    "lift": 3.042,
     "n_both": 3,
     "skill": "Amazon SageMaker",
     "skill_id": "sagemaker"
    },
    {
-    "confidence": 0.3548,
-    "lift": 3.084,
-    "n_both": 11,
-    "skill": "Delta Lake",
-    "skill_id": "delta_lake"
-   },
-   {
-    "confidence": 0.0968,
-    "lift": 2.734,
-    "n_both": 3,
-    "skill": "Debezium",
-    "skill_id": "debezium"
-   },
-   {
-    "confidence": 0.1613,
-    "lift": 2.604,
-    "n_both": 5,
+    "confidence": 0.1667,
+    "lift": 2.704,
+    "n_both": 6,
     "skill": "Azure Data Lake Storage",
     "skill_id": "adls"
    },
    {
-    "confidence": 0.3548,
-    "lift": 2.506,
-    "n_both": 11,
+    "confidence": 0.3333,
+    "lift": 2.561,
+    "n_both": 12,
     "skill": "Azure Data Factory",
     "skill_id": "adf"
    },
    {
-    "confidence": 0.129,
-    "lift": 2.43,
-    "n_both": 4,
-    "skill": "Deep learning",
-    "skill_id": "deep_learning"
-   },
-   {
-    "confidence": 0.129,
-    "lift": 2.43,
-    "n_both": 4,
-    "skill": "MySQL",
-    "skill_id": "mysql"
-   },
-   {
-    "confidence": 0.0968,
-    "lift": 2.187,
+    "confidence": 0.0833,
+    "lift": 2.433,
     "n_both": 3,
     "skill": "Azure Synapse",
     "skill_id": "synapse"
    },
    {
-    "confidence": 0.0968,
-    "lift": 2.187,
+    "confidence": 0.0833,
+    "lift": 2.433,
     "n_both": 3,
     "skill": "Google Cloud Storage",
     "skill_id": "gcs"
+   },
+   {
+    "confidence": 0.1111,
+    "lift": 2.317,
+    "n_both": 4,
+    "skill": "Debezium",
+    "skill_id": "debezium"
+   },
+   {
+    "confidence": 0.1111,
+    "lift": 2.317,
+    "n_both": 4,
+    "skill": "MySQL",
+    "skill_id": "mysql"
+   },
+   {
+    "confidence": 0.1111,
+    "lift": 2.317,
+    "n_both": 4,
+    "skill": "Deep learning",
+    "skill_id": "deep_learning"
    }
   ],
   "period": "all_time",
@@ -790,78 +790,78 @@
   "skill_id": "databricks"
  },
  "dbt": {
-  "n_total": 113,
-  "n_with_skill": 31,
+  "n_total": 146,
+  "n_with_skill": 37,
   "partners": [
    {
-    "confidence": 0.0968,
-    "lift": 2.734,
+    "confidence": 0.0811,
+    "lift": 2.959,
+    "n_both": 3,
+    "skill": "SAP Sybase",
+    "skill_id": "sybase"
+   },
+   {
+    "confidence": 0.0811,
+    "lift": 2.959,
     "n_both": 3,
     "skill": "Kotlin",
     "skill_id": "kotlin"
    },
    {
-    "confidence": 0.129,
-    "lift": 2.43,
-    "n_both": 4,
-    "skill": "Amazon Athena",
-    "skill_id": "aws_athena"
+    "confidence": 0.0811,
+    "lift": 2.959,
+    "n_both": 3,
+    "skill": "Looker",
+    "skill_id": "looker"
    },
    {
-    "confidence": 0.6129,
-    "lift": 2.309,
-    "n_both": 19,
+    "confidence": 0.1081,
+    "lift": 2.631,
+    "n_both": 4,
+    "skill": "MLflow",
+    "skill_id": "mlflow"
+   },
+   {
+    "confidence": 0.6216,
+    "lift": 2.521,
+    "n_both": 23,
     "skill": "Snowflake",
     "skill_id": "snowflake"
    },
    {
-    "confidence": 0.3871,
-    "lift": 2.187,
-    "n_both": 12,
-    "skill": "BigQuery",
-    "skill_id": "bigquery"
-   },
-   {
-    "confidence": 0.0968,
-    "lift": 2.187,
+    "confidence": 0.0811,
+    "lift": 2.368,
     "n_both": 3,
     "skill": "Rust",
     "skill_id": "rust"
    },
    {
-    "confidence": 0.0968,
-    "lift": 2.187,
+    "confidence": 0.0811,
+    "lift": 2.368,
     "n_both": 3,
     "skill": "Google Cloud Storage",
     "skill_id": "gcs"
    },
    {
-    "confidence": 0.0968,
-    "lift": 2.187,
-    "n_both": 3,
-    "skill": "ClickHouse",
-    "skill_id": "clickhouse"
+    "confidence": 0.1351,
+    "lift": 2.192,
+    "n_both": 5,
+    "skill": "Amazon Athena",
+    "skill_id": "aws_athena"
    },
    {
-    "confidence": 0.129,
-    "lift": 2.083,
-    "n_both": 4,
-    "skill": "Prefect",
-    "skill_id": "prefect"
+    "confidence": 0.3243,
+    "lift": 2.152,
+    "n_both": 12,
+    "skill": "BigQuery",
+    "skill_id": "bigquery"
    },
    {
-    "confidence": 0.129,
-    "lift": 2.083,
-    "n_both": 4,
-    "skill": "Prometheus",
-    "skill_id": "prometheus"
-   },
-   {
-    "confidence": 0.3226,
-    "lift": 2.025,
-    "n_both": 10,
-    "skill": "Terraform",
-    "skill_id": "terraform"
+    "confidence": 0.2432,
+    "lift": 2.089,
+    "n_both": 9,
+    "skill": "AI coding tools",
+    "skill_id": "ai_coding_tools"
    }
   ],
   "period": "all_time",
@@ -869,78 +869,78 @@
   "skill_id": "dbt"
  },
  "etl": {
-  "n_total": 113,
-  "n_with_skill": 66,
+  "n_total": 146,
+  "n_with_skill": 83,
   "partners": [
    {
-    "confidence": 0.1212,
-    "lift": 1.712,
-    "n_both": 8,
+    "confidence": 0.1205,
+    "lift": 1.759,
+    "n_both": 10,
     "skill": "Stream processing",
     "skill_id": "stream_processing"
    },
    {
-    "confidence": 0.1061,
-    "lift": 1.712,
+    "confidence": 0.1084,
+    "lift": 1.759,
+    "n_both": 9,
+    "skill": "Amazon Athena",
+    "skill_id": "aws_athena"
+   },
+   {
+    "confidence": 0.0843,
+    "lift": 1.759,
+    "n_both": 7,
+    "skill": "ClickHouse",
+    "skill_id": "clickhouse"
+   },
+   {
+    "confidence": 0.0843,
+    "lift": 1.759,
+    "n_both": 7,
+    "skill": "MySQL",
+    "skill_id": "mysql"
+   },
+   {
+    "confidence": 0.0843,
+    "lift": 1.759,
     "n_both": 7,
     "skill": "Azure Databricks",
     "skill_id": "azure_databricks"
    },
    {
-    "confidence": 0.0909,
-    "lift": 1.712,
-    "n_both": 6,
-    "skill": "MySQL",
-    "skill_id": "mysql"
-   },
-   {
-    "confidence": 0.0909,
-    "lift": 1.712,
-    "n_both": 6,
-    "skill": "Amazon Athena",
-    "skill_id": "aws_athena"
-   },
-   {
-    "confidence": 0.0909,
-    "lift": 1.712,
-    "n_both": 6,
-    "skill": "Elasticsearch",
-    "skill_id": "elasticsearch"
-   },
-   {
-    "confidence": 0.0758,
-    "lift": 1.712,
-    "n_both": 5,
-    "skill": "ClickHouse",
-    "skill_id": "clickhouse"
-   },
-   {
-    "confidence": 0.0606,
-    "lift": 1.712,
+    "confidence": 0.0482,
+    "lift": 1.759,
     "n_both": 4,
     "skill": "Amazon EMR",
     "skill_id": "aws_emr"
    },
    {
-    "confidence": 0.0455,
-    "lift": 1.712,
-    "n_both": 3,
+    "confidence": 0.0482,
+    "lift": 1.759,
+    "n_both": 4,
     "skill": "SAP Sybase",
     "skill_id": "sybase"
    },
    {
-    "confidence": 0.0455,
-    "lift": 1.712,
+    "confidence": 0.0482,
+    "lift": 1.759,
+    "n_both": 4,
+    "skill": "Looker",
+    "skill_id": "looker"
+   },
+   {
+    "confidence": 0.0361,
+    "lift": 1.759,
     "n_both": 3,
     "skill": "Trino",
     "skill_id": "trino"
    },
    {
-    "confidence": 0.0455,
-    "lift": 1.712,
+    "confidence": 0.0361,
+    "lift": 1.759,
     "n_both": 3,
-    "skill": "Looker",
-    "skill_id": "looker"
+    "skill": "RabbitMQ",
+    "skill_id": "rabbitmq"
    }
   ],
   "period": "all_time",
@@ -948,78 +948,78 @@
   "skill_id": "etl"
  },
  "git": {
-  "n_total": 113,
-  "n_with_skill": 47,
+  "n_total": 146,
+  "n_with_skill": 55,
   "partners": [
    {
-    "confidence": 0.1064,
-    "lift": 2.404,
+    "confidence": 0.0909,
+    "lift": 2.655,
     "n_both": 5,
     "skill": "Rust",
     "skill_id": "rust"
    },
    {
-    "confidence": 0.0638,
-    "lift": 2.404,
-    "n_both": 3,
-    "skill": "Amazon SageMaker",
-    "skill_id": "sagemaker"
-   },
-   {
-    "confidence": 0.0638,
-    "lift": 2.404,
-    "n_both": 3,
+    "confidence": 0.0727,
+    "lift": 2.655,
+    "n_both": 4,
     "skill": "Looker",
     "skill_id": "looker"
    },
    {
-    "confidence": 0.1277,
-    "lift": 2.061,
-    "n_both": 6,
+    "confidence": 0.1273,
+    "lift": 2.323,
+    "n_both": 7,
     "skill": "Prometheus",
     "skill_id": "prometheus"
    },
    {
-    "confidence": 0.1277,
-    "lift": 2.061,
+    "confidence": 0.0909,
+    "lift": 2.212,
+    "n_both": 5,
+    "skill": "MLflow",
+    "skill_id": "mlflow"
+   },
+   {
+    "confidence": 0.1636,
+    "lift": 1.991,
+    "n_both": 9,
+    "skill": "SQL Server",
+    "skill_id": "sql_server"
+   },
+   {
+    "confidence": 0.1091,
+    "lift": 1.991,
     "n_both": 6,
     "skill": "REST APIs",
     "skill_id": "api_integration"
    },
    {
-    "confidence": 0.1064,
-    "lift": 2.004,
-    "n_both": 5,
-    "skill": "Elasticsearch",
-    "skill_id": "elasticsearch"
-   },
-   {
-    "confidence": 0.0851,
-    "lift": 1.923,
-    "n_both": 4,
-    "skill": "ClickHouse",
-    "skill_id": "clickhouse"
-   },
-   {
-    "confidence": 0.1915,
-    "lift": 1.803,
-    "n_both": 9,
-    "skill": "Amazon Redshift",
-    "skill_id": "redshift"
-   },
-   {
-    "confidence": 0.1064,
-    "lift": 1.717,
-    "n_both": 5,
+    "confidence": 0.1091,
+    "lift": 1.991,
+    "n_both": 6,
     "skill": "Oracle",
     "skill_id": "oracle"
    },
    {
-    "confidence": 0.1489,
-    "lift": 1.683,
-    "n_both": 7,
-    "skill": "Grafana",
-    "skill_id": "grafana"
+    "confidence": 0.0545,
+    "lift": 1.991,
+    "n_both": 3,
+    "skill": "SAP Sybase",
+    "skill_id": "sybase"
+   },
+   {
+    "confidence": 0.0545,
+    "lift": 1.991,
+    "n_both": 3,
+    "skill": "Redis",
+    "skill_id": "redis"
+   },
+   {
+    "confidence": 0.0545,
+    "lift": 1.991,
+    "n_both": 3,
+    "skill": "Amazon SageMaker",
+    "skill_id": "sagemaker"
    }
   ],
   "period": "all_time",
@@ -1027,78 +1027,78 @@
   "skill_id": "git"
  },
  "llm": {
-  "n_total": 113,
-  "n_with_skill": 38,
+  "n_total": 146,
+  "n_with_skill": 51,
   "partners": [
    {
-    "confidence": 0.1842,
-    "lift": 2.974,
-    "n_both": 7,
+    "confidence": 0.1569,
+    "lift": 2.863,
+    "n_both": 8,
     "skill": "LangChain",
     "skill_id": "langchain"
    },
    {
-    "confidence": 0.1316,
-    "lift": 2.974,
-    "n_both": 5,
+    "confidence": 0.1373,
+    "lift": 2.863,
+    "n_both": 7,
     "skill": "TypeScript",
     "skill_id": "typescript"
    },
    {
-    "confidence": 0.1053,
-    "lift": 2.974,
+    "confidence": 0.098,
+    "lift": 2.863,
+    "n_both": 5,
+    "skill": "Prompt engineering",
+    "skill_id": "prompt_engineering"
+   },
+   {
+    "confidence": 0.0784,
+    "lift": 2.863,
     "n_both": 4,
     "skill": "Hugging Face",
     "skill_id": "hugging_face"
    },
    {
-    "confidence": 0.0789,
-    "lift": 2.974,
+    "confidence": 0.0588,
+    "lift": 2.863,
     "n_both": 3,
-    "skill": "Prompt engineering",
-    "skill_id": "prompt_engineering"
+    "skill": "JavaScript",
+    "skill_id": "javascript"
    },
    {
-    "confidence": 0.0789,
-    "lift": 2.974,
+    "confidence": 0.0588,
+    "lift": 2.863,
     "n_both": 3,
-    "skill": "MLflow",
-    "skill_id": "mlflow"
+    "skill": "vLLM",
+    "skill_id": "vllm"
    },
    {
-    "confidence": 0.0789,
-    "lift": 2.974,
+    "confidence": 0.0588,
+    "lift": 2.863,
     "n_both": 3,
     "skill": "LLMOps",
     "skill_id": "llmops"
    },
    {
-    "confidence": 0.5,
-    "lift": 2.69,
-    "n_both": 19,
+    "confidence": 0.4314,
+    "lift": 2.624,
+    "n_both": 22,
     "skill": "RAG",
     "skill_id": "rag"
    },
    {
-    "confidence": 0.2368,
-    "lift": 2.676,
+    "confidence": 0.1765,
+    "lift": 2.576,
     "n_both": 9,
     "skill": "OpenAI API",
     "skill_id": "openai_api"
    },
    {
-    "confidence": 0.1842,
-    "lift": 2.602,
-    "n_both": 7,
+    "confidence": 0.1569,
+    "lift": 2.545,
+    "n_both": 8,
     "skill": "Vector databases",
     "skill_id": "vector_db"
-   },
-   {
-    "confidence": 0.1842,
-    "lift": 2.313,
-    "n_both": 7,
-    "skill": "Embeddings",
-    "skill_id": "embeddings"
    }
   ],
   "period": "all_time",
@@ -1106,75 +1106,75 @@
   "skill_id": "llm"
  },
  "machine_learning": {
-  "n_total": 113,
-  "n_with_skill": 24,
+  "n_total": 146,
+  "n_with_skill": 31,
   "partners": [
    {
-    "confidence": 0.2083,
-    "lift": 4.708,
+    "confidence": 0.1613,
+    "lift": 4.71,
     "n_both": 5,
     "skill": "TensorFlow",
     "skill_id": "tensorflow"
    },
    {
-    "confidence": 0.125,
-    "lift": 4.708,
+    "confidence": 0.0968,
+    "lift": 4.71,
     "n_both": 3,
     "skill": "Azure Machine Learning",
     "skill_id": "azure_ml"
    },
    {
-    "confidence": 0.125,
-    "lift": 4.708,
-    "n_both": 3,
-    "skill": "Amazon SageMaker",
-    "skill_id": "sagemaker"
-   },
-   {
-    "confidence": 0.2083,
-    "lift": 3.924,
-    "n_both": 5,
-    "skill": "Deep learning",
-    "skill_id": "deep_learning"
-   },
-   {
-    "confidence": 0.2083,
-    "lift": 3.924,
+    "confidence": 0.1613,
+    "lift": 3.925,
     "n_both": 5,
     "skill": "scikit-learn",
     "skill_id": "scikit_learn"
    },
    {
-    "confidence": 0.125,
-    "lift": 3.531,
+    "confidence": 0.0968,
+    "lift": 3.532,
     "n_both": 3,
     "skill": "NumPy",
     "skill_id": "numpy"
    },
    {
-    "confidence": 0.125,
-    "lift": 3.531,
+    "confidence": 0.0968,
+    "lift": 3.532,
+    "n_both": 3,
+    "skill": "Amazon SageMaker",
+    "skill_id": "sagemaker"
+   },
+   {
+    "confidence": 0.0968,
+    "lift": 3.532,
     "n_both": 3,
     "skill": "C++",
     "skill_id": "cpp"
    },
    {
-    "confidence": 0.2083,
-    "lift": 3.363,
+    "confidence": 0.1613,
+    "lift": 3.364,
     "n_both": 5,
-    "skill": "MLOps",
-    "skill_id": "mlops"
+    "skill": "Deep learning",
+    "skill_id": "deep_learning"
    },
    {
-    "confidence": 0.4167,
-    "lift": 3.139,
-    "n_both": 10,
+    "confidence": 0.3548,
+    "lift": 3.047,
+    "n_both": 11,
     "skill": "PyTorch",
     "skill_id": "pytorch"
    },
    {
-    "confidence": 0.2083,
-    "lift": 2.616,
+    "confidence": 0.2258,
+    "lift": 2.355,
+    "n_both": 7,
+    "skill": "MLOps",
+    "skill_id": "mlops"
+   },
+   {
+    "confidence": 0.1613,
+    "lift": 2.355,
     "n_both": 5,
     "skill": "NLP",
     "skill_id": "nlp"
@@ -1184,158 +1184,316 @@
   "skill": "Machine learning",
   "skill_id": "machine_learning"
  },
- "python": {
-  "n_total": 113,
-  "n_with_skill": 88,
+ "power_bi": {
+  "n_total": 146,
+  "n_with_skill": 28,
   "partners": [
    {
-    "confidence": 0.3523,
-    "lift": 1.284,
-    "n_both": 31,
+    "confidence": 0.2857,
+    "lift": 4.635,
+    "n_both": 8,
+    "skill": "Tableau",
+    "skill_id": "tableau"
+   },
+   {
+    "confidence": 0.1071,
+    "lift": 3.911,
+    "n_both": 3,
+    "skill": "Looker",
+    "skill_id": "looker"
+   },
+   {
+    "confidence": 0.3929,
+    "lift": 3.585,
+    "n_both": 11,
+    "skill": "Microsoft Fabric",
+    "skill_id": "fabric"
+   },
+   {
+    "confidence": 0.4286,
+    "lift": 3.293,
+    "n_both": 12,
+    "skill": "Azure Data Factory",
+    "skill_id": "adf"
+   },
+   {
+    "confidence": 0.1071,
+    "lift": 3.129,
+    "n_both": 3,
+    "skill": "MongoDB",
+    "skill_id": "mongodb"
+   },
+   {
+    "confidence": 0.1429,
+    "lift": 2.98,
+    "n_both": 4,
+    "skill": "Azure Databricks",
+    "skill_id": "azure_databricks"
+   },
+   {
+    "confidence": 0.5714,
+    "lift": 2.255,
+    "n_both": 16,
+    "skill": "Data lake",
+    "skill_id": "data_lake"
+   },
+   {
+    "confidence": 0.7143,
+    "lift": 1.862,
+    "n_both": 20,
+    "skill": "Data modeling",
+    "skill_id": "data_modeling"
+   },
+   {
+    "confidence": 0.6429,
+    "lift": 1.84,
+    "n_both": 18,
+    "skill": "Azure",
+    "skill_id": "azure"
+   },
+   {
+    "confidence": 0.1071,
+    "lift": 1.738,
+    "n_both": 3,
+    "skill": "Azure Data Lake Storage",
+    "skill_id": "adls"
+   }
+  ],
+  "period": "all_time",
+  "skill": "Power BI",
+  "skill_id": "power_bi"
+ },
+ "python": {
+  "n_total": 146,
+  "n_with_skill": 114,
+  "partners": [
+   {
+    "confidence": 0.3246,
+    "lift": 1.281,
+    "n_both": 37,
     "skill": "dbt",
     "skill_id": "dbt"
    },
    {
-    "confidence": 0.2273,
-    "lift": 1.284,
-    "n_both": 20,
+    "confidence": 0.193,
+    "lift": 1.281,
+    "n_both": 22,
     "skill": "BigQuery",
     "skill_id": "bigquery"
    },
    {
-    "confidence": 0.2159,
-    "lift": 1.284,
-    "n_both": 19,
+    "confidence": 0.193,
+    "lift": 1.281,
+    "n_both": 22,
     "skill": "PostgreSQL",
     "skill_id": "postgres"
    },
    {
-    "confidence": 0.1932,
-    "lift": 1.284,
-    "n_both": 17,
+    "confidence": 0.1667,
+    "lift": 1.281,
+    "n_both": 19,
     "skill": "Amazon S3",
     "skill_id": "aws_s3"
    },
    {
-    "confidence": 0.1364,
-    "lift": 1.284,
-    "n_both": 12,
+    "confidence": 0.114,
+    "lift": 1.281,
+    "n_both": 13,
     "skill": "Amazon Redshift",
     "skill_id": "redshift"
    },
    {
-    "confidence": 0.1023,
-    "lift": 1.284,
-    "n_both": 9,
+    "confidence": 0.0877,
+    "lift": 1.281,
+    "n_both": 10,
     "skill": "pandas",
     "skill_id": "pandas"
    },
    {
-    "confidence": 0.0909,
-    "lift": 1.284,
-    "n_both": 8,
+    "confidence": 0.0789,
+    "lift": 1.281,
+    "n_both": 9,
     "skill": "Vector databases",
     "skill_id": "vector_db"
    },
    {
-    "confidence": 0.0909,
-    "lift": 1.284,
-    "n_both": 8,
-    "skill": "Scala",
-    "skill_id": "scala"
-   },
-   {
-    "confidence": 0.0795,
-    "lift": 1.284,
-    "n_both": 7,
+    "confidence": 0.0789,
+    "lift": 1.281,
+    "n_both": 9,
     "skill": "Azure Data Lake Storage",
     "skill_id": "adls"
    },
    {
-    "confidence": 0.0795,
-    "lift": 1.284,
-    "n_both": 7,
-    "skill": "MLOps",
-    "skill_id": "mlops"
+    "confidence": 0.0789,
+    "lift": 1.281,
+    "n_both": 9,
+    "skill": "Amazon Athena",
+    "skill_id": "aws_athena"
+   },
+   {
+    "confidence": 0.0702,
+    "lift": 1.281,
+    "n_both": 8,
+    "skill": "Prometheus",
+    "skill_id": "prometheus"
    }
   ],
   "period": "all_time",
   "skill": "Python",
   "skill_id": "python"
  },
- "spark": {
-  "n_total": 113,
-  "n_with_skill": 40,
+ "snowflake": {
+  "n_total": 146,
+  "n_with_skill": 36,
   "partners": [
    {
-    "confidence": 0.2,
-    "lift": 2.825,
-    "n_both": 8,
-    "skill": "Scala",
-    "skill_id": "scala"
-   },
-   {
-    "confidence": 0.125,
-    "lift": 2.825,
-    "n_both": 5,
-    "skill": "Apache Flink",
-    "skill_id": "flink"
-   },
-   {
-    "confidence": 0.125,
-    "lift": 2.825,
-    "n_both": 5,
-    "skill": "Azure Synapse",
-    "skill_id": "synapse"
-   },
-   {
-    "confidence": 0.1,
-    "lift": 2.825,
-    "n_both": 4,
-    "skill": "Kotlin",
-    "skill_id": "kotlin"
-   },
-   {
-    "confidence": 0.075,
-    "lift": 2.825,
+    "confidence": 0.0833,
+    "lift": 3.042,
     "n_both": 3,
     "skill": "SAP Sybase",
     "skill_id": "sybase"
    },
    {
-    "confidence": 0.175,
-    "lift": 2.472,
+    "confidence": 0.0833,
+    "lift": 3.042,
+    "n_both": 3,
+    "skill": "Kotlin",
+    "skill_id": "kotlin"
+   },
+   {
+    "confidence": 0.25,
+    "lift": 2.808,
+    "n_both": 9,
+    "skill": "Amazon Redshift",
+    "skill_id": "redshift"
+   },
+   {
+    "confidence": 0.2222,
+    "lift": 2.704,
+    "n_both": 8,
+    "skill": "Dagster",
+    "skill_id": "dagster"
+   },
+   {
+    "confidence": 0.1111,
+    "lift": 2.704,
+    "n_both": 4,
+    "skill": "Apache Hudi",
+    "skill_id": "hudi"
+   },
+   {
+    "confidence": 0.3889,
+    "lift": 2.581,
+    "n_both": 14,
+    "skill": "BigQuery",
+    "skill_id": "bigquery"
+   },
+   {
+    "confidence": 0.1389,
+    "lift": 2.535,
+    "n_both": 5,
+    "skill": "Prometheus",
+    "skill_id": "prometheus"
+   },
+   {
+    "confidence": 0.1389,
+    "lift": 2.535,
+    "n_both": 5,
+    "skill": "Scala",
+    "skill_id": "scala"
+   },
+   {
+    "confidence": 0.6389,
+    "lift": 2.521,
+    "n_both": 23,
+    "skill": "dbt",
+    "skill_id": "dbt"
+   },
+   {
+    "confidence": 0.0833,
+    "lift": 2.433,
+    "n_both": 3,
+    "skill": "Batch processing",
+    "skill_id": "batch_processing"
+   }
+  ],
+  "period": "all_time",
+  "skill": "Snowflake",
+  "skill_id": "snowflake"
+ },
+ "spark": {
+  "n_total": 146,
+  "n_with_skill": 48,
+  "partners": [
+   {
+    "confidence": 0.1667,
+    "lift": 3.042,
+    "n_both": 8,
+    "skill": "Scala",
+    "skill_id": "scala"
+   },
+   {
+    "confidence": 0.1042,
+    "lift": 3.042,
+    "n_both": 5,
+    "skill": "Azure Synapse",
+    "skill_id": "synapse"
+   },
+   {
+    "confidence": 0.0833,
+    "lift": 3.042,
+    "n_both": 4,
+    "skill": "Kotlin",
+    "skill_id": "kotlin"
+   },
+   {
+    "confidence": 0.1458,
+    "lift": 2.661,
+    "n_both": 7,
+    "skill": "Apache Flink",
+    "skill_id": "flink"
+   },
+   {
+    "confidence": 0.1458,
+    "lift": 2.661,
     "n_both": 7,
     "skill": "Parquet",
     "skill_id": "parquet"
    },
    {
-    "confidence": 0.15,
-    "lift": 2.421,
-    "n_both": 6,
-    "skill": "Azure Databricks",
-    "skill_id": "azure_databricks"
-   },
-   {
-    "confidence": 0.15,
-    "lift": 2.421,
-    "n_both": 6,
-    "skill": "Azure Data Lake Storage",
-    "skill_id": "adls"
-   },
-   {
     "confidence": 0.125,
-    "lift": 2.354,
-    "n_both": 5,
+    "lift": 2.607,
+    "n_both": 6,
     "skill": "MySQL",
     "skill_id": "mysql"
    },
    {
     "confidence": 0.125,
-    "lift": 2.354,
+    "lift": 2.607,
+    "n_both": 6,
+    "skill": "Azure Databricks",
+    "skill_id": "azure_databricks"
+   },
+   {
+    "confidence": 0.1042,
+    "lift": 2.535,
     "n_both": 5,
     "skill": "Java",
     "skill_id": "java"
+   },
+   {
+    "confidence": 0.2917,
+    "lift": 2.505,
+    "n_both": 14,
+    "skill": "Delta Lake",
+    "skill_id": "delta_lake"
+   },
+   {
+    "confidence": 0.1458,
+    "lift": 2.366,
+    "n_both": 7,
+    "skill": "Azure Data Lake Storage",
+    "skill_id": "adls"
    }
   ],
   "period": "all_time",
@@ -1343,78 +1501,78 @@
   "skill_id": "spark"
  },
  "sql": {
-  "n_total": 113,
-  "n_with_skill": 79,
+  "n_total": 146,
+  "n_with_skill": 100,
   "partners": [
    {
-    "confidence": 0.1646,
-    "lift": 1.43,
-    "n_both": 13,
+    "confidence": 0.17,
+    "lift": 1.46,
+    "n_both": 17,
     "skill": "Delta Lake",
     "skill_id": "delta_lake"
    },
    {
-    "confidence": 0.1519,
-    "lift": 1.43,
-    "n_both": 12,
+    "confidence": 0.13,
+    "lift": 1.46,
+    "n_both": 13,
     "skill": "Amazon Redshift",
     "skill_id": "redshift"
    },
    {
-    "confidence": 0.1266,
-    "lift": 1.43,
-    "n_both": 10,
-    "skill": "SQL Server",
-    "skill_id": "sql_server"
-   },
-   {
-    "confidence": 0.1266,
-    "lift": 1.43,
-    "n_both": 10,
+    "confidence": 0.12,
+    "lift": 1.46,
+    "n_both": 12,
     "skill": "Dagster",
     "skill_id": "dagster"
    },
    {
-    "confidence": 0.1139,
-    "lift": 1.43,
-    "n_both": 9,
+    "confidence": 0.12,
+    "lift": 1.46,
+    "n_both": 12,
+    "skill": "SQL Server",
+    "skill_id": "sql_server"
+   },
+   {
+    "confidence": 0.1,
+    "lift": 1.46,
+    "n_both": 10,
     "skill": "pandas",
     "skill_id": "pandas"
    },
    {
-    "confidence": 0.0886,
-    "lift": 1.43,
-    "n_both": 7,
-    "skill": "Prefect",
-    "skill_id": "prefect"
-   },
-   {
-    "confidence": 0.0759,
-    "lift": 1.43,
-    "n_both": 6,
-    "skill": "Elasticsearch",
-    "skill_id": "elasticsearch"
-   },
-   {
-    "confidence": 0.0759,
-    "lift": 1.43,
-    "n_both": 6,
+    "confidence": 0.09,
+    "lift": 1.46,
+    "n_both": 9,
     "skill": "Amazon Athena",
     "skill_id": "aws_athena"
    },
    {
-    "confidence": 0.0633,
-    "lift": 1.43,
-    "n_both": 5,
-    "skill": "Tableau",
-    "skill_id": "tableau"
+    "confidence": 0.08,
+    "lift": 1.46,
+    "n_both": 8,
+    "skill": "Prefect",
+    "skill_id": "prefect"
    },
    {
-    "confidence": 0.0633,
-    "lift": 1.43,
-    "n_both": 5,
-    "skill": "Azure Synapse",
-    "skill_id": "synapse"
+    "confidence": 0.07,
+    "lift": 1.46,
+    "n_both": 7,
+    "skill": "Debezium",
+    "skill_id": "debezium"
+   },
+   {
+    "confidence": 0.07,
+    "lift": 1.46,
+    "n_both": 7,
+    "skill": "ClickHouse",
+    "skill_id": "clickhouse"
+   },
+   {
+    "confidence": 0.06,
+    "lift": 1.46,
+    "n_both": 6,
+    "skill": "Apache Hudi",
+    "skill_id": "hudi"
    }
   ],
   "period": "all_time",

@@ -28,8 +28,15 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - UI: React + TypeScript dashboard (trends, salaries, search, ask) typed from `openapi.json`, demo mode from a static snapshot, deep links, Docker image and compose profile `app`.
 - Demo and deploy: `make demo` from the committed fixture, `make demo-publish` to a Neon copy, Terraform for Neon and GitHub secrets, GitHub Pages workflow, frontend checks in CI.
 - Docs: architecture overview, scaling to 100x, free-tier limits, final README with findings and evaluation.
+- Evaluation: first real LLM runs (`qwen2.5:7b-instruct` in Ollama): extraction accuracy next to the rules, a skills score limited to the taxonomy, a verbatim check of evidence quotes, `--labelled` extraction trials.
+- Evaluation: `make eval-answers`, deterministic RAG answer checks on 28 development, 20 held-out and 10 statistics questions, resumable, embedding model unloaded before the LLM loads.
+- RAG: `answer_v2` prompt; answer language and refusal phrase are set in code instead of being left to the model.
+- RAG: statistics guard; a model answer that refuses or misquotes the marts' percentages is replaced by the deterministic template.
+- Data: snapshot of 2026-12-23 (147 canonical vacancies) in the findings, README and demo.
 
 ### Fixed
+- UI: the Ask page said "Every claim cited" whenever an answer had any valid citation; it now counts sentences without one.
+- The default User-Agent links to this repository instead of a placeholder address.
 - HTTP dev cache writes are atomic and empty cache files are ignored; an empty or non-RSS feed body raises instead of yielding zero vacancies.
 - Same-company re-posts of one role per country inside one source are now one duplicate group.
 - PII: recruiter names in signature blocks are redacted.

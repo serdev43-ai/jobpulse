@@ -11,7 +11,7 @@ free-text questions with hybrid search + RAG that cites the original vacancies.
 
 ![Demo: trends, salaries, search, a cited answer and the Dagster lineage](docs/img/demo.gif)
 
-<sub>Slideshow of real screenshots of the local app (2026-12-20 to 22), not a screen recording.</sub>
+<sub>Slideshow of real screenshots, not a screen recording: the demo build on 2026-12-23, Dagster on 2026-12-20.</sub>
 
 - **Live demo:** <https://serdev43-ai.github.io/jobpulse/>, a static snapshot; Search and Ask
   replay recorded example queries (see [Deploy](#deploy)).
@@ -20,18 +20,18 @@ free-text questions with hybrid search + RAG that cites the original vacancies.
 
 ## Business questions and current answers
 
-Snapshot of 2026-12-20: 113 canonical vacancies (Ukraine 77, EU-remote 36) published
-2026-11-19 … 2026-12-18. That is a small sample from a few weeks of collection; read every
+Snapshot of 2026-12-23: 147 canonical vacancies (Ukraine 87, EU-remote 60) published
+2026-11-19 … 2026-12-23. That is a small sample from a few weeks of collection; read every
 number as indicative. Full notes and caveats: [docs/findings.md](docs/findings.md).
 
 | # | Question | Answer today |
 |---|---|---|
-| Q1 | Which skills are most in demand, and which are rising? | Python 78%, SQL 70%, ETL/ELT 58%, CI/CD 48%, data quality 45% of vacancies (last 4 weeks). Rising/falling: **TBD**, needs ≥ 20 vacancies in both 4-week windows |
-| Q2 | Which skills go together? | Grafana + Prometheus (lift 11.3), LangChain + OpenAI API (9.7), Flink + Iceberg (9.4), ≥ 5 joint postings each |
-| Q3 | What salaries are offered? | Only 11 vacancies state one: median USD 4,000/month (p25 915, p75 8,217). Per-seniority cells are suppressed below n = 5 |
-| Q4 | How many vacancies are open to juniors? | 4.1% overall: Ukraine 1.4%, EU-remote 10.7% |
-| Q5 | How common are AI skills in DE vacancies? | 49.6% ask for at least one (LLM, AI agents, RAG, MCP …); the source mix leans to AI/ML categories, so this overstates it |
-| Q6 | Free-text questions, answered only from retrieved vacancies | "Which skills are most in demand for data engineers in Ukraine?" → SQL 80%, Python 79%, ETL/ELT 61% of 75 matching vacancies, with 5 cited postings (screenshot below) |
+| Q1 | Which skills are most in demand? | Python 78%, SQL 68%, ETL/ELT 54%, CI/CD 46%, data quality 40% of vacancies (last 4 weeks). Rising and falling skills appear once both 4-week windows hold ≥ 20 vacancies |
+| Q2 | Which skills go together? | Java + Scala (lift 15.2), Grafana + Prometheus (13.3), Hudi + Iceberg (11.2), LangChain + OpenAI API (11.0), ≥ 5 joint postings each |
+| Q3 | What salaries are offered? | Only 16 vacancies state one: median USD 4,300/month (p25 1,513, p75 7,161). Cells below n = 5 are suppressed |
+| Q4 | How many vacancies are open to juniors? | 5 of 147 (3.4%): Ukraine 2 of 87, EU-remote 3 of 60 |
+| Q5 | How common are AI skills in DE vacancies? | 48% ask for at least one (LLM, AI agents, RAG, MCP …); the source mix leans to AI/ML categories, so this overstates it |
+| Q6 | Free-text questions, answered only from retrieved vacancies | Every answer links its vacancies `[n]` or the aggregate `[S1]`; [try it](https://serdev43-ai.github.io/jobpulse/#ask) |
 
 <img src="docs/img/ui-ask.png" alt="Ask page: answer with [S1] statistics and numbered vacancy citations" width="720">
 
@@ -122,15 +122,19 @@ All numbers measured, dates in [docs/evaluation.md](docs/evaluation.md). Labels 
 AI model, not by a person, and are marked `labeled_by: "assistant"`; the owner
 has not reviewed them yet.
 
-**Extraction**, 50 labelled vacancies, keyword rules baseline (no LLM):
+**Extraction: keyword rules or a local LLM?** 50 labelled vacancies:
 
-| prompt | seniority | English | remote | salary ±10% | skills P / R / F1 |
-|---|---|---|---|---|---|
-| rules_v1 (default) | 96% | 82% | 82% | 80% | 87% / 80% / 83% |
-| rules_v2 | 96% | 88% | 82% | 98% | 87% / 80% / 83% |
+| extractor | seniority | English | remote | domain | salary ±10% | taxonomy skills P / R / F1 | per vacancy |
+|---|---|---|---|---|---|---|---|
+| **rules_v1 (default)** | **96%** | **82%** | **82%** | 24% | 80% | 87% / 91% / **89%** | 19 ms |
+| qwen2.5:7b, extract_v1 | 69% | 69% | 78% | 57% | **92%** | 93% / 70% / 80% | 12.9 s |
+| qwen2.5:7b, extract_v2 | 71% | 71% | 80% | **65%** | 96%* | 94% / 71% / 81% | 13.9 s |
 
-v2 was written after reading v1's mistakes on the same 50 items, so its gain is optimistic and it
-is not the default. LLM rows (qwen2.5:7b, llama3.1:8b): **TBD**, Ollama not run yet.
+The LLM returned schema-valid JSON on every one of 200 calls, and it understands the business
+domain far better. It also guesses levels the text does not state, so **the rules stayed the
+default** and the marts are built from them. Per-field routing is the next experiment.
+<sub>* v2 prompts (also `rules_v2`: salary 98%, English 88%) were written after reading mistakes on
+these same 50 items, so their gain is optimistic.</sub>
 
 **Retrieval**, top 10 distinct vacancies:
 
@@ -145,7 +149,21 @@ is not the default. LLM rows (qwen2.5:7b, llama3.1:8b): **TBD**, Ollama not run 
 
 Hybrid wins when a question names tools; vector alone wins on paraphrases. A query router or
 weighted fusion is the next experiment. A 60-vacancy fixture gates CI (thresholds in
-`evaluation/thresholds.yaml`). LLM-judged answer metrics: **TBD** (no judge model configured).
+`evaluation/thresholds.yaml`).
+
+**RAG answers** from `qwen2.5:7b`, scored by deterministic checks, no LLM judge:
+
+| questions | prompt | answered | grounded | cited vacancies relevant | right language |
+|---|---|---|---|---|---|
+| 28 golden | answer_v1 | 44% | 62% | 73% | 38% |
+| | **answer_v2** | **85%** | **100%** | **85%** | **87%** |
+| 20 held-out | answer_v1 | 56% | 82% | 36% | 45% |
+| | **answer_v2** | **78%** | **100%** | **70%** | **71%** |
+
+On 10 questions about statistics the model was right only 5 times: it wrote "Python (64%)" where
+64 was the count and the share was 80%. `ask()` now verifies every percentage against the marts
+and falls back to a deterministic template. The demo shows template answers, not model output.
+
 
 ## Failure drills
 
@@ -164,16 +182,15 @@ and a blue/green embedding-model switch. [docs/runbook.md](docs/runbook.md).
 
 ## Trade-offs and limitations
 
-- **Small sample.** ~100 vacancies over a few weeks: shares are indicative, trends are TBD
-  until about two months of daily collection.
-- **No LLM yet.** Fields come from keyword rules (good on seniority and salary, weak on domain:
-  24–34%). The LLM path is built and tested with a fake provider; real-model numbers are TBD.
+- **Small sample.** 147 vacancies over a few weeks: shares are indicative, and trends need about
+  two months of daily collection.
+- **The default marts use keyword rules**, not the LLM: better on most fields, weak on domain (24%).
 - **Assistant-made labels.** One annotator who also wrote the rules; owner review pending
   (`make label`).
 - **Source mix** leans to AI/ML categories, inflating Q5.
 - **Single machine.** Postgres, Dagster and the API share one Docker host; the API with bge-m3
   needs ~2.5 GB, and self-hosted Langfuse ~3 GB (not started here for memory reasons).
-- **Salaries** in 11 of 113 vacancies; most cells are suppressed by design.
+- **Salaries** in 16 of 147 vacancies; most cells are suppressed by design.
 
 ## Scaling and cost
 
@@ -193,11 +210,10 @@ optional Neon Free and Langfuse Hobby. Measured per-step costs and the free-tier
 
 ## Roadmap
 
-1. Run local LLMs (Ollama) and fill the extraction bake-off and LLM-judged RAG metrics.
+1. Per-field extraction routing (domain from the LLM, the rest from rules) on a held-out label set.
 2. Owner review of the 50 extraction labels and the RAG golden set.
 3. Daily collection for two months so the trend marts have both windows.
 4. Query-type routing or weighted fusion for hybrid search.
-5. Langfuse Cloud traces and a screenshot of the MCP server in a client (TBD).
 
 ## Docs
 

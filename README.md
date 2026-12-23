@@ -13,8 +13,8 @@ free-text questions with hybrid search + RAG that cites the original vacancies.
 
 <sub>Slideshow of real screenshots of the local app (2026-12-20 to 22), not a screen recording.</sub>
 
-- **Live demo:** GitHub Pages, TBD (the repository is not published yet; the workflow is ready,
-  see [Deploy](#deploy)).
+- **Live demo:** <https://serdev43-ai.github.io/jobpulse/>, a static snapshot; Search and Ask
+  replay recorded example queries (see [Deploy](#deploy)).
 - **Run it yourself:** `make setup && make up && make demo`, no account or key needed. In a
   fresh clone on 2026-12-21 the first `make up` (image build) took 4 min and `make demo` 12 s.
 

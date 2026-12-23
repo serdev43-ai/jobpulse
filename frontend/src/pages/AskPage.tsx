@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, askStream, DEMO, demoMeta, type AskResponse, type Region } from "../api/client";
 import { Card, ErrorBox, RegionSelect } from "../components";
-import { SOURCE_NAMES, splitCitations } from "../lib/format";
+import { citationLabel, SOURCE_NAMES, splitCitations } from "../lib/format";
 import { initialParam } from "../lib/route";
 
 type Done = Omit<AskResponse, "answer" | "retrieval">;
@@ -156,11 +156,8 @@ export function AskPage() {
               ))}
             </ol>
             <p className="meta small">
-              {String(done.citation_check.grounded) === "true"
-                ? "Every claim cited"
-                : "Some sentences uncited"}{" "}
-              · {done.provider} / {done.model_id} · prompt {done.prompt_version} · {done.latency_ms}{" "}
-              ms
+              {citationLabel(done.citation_check)} · {done.provider} / {done.model_id} · prompt{" "}
+              {done.prompt_version} · {done.latency_ms} ms
             </p>
           </>
         )}

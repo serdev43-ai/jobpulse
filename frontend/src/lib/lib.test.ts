@@ -1,5 +1,5 @@
 import { createSseParser, type SseMessage } from "./sse";
-import { fmtPct, fmtPp, fmtUsd, splitCitations } from "./format";
+import { citationLabel, fmtPct, fmtPp, fmtUsd, splitCitations } from "./format";
 import { hashParams, pageFromHash } from "./route";
 
 describe("createSseParser", () => {
@@ -31,6 +31,17 @@ describe("format", () => {
     expect(fmtPp(2.34)).toBe("+2.3 pp");
     expect(fmtPp(-1)).toBe("−1.0 pp");
     expect(fmtPp(0)).toBe("±0.0 pp");
+  });
+
+  it("never claims full citation when sentences lack one", () => {
+    expect(citationLabel({ grounded: true, uncited_sentences: 0 })).toBe("Every sentence cited");
+    expect(citationLabel({ grounded: true, uncited_sentences: 1 })).toBe(
+      "1 sentence without a citation",
+    );
+    expect(citationLabel({ grounded: true, uncited_sentences: 2 })).toBe(
+      "2 sentences without a citation",
+    );
+    expect(citationLabel({ grounded: false })).toBe("Citations incomplete or invalid");
   });
 
   it("splits answers into text, vacancy citations and stats markers", () => {

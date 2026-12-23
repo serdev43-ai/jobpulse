@@ -54,3 +54,11 @@ export function splitCitations(answer: string): AnswerPart[] {
   if (last < answer.length) parts.push({ kind: "text", text: answer.slice(last) });
   return parts;
 }
+
+/** What the backend's citation post-check found, in words a reader can verify in the answer. */
+export function citationLabel(check: Record<string, unknown>): string {
+  if (check.grounded !== true) return "Citations incomplete or invalid";
+  const uncited = Number(check.uncited_sentences ?? 0);
+  if (uncited === 0) return "Every sentence cited";
+  return `${uncited} ${uncited === 1 ? "sentence" : "sentences"} without a citation`;
+}

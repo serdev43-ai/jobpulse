@@ -12,6 +12,8 @@ const TrendsPage = lazy(() =>
   import("./pages/TrendsPage").then((m) => ({ default: m.TrendsPage })),
 );
 
+const REPO_URL = "https://github.com/serdev43-ai/jobpulse";
+
 const TITLES: Record<Page, string> = {
   trends: "Trends",
   salaries: "Salaries",
@@ -35,6 +37,9 @@ export function App() {
               {TITLES[p]}
             </a>
           ))}
+          <a className="repo-link" href={REPO_URL}>
+            Code on GitHub
+          </a>
         </nav>
       </header>
       {DEMO && (

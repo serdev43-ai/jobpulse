@@ -27,6 +27,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Serving: FastAPI (search, trends, co-occurrence, salaries, junior and AI shares, `/ask` with SSE) on a read-only role with rate-limited `/ask`; MCP server with four read-only tools; ADR 0008.
 - UI: React + TypeScript dashboard (trends, salaries, search, ask) typed from `openapi.json`, demo mode from a static snapshot, deep links, Docker image and compose profile `app`.
 - Demo and deploy: `make demo` from the committed fixture, `make demo-publish` to a Neon copy, Terraform for Neon and GitHub secrets, GitHub Pages workflow, frontend checks in CI.
+- UI: the header links to the source code on GitHub.
 - Docs: architecture overview, scaling to 100x, free-tier limits, final README with findings and evaluation.
 - Evaluation: first real LLM runs (`qwen2.5:7b-instruct` in Ollama): extraction accuracy next to the rules, a skills score limited to the taxonomy, a verbatim check of evidence quotes, `--labelled` extraction trials.
 - Evaluation: `make eval-answers`, deterministic RAG answer checks on 28 development, 20 held-out and 10 statistics questions, resumable, embedding model unloaded before the LLM loads.

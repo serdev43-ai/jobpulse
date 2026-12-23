@@ -4,7 +4,7 @@
 
 For every (prompt_version, model_id) with ok extractions of the labelled vacancies it reports
 per-field accuracy, salary exact / ±10% match and skills micro precision/recall/F1 after
-taxonomy normalisation. Writes evaluation/reports/extraction_<date>.json and the markdown
+taxonomy normalisation, over all phrases and over taxonomy skills only. Writes evaluation/reports/extraction_<date>.json and the markdown
 table between the EXTRACTION markers in docs/evaluation.md. Without confirmed labels it reports
 nothing (no made-up numbers).
 """
@@ -18,10 +18,17 @@ from pathlib import Path
 from typing import Any
 
 import psycopg
+from psycopg.rows import dict_row
 
 from jobpulse.config import get_settings
-from jobpulse.evaluation.extraction_metrics import CATEGORICAL_FIELDS, score_pairs
+from jobpulse.evaluation.extraction_metrics import (
+    CATEGORICAL_FIELDS,
+    RAW_PREFIX,
+    quote_check,
+    score_pairs,
+)
 from jobpulse.evaluation.labels import gold, read_labels
+from jobpulse.extraction.extractor import vacancy_text
 from jobpulse.extraction.taxonomy import Taxonomy, load_taxonomy
 
 REPORTS = Path("evaluation/reports")
@@ -31,7 +38,25 @@ START, END = "<!-- EXTRACTION:START -->", "<!-- EXTRACTION:END -->"
 
 def _skill_ids(tax: Taxonomy, skills: list[str]) -> set[str]:
     # Unmapped skills count by their normalised text so they still match each other.
-    return {tax.match(s).skill_id or f"raw:{s.strip().lower()}" for s in skills}
+    return {tax.match(s).skill_id or f"{RAW_PREFIX}{s.strip().lower()}" for s in skills}
+
+
+def evidence_quotes(conn: psycopg.Connection[Any]) -> dict[str, dict[str, int]]:
+    """Per LLM and prompt, over every extracted vacancy: how many evidence quotes are verbatim."""
+    out: dict[str, dict[str, int]] = {}
+    with conn.cursor(row_factory=dict_row) as cur:
+        cur.execute(
+            """SELECT v.*, e.payload, e.model_id, e.prompt_version
+               FROM core.extractions e JOIN core.vacancies v USING (vacancy_id, content_hash)
+               WHERE e.status = 'ok' AND e.provider <> 'rules'"""
+        )
+        for r in cur:
+            text = f"{r['title']} {r['company'] or ''} {vacancy_text(r)}"
+            found, given = quote_check(r["payload"].get("evidence", {}), text)
+            row = out.setdefault(f"{r['model_id']} | {r['prompt_version']}", {"found": 0, "n": 0})
+            row["found"] += found
+            row["n"] += given
+    return dict(sorted(out.items()))
 
 
 def evaluate(database_url: str | None = None) -> dict[str, Any]:
@@ -49,6 +74,7 @@ def evaluate(database_url: str | None = None) -> dict[str, Any]:
                  AND (vacancy_id, content_hash) IN (SELECT * FROM unnest(%s::text[], %s::text[]))""",
             ([k[0] for k in by_key], [k[1] for k in by_key]),
         ).fetchall()
+        evidence = evidence_quotes(conn)
     for vid, ch, pv, model, payload in rows:
         ref = by_key[(vid, ch)]
         groups[f"{model} | {pv}"].append(
@@ -63,6 +89,7 @@ def evaluate(database_url: str | None = None) -> dict[str, Any]:
         "n_labels": len(labels),
         "labeled_by": dict(Counter(i["labeled_by"] for i in labels)),
         "results": {k: score_pairs(v) for k, v in sorted(groups.items())},
+        "evidence_quotes": evidence,
     }
 
 
@@ -82,15 +109,22 @@ def to_markdown(report: dict[str, Any]) -> str:
         "skills P",
         "skills R",
         "skills F1",
+        "taxonomy skills P / R / F1",
     ]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for key, r in report["results"].items():
         acc = r["accuracy"]
-        sk = r["skills"]
+        sk, tx = r["skills"], r["skills_taxonomy"]
         cells = [key.replace("|", "\\|"), str(r["n"]), *(_pct(acc[f]) for f in CATEGORICAL_FIELDS),
                  _pct(r["salary_exact"]), _pct(r["salary_within_10pct"]),
-                 _pct(sk["precision"]), _pct(sk["recall"]), _pct(sk["f1"])]  # fmt: skip
+                 _pct(sk["precision"]), _pct(sk["recall"]), _pct(sk["f1"]),
+                 f"{_pct(tx['precision'])} / {_pct(tx['recall'])} / {_pct(tx['f1'])}"]  # fmt: skip
         lines.append("| " + " | ".join(cells) + " |")
+    for key, q in report.get("evidence_quotes", {}).items():
+        lines.append(
+            f"\nEvidence quotes found word for word in the vacancy, {key}: "
+            f"{q['found']} of {q['n']} ({_pct(q['found'] / q['n'] if q['n'] else None)})."
+        )
     who = ", ".join(f"{k}: {v}" for k, v in sorted(report.get("labeled_by", {}).items()))
     lines.append(
         f"\nLabelled vacancies: {report['n_labels']} ({who}). Generated {report['generated_at']}."

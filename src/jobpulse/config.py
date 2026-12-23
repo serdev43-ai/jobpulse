@@ -59,7 +59,7 @@ class Settings(BaseSettings):
     max_chunks_per_vacancy: int = Field(default=2, ge=1, le=10)
     hnsw_ef_search: int = Field(default=80, ge=10, le=1000)
     rag_top_k: int = Field(default=8, ge=1, le=20)
-    answer_prompt: str = Field(default="answer_v1", description="RAG answer prompt file stem.")
+    answer_prompt: str = Field(default="answer_v2", description="RAG answer prompt file stem.")
 
     # --- observability (optional) ------------------------------------------------------
     # --- API / MCP serving ---
@@ -99,7 +99,7 @@ class Settings(BaseSettings):
     telegram_chat_id: str | None = None
 
     # --- ingestion ---------------------------------------------------------------------
-    user_agent: str = "jobpulse-portfolio/0.1 (+https://github.com/jobpulse-portfolio)"
+    user_agent: str = "jobpulse-portfolio/0.1 (+https://github.com/serdev43-ai/jobpulse)"
     rate_limit_rps: float = Field(default=0.5, gt=0, description="Requests per second per host.")
     http_timeout_s: float = 30.0
     http_backoff_s: float = Field(

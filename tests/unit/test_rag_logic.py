@@ -2,9 +2,11 @@ from datetime import UTC, date, datetime
 
 import pytest
 
+from jobpulse.extraction.prompts import load_prompt
 from jobpulse.retrieval.fulltext import query_terms, tsquery_text
 from jobpulse.retrieval.rag import (
     NOT_ENOUGH,
+    PROMPT_PACKAGE,
     SkillCount,
     Source,
     Stats,
@@ -12,6 +14,8 @@ from jobpulse.retrieval.rag import (
     detect_language,
     detect_scope,
     extractive_answer,
+    render_messages,
+    statistic_errors,
     wants_statistics,
 )
 
@@ -113,3 +117,35 @@ def test_extractive_answer_not_enough_data_in_question_language() -> None:
 def test_snippet_is_capped_at_300_chars() -> None:
     src = _source(1, "word " * 400)
     assert len(src.citation()["snippet"]) <= 300
+
+
+@pytest.mark.parametrize(
+    ("question", "lang", "name"),
+    [("Who needs dbt?", "en", "English"), ("Кому потрібен dbt і Airflow?", "uk", "Ukrainian")],
+)
+def test_answer_v2_fixes_language_and_refusal_in_code(question: str, lang: str, name: str) -> None:
+    prompt = load_prompt("answer_v2", PROMPT_PACKAGE)
+    system, user = (
+        m["content"] for m in render_messages(prompt, question, [_source(1, "dbt")], None)
+    )
+    assert f"Write in {name} only" in system
+    assert NOT_ENOUGH[lang] in system
+    assert question in user
+    assert "[1] Data Engineer 1" in user
+    assert "{" not in system + user
+
+
+@pytest.mark.parametrize(
+    ("answer", "errors"),
+    [
+        ("Python is in 67% of matching vacancies and SQL in 33% [S1].", []),
+        ("Python (2 vacancies, 67 %), SQL 33% [S1].", []),
+        ("Python (64% of matching vacancies) leads [S1].", ["64%", "Python 64%"]),
+        ("SQL (67%) and Python (33%) [S1].", ["Python 33%", "SQL 67%"]),
+        ("One vacancy offers 100% remote work [1].", []),
+        ("- Data Engineer (Python) - 100% Remote: Spark [1]", []),
+        ("Python and SQL are the most frequent skills [S1].", []),
+    ],
+)
+def test_statistic_errors(answer: str, errors: list[str]) -> None:
+    assert sorted(statistic_errors(answer, _stats(), "Remote 100%")) == errors

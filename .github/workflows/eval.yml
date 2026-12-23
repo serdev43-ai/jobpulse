@@ -53,7 +53,7 @@ jobs:
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "LLM-judged metrics skipped: GEMINI_API_KEY secret is not set." | tee -a eval-summary.md
           else
-            echo "LLM-judged metrics: not implemented yet (TBD, see docs/evaluation.md)." | tee -a eval-summary.md
+            echo "LLM answers are evaluated locally (make eval-answers), see docs/evaluation.md." | tee -a eval-summary.md
           fi
       - uses: actions/upload-artifact@v5
         if: always()

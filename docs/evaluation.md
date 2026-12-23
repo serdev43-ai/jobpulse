@@ -7,16 +7,44 @@ Real numbers only. Anything not measured yet is marked TBD.
 Golden set: `evaluation/golden/extraction_labels.jsonl` — a stratified sample (source × language × has-salary) of canonical vacancies. **Who labelled:** all 50 items currently carry `labeled_by: "assistant"`: an AI model, not a person, read each redacted text and filled every field without looking at extractor output. That is a real annotation, but a single annotator who also wrote the extractor rules, so treat the numbers as indicative until the owner reviews them with `make label` (each reviewed item becomes `labeled_by: "human"`; the report counts both). Metrics: per-field accuracy, salary exact / within ±10%, skills micro precision / recall / F1 after taxonomy normalisation. Produced by `make eval-extraction`.
 
 <!-- EXTRACTION:START -->
-| model \| prompt | n | seniority | english_level | remote_policy | domain | salary_currency | salary exact | salary ±10% | skills P | skills R | skills F1 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| rules-baseline \| rules_v1 | 50 | 96% | 82% | 82% | 24% | 80% | 80% | 80% | 87% | 80% | 83% |
-| rules-baseline \| rules_v2 | 50 | 96% | 88% | 82% | 34% | 98% | 98% | 98% | 87% | 80% | 83% |
+| model \| prompt | n | seniority | english_level | remote_policy | domain | salary_currency | salary exact | salary ±10% | skills P | skills R | skills F1 | taxonomy skills P / R / F1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| qwen2.5:7b-instruct \| extract_v1@0ff6213e9e | 49 | 69% | 69% | 78% | 57% | 92% | 92% | 92% | 61% | 69% | 65% | 93% / 70% / 80% |
+| qwen2.5:7b-instruct \| extract_v2@a0aee2499b | 49 | 71% | 71% | 80% | 65% | 96% | 96% | 96% | 62% | 70% | 66% | 94% / 71% / 81% |
+| rules-baseline \| rules_v1 | 50 | 96% | 82% | 82% | 24% | 80% | 80% | 80% | 87% | 80% | 83% | 87% / 91% / 89% |
+| rules-baseline \| rules_v2 | 50 | 96% | 88% | 82% | 34% | 98% | 98% | 98% | 87% | 80% | 83% | 87% / 91% / 89% |
 
-Labelled vacancies: 50 (assistant: 50). Generated 2026-12-20T12:20:41+00:00.
+Evidence quotes found word for word in the vacancy, qwen2.5:7b-instruct | extract_v1@0ff6213e9e: 658 of 722 (91%).
+
+Evidence quotes found word for word in the vacancy, qwen2.5:7b-instruct | extract_v2@a0aee2499b: 209 of 233 (90%).
+
+Labelled vacancies: 50 (assistant: 50). Generated 2026-12-23T11:54:47+00:00.
 Assistant labels were written by an AI model from the redacted text, without looking at extractor output; they are not yet reviewed by the owner.
 <!-- EXTRACTION:END -->
 
-Baselines to compare: `rules-baseline | rules_v1` (keyword rules, no LLM) vs local LLMs (`qwen2.5:7b-instruct`, `llama3.1:8b`) on `extract_v1`. LLM rows: **TBD** (the project runs without an LLM so far; `make bakeoff` once Ollama is set up).
+### Rules or a local LLM?
+
+`qwen2.5:7b-instruct` (Q4, Ollama, temperature 0) ran on 2026-12-23 over all 147 canonical
+vacancies with `extract_v1` and over the labelled ones with `extract_v2`. One labelled text has
+changed since labelling, so the LLM rows have n = 49.
+
+- **Format is solved, accuracy is not.** All 200 completed calls returned schema-valid JSON on the
+  first attempt (structured outputs plus Pydantic); no repair turn was needed.
+- **The LLM is better at meaning:** business domain 57-65% vs 24-34% for keywords, and salary with
+  the plain v1 prompt (92% vs 80%).
+- **The rules are better at conventions:** seniority 96% vs 69-71%, English level 82-88% vs 69-71%.
+  The usual LLM error is guessing where the text gives no level ("3+ years of experience" →
+  senior, "English is a must" → fluent) although the prompt says to answer "unknown".
+- **Evidence quotes catch made-up support:** 91% of the quotes the model gives (658 of 722, v1) are
+  word for word in the vacancy. Most misses are skill lists stitched from several sentences; one
+  "Fluent English" quote was copied from the prompt's own example, not from the vacancy.
+- **Skills:** the strict score punishes the LLM for free phrases ("CI/CD pipelines", "ETL/ELT
+  processes") that the taxonomy does not know. On taxonomy skills, the only ones that reach the
+  marts, it is more precise (93-94% vs 87%) but misses more (recall 70-71% vs 91%).
+- **Decision:** rules stay the default for the marts (ADR 0004). The obvious next step is per-field
+  routing, domain from the LLM and the rest from rules; it needs a held-out set first.
+- **Bias to keep in mind:** the assistant wrote both the rules and the labels, which favours the
+  rules on ambiguous cases.
 
 ### Prompt change v1 → v2 (drill g on real data)
 
@@ -152,9 +180,54 @@ Reading it:
 
 ## RAG answers
 
-- Citation post-check on every answer (`citation_check` in the output): invalid `[n]` / `[S1]`
-  are stripped and reported; `grounded` = no invalid and at least one valid citation.
-- LLM-judged metrics (faithfulness, answer relevancy, context precision / recall): **TBD** — no
-  LLM is running locally yet and no judge key is configured; the CI step prints "skipped".
-- Current answerer without an LLM: `extractive_v1` (template over `[S1]` + best-matching
-  sentences), labelled as such.
+`make eval-answers` sends every question through the production `ask()` path and scores the
+answers with deterministic checks (definitions in `src/jobpulse/evaluation/answer_eval.py`):
+
+- *answered*: not refused, among questions whose retrieved context holds a relevant vacancy;
+- *grounded*: at least one valid citation and no invented `[n]` (these are stripped and counted);
+- *sentences cited*, *cited relevant*;
+- *right company*: a list line that names a company cites a vacancy of that company;
+- *statistics right*: questions with an `[S1]` block that were not refused and quote no wrong
+  percentage (an answer without any percentage passes);
+- *same language*: a script-level check.
+
+Three question sets: `golden` (used while writing `answer_v2`), `heldout` (not looked at while
+writing it) and `stats` (10 questions the marts answer, added after the finding below).
+
+<!-- ANSWERS:START -->
+| questions | answerer | answered | grounded | invented [n] | sentences cited | cited relevant | right company | statistics right | same language | median latency |
+|---|---|---|---|---|---|---|---|---|---|---|
+| golden (28) | extractive_v1 | 100% of 27 | 100% | 0 | 100% | 63% | 100% of 104 | 2 of 2 | 96% | 0.0 s |
+| golden (28) | qwen2.5:7b-instruct, answer_v1@071218c83b | 44% of 27 | 62% | 1 | 35% | 73% | 100% of 14 | 1 of 2 | 38% | 6.0 s |
+| golden (28) | qwen2.5:7b-instruct, answer_v2@4e1c156f52 | 85% of 27 | 100% | 0 | 97% | 85% | 100% of 39 | 1 of 2 | 87% | 8.9 s |
+| heldout (20) | extractive_v1 | 100% of 18 | 100% | 0 | 100% | 36% | 100% of 69 | 0 of 0 | 75% | 0.0 s |
+| heldout (20) | qwen2.5:7b-instruct, answer_v1@071218c83b | 56% of 18 | 82% | 0 | 58% | 36% | 71% of 7 | 0 of 0 | 45% | 9.4 s |
+| heldout (20) | qwen2.5:7b-instruct, answer_v2@4e1c156f52 | 78% of 18 | 100% | 0 | 100% | 70% | 100% of 20 | 0 of 0 | 71% | 8.8 s |
+| stats (10) | extractive_v1 | n/a of 0 | 100% | 0 | 100% | n/a | 100% of 39 | 10 of 10 | 90% | 0.0 s |
+| stats (10) | qwen2.5:7b-instruct, answer_v1@071218c83b | n/a of 0 | 100% | 0 | 93% | n/a | n/a of 0 | 9 of 10 | 40% | 9.2 s |
+| stats (10) | qwen2.5:7b-instruct, answer_v2@4e1c156f52 | n/a of 0 | 100% | 0 | 85% | n/a | 100% of 12 | 5 of 10 | 100% | 10.5 s |
+
+147 vacancies indexed. Generated 2026-12-23T12:57:12+00:00.
+<!-- ANSWERS:END -->
+
+**What it shows**
+
+- `answer_v1` was not usable with a 7B model: it refused more than half of the answerable golden
+  questions and answered most of the others in the wrong language. Naming the language and the
+  refusal condition in code (`answer_v2`) raised answered from 44% to 85%, and on the held-out set
+  from 56% to 78%. The held-out gain is smaller, as expected; it is the number to trust.
+- **The old number check missed a real error.** "Numbers in context" was 100% for the model, yet a
+  demo answer said "Python (64%)": 64 was the count, the share was 80%. The number was in the
+  context, only its meaning was wrong. On the 10 statistics questions `answer_v2` got 5 right: four
+  mixed up counts and shares and one was refused. `answer_v1` scores 9 mostly because it rarely
+  quotes a percentage.
+- So `ask()` now checks percentages against `[S1]` and replaces a wrong or refused answer with the
+  deterministic template. The table scores the model **without** that guard.
+- The template (`extractive_v1`) never misquotes, but it cites off-topic examples more often
+  (cited relevant 36% held-out vs 70% for the model). Public demo answers use the template.
+- `cited relevant` on the held-out set is a lower bound: its ids were judged on an older snapshot.
+
+**What it does not show.** No check here proves that a cited sentence says what its source says.
+One exported answer listed a vacancy of one company under another company's name; that is why
+*right company* exists, and it covers only that kind of error. There is no LLM judge on purpose: a
+7B model grading its own answers is weak evidence, and a stronger one is a paid API.

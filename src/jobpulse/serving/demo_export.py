@@ -26,7 +26,7 @@ import psycopg
 
 from jobpulse.clean.pii import redact
 from jobpulse.config import Settings, get_settings
-from jobpulse.embeddings.embedder import Embedder, build_embedder
+from jobpulse.embeddings.embedder import Embedder, build_embedder, precompute_queries
 from jobpulse.logging import configure_logging, get_logger
 from jobpulse.retrieval.filters import Filters
 from jobpulse.retrieval.rag import ask
@@ -152,8 +152,9 @@ def main() -> None:
     args = parser.parse_args()
     s = get_settings()
     configure_logging(s.log_level, json=s.log_json)
-    embedder = build_embedder(
-        s.embed_provider, s.embed_model, s.embed_cache_dir, s.embed_batch_size
+    embedder = precompute_queries(
+        build_embedder(s.embed_provider, s.embed_model, s.embed_cache_dir, s.embed_batch_size),
+        [*SEARCH_EXAMPLES, *ASK_EXAMPLES],
     )
     export_demo(s, embedder, args.out)
 

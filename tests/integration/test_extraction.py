@@ -128,3 +128,16 @@ def test_new_prompt_or_model_writes_new_rows(clean_db: str, test_settings: Setti
             "SELECT model_id, count(*) FROM core.extractions GROUP BY 1 ORDER BY 1"
         ).fetchall()
     assert rows == [("m1", n), ("m2", n)]
+
+
+def test_vacancy_ids_limit_the_run(clean_db: str, test_settings: Settings) -> None:
+    """`--labelled` trials must not touch vacancies outside the golden set."""
+    _ingest_all(test_settings)
+    with psycopg.connect(clean_db) as conn:
+        row = conn.execute(
+            "SELECT vacancy_id FROM core.vacancies WHERE is_canonical ORDER BY 1 LIMIT 1"
+        ).fetchone()
+    assert row is not None
+    p = FakeProvider(_good)
+    stats = asyncio.run(run_extraction(settings=test_settings, provider=p, vacancy_ids=[row[0]]))
+    assert (stats.selected, stats.ok, len(p.calls)) == (1, 1, 1)

@@ -218,6 +218,14 @@ class PrecomputedEmbedder:
         return self.embed(texts)
 
 
+def precompute_queries(model: Embedder, queries: list[str]) -> PrecomputedEmbedder:
+    """Embed a known list of queries up front so the caller can drop the 2.3 GB model before an
+    LLM loads: both together do not fit next to other work on a 24 GB laptop."""
+    vectors = model.embed_query(queries)
+    by_key = {text_key(q): v for q, v in zip(queries, vectors, strict=True)}
+    return PrecomputedEmbedder(model.model_id, by_key)
+
+
 def _threads() -> int | None:
     return int(os.environ.get("EMBED_THREADS", "0")) or None
 

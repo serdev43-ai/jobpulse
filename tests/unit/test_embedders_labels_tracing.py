@@ -119,6 +119,7 @@ def test_markdown_says_who_labelled() -> None:
         "salary_exact": 1.0,
         "salary_within_10pct": 1.0,
         "skills": {"precision": 1.0, "recall": 0.5, "f1": 0.667},
+        "skills_taxonomy": {"precision": 1.0, "recall": 1.0, "f1": 1.0},
     }
     md = to_markdown(
         {

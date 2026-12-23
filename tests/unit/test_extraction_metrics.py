@@ -1,6 +1,6 @@
 import pytest
 
-from jobpulse.evaluation.extraction_metrics import score_pairs
+from jobpulse.evaluation.extraction_metrics import quote_check, score_pairs
 
 pytestmark = pytest.mark.unit
 
@@ -37,3 +37,20 @@ def test_null_salaries_match() -> None:
     assert r["salary_exact"] == 1.0
     assert r["salary_within_10pct"] == 1.0
     assert r["skills"]["f1"] is None
+
+
+def test_phrases_outside_the_taxonomy_only_affect_the_strict_skills_score() -> None:
+    gold = {"salary_min": None, "salary_max": None}
+    r = score_pairs([(dict(gold), gold, {"python", "raw:ci/cd pipelines"}, {"python"})])
+    assert r["skills"]["precision"] == 0.5
+    assert r["skills_taxonomy"]["precision"] == 1.0
+
+
+def test_quote_check_ignores_placeholders_and_catches_invented_quotes() -> None:
+    text = "Senior Data Engineer. English: B2 or higher; remote."
+    evidence = {
+        "seniority": "senior data engineer",
+        "english_level": "Fluent English",
+        "salary": "not specified",
+    }
+    assert quote_check(evidence, text) == (1, 2)

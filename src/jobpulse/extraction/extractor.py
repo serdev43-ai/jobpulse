@@ -30,6 +30,7 @@ from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
 from jobpulse.config import Settings, get_settings
+from jobpulse.evaluation.labels import read_labels
 from jobpulse.extraction.prompts import Prompt, load_prompt
 from jobpulse.extraction.providers.base import LLMError, LLMProvider, LLMResult, Message
 from jobpulse.extraction.schema import VacancyExtractionV1, json_schema
@@ -248,6 +249,7 @@ WHERE v.archived_at IS NULL
   AND (%(all)s OR v.is_canonical)
   AND (%(since)s::timestamptz IS NULL OR v.published_at >= %(since)s)
   AND (%(until)s::timestamptz IS NULL OR v.published_at < %(until)s)
+  AND (%(ids)s::text[] IS NULL OR v.vacancy_id = ANY(%(ids)s))
 ORDER BY v.published_at DESC, v.vacancy_id
 """
 
@@ -387,6 +389,7 @@ async def run_extraction(
     retry_invalid: bool = False,
     since: datetime | None = None,
     until: datetime | None = None,
+    vacancy_ids: list[str] | None = None,
     database_url: str | None = None,
 ) -> ExtractionStats:
     settings = settings or get_settings()
@@ -407,7 +410,7 @@ async def run_extraction(
                 cur.execute(
                     SELECT_VACANCIES,
                     {"pv": pv, "model": provider.model_id, "all": include_duplicates,
-                     "since": since, "until": until},
+                     "since": since, "until": until, "ids": vacancy_ids},
                 )  # fmt: skip
                 candidates = cur.fetchall()
             todo: list[VacancyInput] = []
@@ -484,6 +487,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--model", help="model id for the provider, e.g. qwen2.5:7b-instruct")
     parser.add_argument("--all", action="store_true", help="also extract non-canonical duplicates")
     parser.add_argument("--retry-invalid", action="store_true")
+    parser.add_argument(
+        "--labelled", action="store_true", help="only the golden set: a cheap prompt/model trial"
+    )
     parser.add_argument("--since", type=lambda s: datetime.fromisoformat(s).replace(tzinfo=UTC))
     parser.add_argument("--until", type=lambda s: datetime.fromisoformat(s).replace(tzinfo=UTC))
     args = parser.parse_args(argv)
@@ -501,10 +507,12 @@ def main(argv: list[str] | None = None) -> None:
             settings=settings,
             prompt_name=args.prompt if args.prompt not in (None, "current") else None,
             limit=args.limit,
-            include_duplicates=args.all,
+            include_duplicates=args.all
+            or args.labelled,  # a labelled item may lose canonical status
             retry_invalid=args.retry_invalid,
             since=args.since,
             until=args.until,
+            vacancy_ids=[i["vacancy_id"] for i in read_labels()] if args.labelled else None,
         )
     )
 

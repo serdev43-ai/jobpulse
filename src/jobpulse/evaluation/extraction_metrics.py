@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -37,14 +38,33 @@ def _within(a: float | None, b: float | None, tol: float) -> bool:
     return abs(a - b) <= tol * max(abs(b), 1)
 
 
+RAW_PREFIX = "raw:"  # skills the taxonomy does not know, compared as normalised text
+
+
+def _count(prf: PRF, pred: set[str], gold: set[str]) -> None:
+    prf.tp += len(pred & gold)
+    prf.fp += len(pred - gold)
+    prf.fn += len(gold - pred)
+
+
+def _prf(prf: PRF) -> dict[str, float | None]:
+    return {"precision": prf.precision, "recall": prf.recall, "f1": prf.f1,
+            "tp": prf.tp, "fp": prf.fp, "fn": prf.fn}  # fmt: skip
+
+
 def score_pairs(
     pairs: Iterable[tuple[Mapping[str, Any], Mapping[str, Any], set[str], set[str]]],
 ) -> dict[str, Any]:
-    """pairs: (predicted payload, gold label, predicted skill_ids, gold skill_ids)."""
+    """pairs: (predicted payload, gold label, predicted skill_ids, gold skill_ids).
+
+    Skills are scored twice: `skills` counts every phrase, `skills_taxonomy` only the ones the
+    taxonomy maps. The marts are built from mapped skills only, so a free-text phrase such as
+    "CI/CD pipelines" costs precision in the first number but never reaches a chart.
+    """
     n = 0
     correct = dict.fromkeys(CATEGORICAL_FIELDS, 0)
     salary_exact = salary_10 = 0
-    skills = PRF()
+    skills, mapped = PRF(), PRF()
     for pred, gold, pred_skills, gold_skills in pairs:
         n += 1
         for f in CATEGORICAL_FIELDS:
@@ -53,9 +73,12 @@ def score_pairs(
         lo_g, hi_g = gold.get("salary_min"), gold.get("salary_max")
         salary_exact += int(lo_p == lo_g and hi_p == hi_g)
         salary_10 += int(_within(lo_p, lo_g, 0.10) and _within(hi_p, hi_g, 0.10))
-        skills.tp += len(pred_skills & gold_skills)
-        skills.fp += len(pred_skills - gold_skills)
-        skills.fn += len(gold_skills - pred_skills)
+        _count(skills, pred_skills, gold_skills)
+        _count(
+            mapped,
+            {s for s in pred_skills if not s.startswith(RAW_PREFIX)},
+            {s for s in gold_skills if not s.startswith(RAW_PREFIX)},
+        )
     if n == 0:
         return {"n": 0}
     return {
@@ -63,6 +86,22 @@ def score_pairs(
         "accuracy": {f: correct[f] / n for f in CATEGORICAL_FIELDS},
         "salary_exact": salary_exact / n,
         "salary_within_10pct": salary_10 / n,
-        "skills": {"precision": skills.precision, "recall": skills.recall, "f1": skills.f1,
-                   "tp": skills.tp, "fp": skills.fp, "fn": skills.fn},
-    }  # fmt: skip
+        "skills": _prf(skills),
+        "skills_taxonomy": _prf(mapped),
+    }
+
+
+_NO_QUOTE = {"", "unknown", "none", "null", "n a", "not specified", "not stated", "not mentioned"}
+
+
+def _words(text: str) -> str:
+    return re.sub(r"\W+", " ", text.lower()).strip()
+
+
+def quote_check(evidence: Mapping[str, str], text: str) -> tuple[int, int]:
+    """(quotes found word for word in the text, quotes given). Catches evidence the model made up,
+    stitched from several places or copied from the prompt's own examples. Quotes are stored cut
+    at 200 characters, so only their first 180 are compared."""
+    source = _words(text)
+    quotes = [q for q in map(_words, evidence.values()) if q not in _NO_QUOTE]
+    return sum(q[:180] in source for q in quotes), len(quotes)

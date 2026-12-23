@@ -67,6 +67,9 @@ eval: ## All evaluations: dev retrieval, CI fixture gate (with thresholds), extr
 	$(UV) run python -m jobpulse.evaluation.retrieval_eval --fixture --check
 	$(UV) run python -m jobpulse.evaluation.extraction_eval
 
+eval-answers: ## RAG answers, extractive vs local LLM, two prompts and three question sets (needs Ollama)
+	$(UV) run python -m jobpulse.evaluation.answer_eval
+
 embed-benchmark: ## bge-m3 vs multilingual-e5-large on 20 meaning-level queries (needs both models cached)
 	$(UV) run python -m jobpulse.evaluation.embed_benchmark
 

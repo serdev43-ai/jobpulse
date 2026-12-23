@@ -57,13 +57,19 @@ running locally yet (owner's decision for now), so the answer step must also wor
   vacancy count and top skills with shares, cited as `[S1]` with tables and window. Retrieval
   cannot count; the marts can. Small samples (< 20) are flagged, and a region-wide baseline is
   added when the seniority slice is small.
-- Prompt `answer_v1` (versioned by content hash): answer only from context, cite every claim,
-  counts only from `[S1]`, fixed "not enough data" sentence, answer in the question's language.
+- Prompt `answer_v2` (versioned by content hash): answer only from context, cite every line,
+  counts only from `[S1]`. The answer language and the exact "not enough data" sentence are filled
+  in by code. `answer_v1` left both to the model; the 7B model then refused about half the
+  answerable questions and often drifted to another language (docs/evaluation.md).
 - Post-check: citations that point at nothing are stripped and reported; `grounded = no invalid
   citations and at least one valid one`.
 - Without an LLM (`LLM_PROVIDER` not ollama/gemini) the answerer is `extractive_v1`: a template
   stating the `[S1]` numbers plus the best-matching sentence of each source. It is labelled as
   such in the output and in `core.llm_calls`; it is never presented as a model answer.
+- Statistics guard: when the marts answer the question and the model refuses, or quotes a
+  percentage the `[S1]` block does not hold, its text is dropped for that template and the reason
+  is returned in `citation_check.fallback`. Found on a real answer: "Python (64%)", where 64 was
+  the count and the share was 80%.
 - Every query embedding and answer call is logged in `core.llm_calls` (purpose embed / answer).
 
 ## Consequences

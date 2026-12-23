@@ -10,7 +10,7 @@ demand" is an aggregate over hundreds of rows — the marts compute it exactly, 
 phrases it and cites [S1] (mart name + window).
 
 Answerers:
-- LLM (LLM_PROVIDER=ollama|gemini): prompt answer_v1, temperature 0.
+- LLM (LLM_PROVIDER=ollama|gemini): prompt answer_v2, temperature 0.
 - extractive (any other provider, i.e. no LLM running): a deterministic template that states
   the [S1] numbers and quotes the best-matching sentence of each source. It is labelled
   `extractive_v1` everywhere, never presented as a model answer.
@@ -57,7 +57,11 @@ NOT_ENOUGH = {
     "ru": "Недостаточно данных в проиндексированных вакансиях.",
 }
 
+LANGUAGE_NAMES = {"en": "English", "uk": "Ukrainian", "ru": "Russian"}
+
 _CITATION = re.compile(r"\[(S\d+|\d+)\]")
+_CITED_AFTER_STOP = re.compile(r"([.!?])[ \t]*(\[(?:S\d+|\d+)\](?:[ \t]*\[(?:S\d+|\d+)\])*)")
+_PERCENT = re.compile(r"\d+(?:[.,]\d+)? ?%")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
 
 _REGION_HINTS = (
@@ -232,6 +236,21 @@ def wants_statistics(question: str) -> bool:
     return bool(_AGGREGATE_HINT.search(question))
 
 
+def is_refusal(answer: str) -> bool:
+    """The agreed "not enough data" phrase, also when the model decorates it with a citation."""
+    bare = _CITATION.sub("", answer).strip().rstrip(". ")
+    return bare in {v.rstrip(".") for v in NOT_ENOUGH.values()}
+
+
+def claim_sentences(answer: str) -> list[str]:
+    """Sentences that should carry a citation: not headings, fragments or the refusal phrase.
+
+    A citation written after the full stop ("Needs dbt. [1]") belongs to that sentence."""
+    answer = _CITED_AFTER_STOP.sub(r" \2\1", answer)
+    parts = (x.strip() for x in _SENTENCE.split(answer))
+    return [s for s in parts if len(s) >= 12 and not s.endswith(":") and not is_refusal(s)]
+
+
 def check_citations(
     answer: str, n_sources: int, stats_labels: set[str]
 ) -> tuple[str, CitationCheck]:
@@ -255,15 +274,25 @@ def check_citations(
 
     cleaned = _CITATION.sub(keep, answer)
     cleaned = re.sub(r"[ \t]+([.,;:])", r"\1", cleaned).strip()
-    not_enough = {v.rstrip(".") for v in NOT_ENOUGH.values()}
-    uncited = 0
-    for sentence in _SENTENCE.split(cleaned):
-        s = sentence.strip()
-        if len(s) < 12 or s.rstrip(".") in not_enough or s.endswith(":"):
-            continue
-        if not _CITATION.search(s):
-            uncited += 1
+    uncited = sum(1 for s in claim_sentences(cleaned) if not _CITATION.search(s))
     return cleaned, CitationCheck(sorted(valid_sources), cited_stats, invalid, uncited)
+
+
+def statistic_errors(answer: str, stats: Stats, context: str = "") -> list[str]:
+    """Percentages the [S1] block does not support: unknown ones and ones given to another skill.
+
+    Found on a real answer: "Python (64%)" where 64 was the number of vacancies and the share was
+    80%. A percentage that is quoted from a vacancy text (`context`) is fine."""
+    skills = [*stats.top_skills, *stats.baseline_top]
+    quoted = {p.replace(" ", "") for p in _PERCENT.findall(context)}
+    known = {f"{s.share:.0%}" for s in skills} | quoted
+    errors = [p for p in _PERCENT.findall(answer) if p.replace(" ", "") not in known]
+    for name in {s.skill for s in skills}:
+        shares = {f"{s.share:.0%}" for s in skills if s.skill == name} | quoted
+        said = re.search(rf"(?<!\w){re.escape(name)}(?!\w)[^,;.%\n]{{0,30}}?(\d+ ?%)", answer)
+        if said and said.group(1).replace(" ", "") not in shares:
+            errors.append(f"{name} {said.group(1)}")
+    return errors
 
 
 # --------------------------------------------------------------------------------------------
@@ -423,7 +452,7 @@ def extractive_answer(question: str, sources: list[Source], stats: Stats | None)
             continue
         seen.add(s.vacancy_id)
         sentences = [
-            x.strip()
+            x.strip().removeprefix("- ")
             for x in _SENTENCE.split(s.text)
             if len(x.strip()) > 20 and not x.strip().startswith("Role:")
         ] or [s.text]
@@ -439,12 +468,22 @@ def extractive_answer(question: str, sources: list[Source], stats: Stats | None)
 def render_messages(
     prompt: Prompt, question: str, sources: list[Source], stats: Stats | None
 ) -> list[Any]:
+    """Fill the prompt. Language and refusal phrase are decided here, not by the model: a small
+    model told to "answer in the language of the question" drifts (docs/evaluation.md)."""
+    lang = detect_language(question)
+
+    def fixed(text: str) -> str:
+        return text.replace("{language}", LANGUAGE_NAMES[lang]).replace(
+            "{refusal}", NOT_ENOUGH[lang]
+        )
+
     user = (
-        prompt.user_template.replace("{question}", question)
+        fixed(prompt.user_template)
+        .replace("{question}", question)
         .replace("{stats}", stats.render() if stats else "(none)")
         .replace("{sources}", render_sources(sources))
     )
-    return [{"role": "system", "content": prompt.system}, {"role": "user", "content": user}]
+    return [{"role": "system", "content": fixed(prompt.system)}, {"role": "user", "content": user}]
 
 
 def log_call(
@@ -494,8 +533,13 @@ def ask(
     database_url: str | None = None,
     run_id: str | None = None,
     tracer: Tracer | None = None,
+    guard_statistics: bool = True,
 ) -> Answer:
     """Retrieve → (stats) → generate → check citations; one Langfuse trace per call if enabled.
+
+    When the marts answer the question but the model refuses or misquotes them, the model's text is
+    dropped for the deterministic template (`guard_statistics`; the evaluation turns it off to
+    score the model itself).
 
     With tracing on, hybrid retrieval runs the step-by-step engine so the trace shows
     retrieve_fulltext / retrieve_vector / rrf_fuse separately; it returns the same hits as the
@@ -640,6 +684,19 @@ def ask(
             )
         conn.commit()
 
+        fallback: str | None = None
+        if guard_statistics and provider is not None and stats is not None and stats.top_skills:
+            wrong = statistic_errors(raw, stats, render_sources(sources))
+            if wrong or is_refusal(raw):
+                fallback = f"wrong statistics: {', '.join(wrong)}" if wrong else "refused"
+                log.warning("model_answer_replaced", model=model_id, reason=fallback)
+                raw = extractive_answer(question, sources, stats)
+                provider_name, model_id, version = (
+                    "extractive",
+                    EXTRACTIVE_MODEL_ID,
+                    EXTRACTIVE_MODEL_ID,
+                )
+
         with tr.span("citation_check", as_type="evaluator") as sp:
             answer_text, check = check_citations(
                 raw, len(sources), {stats.label} if stats else set()
@@ -659,7 +716,7 @@ def ask(
         answer=answer_text,
         citations=[src.citation() for src in sources if src.n in cited],
         stats=stats.as_dict() if stats else None,
-        citation_check={**asdict(check), "grounded": check.grounded},
+        citation_check={**asdict(check), "grounded": check.grounded, "fallback": fallback},
         retrieval=[
             {
                 "n": src.n,

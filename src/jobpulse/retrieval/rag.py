@@ -335,12 +335,17 @@ def load_sources(conn: psycopg.Connection[Any], hits: list[Hit]) -> list[Source]
     return out
 
 
+_EXCERPTS_TAG = re.compile(r"</?\s*excerpts\s*>", re.IGNORECASE)
+
+
 def render_sources(sources: list[Source]) -> str:
+    """Excerpts are untrusted text: our <excerpts> delimiter is removed from them."""
     blocks = []
     for s in sources:
         head = f"[{s.n}] {s.title} — {s.company or 'company n/a'} | {s.region} | {s.published_at.date()} | {s.url}"
         blocks.append(f"{head}\n{_snippet(s.text, CONTEXT_CHARS)}")
-    return "\n\n".join(blocks) if blocks else "(no matching vacancies)"
+    text = "\n\n".join(blocks) if blocks else "(no matching vacancies)"
+    return _EXCERPTS_TAG.sub("", text)
 
 
 SCOPE_CTE = """

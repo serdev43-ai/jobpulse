@@ -5,7 +5,7 @@ description = "Job-market intelligence for Data/AI engineers: dlt ingestion, LLM
 readme = "README.md"
 license = "MIT"
 authors = [
-    { name = "Serhij Antonyuk", email = "serdev43@gmail.com" }
+    { name = "Serhii Antoniuk", email = "serdev43@gmail.com" }
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
